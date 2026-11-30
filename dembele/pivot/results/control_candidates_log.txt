@@ -1,0 +1,165 @@
+=== script 30, orders 3..27, stopped during BD 300 (order 27 slow) ===
+S30|BD 3 curve 1 (model 2 bits)
+S30|  (a) j = 1, order k = 3: r numerator 17 bits, denominator 15 bits [0.230 s]
+S30|  (a) j = 2, order k = 11: r numerator 165 bits, denominator 161 bits [0.400 s]
+S30|  (a) j = 3, order k = 19: r numerator 455 bits, denominator 450 bits [2.980 s]
+S30|  (a) j = 4, order k = 27: r numerator 891 bits, denominator 885 bits [22.850 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3 curve 2 (model 2 bits)
+S30|  (a) j = 1, order k = 3: r numerator 20 bits, denominator 16 bits [23.110 s]
+S30|  (a) j = 2, order k = 11: r numerator 196 bits, denominator 190 bits [23.290 s]
+S30|  (a) j = 3, order k = 19: r numerator 547 bits, denominator 540 bits [26.720 s]
+S30|  (a) j = 4, order k = 27: r numerator 1078 bits, denominator 1070 bits [55.350 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3 curve 3 (model 2 bits)
+S30|  (a) j = 1, order k = 3: r numerator 8 bits, denominator 4 bits [55.470 s]
+S30|  (a) j = 2, order k = 11: r numerator 58 bits, denominator 53 bits [55.530 s]
+S30|  (a) j = 3, order k = 19: r numerator 173 bits, denominator 167 bits [56.160 s]
+S30|  (a) j = 4, order k = 27: r numerator 337 bits, denominator 330 bits [59.390 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 1 (model 4 bits)
+S30|  (a) j = 1, order k = 3: r numerator 35 bits, denominator 32 bits [59.770 s]
+S30|  (a) j = 2, order k = 11: r numerator 337 bits, denominator 332 bits [60.070 s]
+S30|  (a) j = 3, order k = 19: r numerator 964 bits, denominator 958 bits [68.070 s]
+S30|  (a) j = 4, order k = 27: r numerator 1887 bits, denominator 1880 bits [147.100 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 2 (model 4 bits)
+S30|  (a) j = 1, order k = 3: r numerator 50 bits, denominator 43 bits [147.510 s]
+S30|  (a) j = 2, order k = 11: r numerator 418 bits, denominator 410 bits [147.860 s]
+S30|  (a) j = 3, order k = 19: r numerator 1150 bits, denominator 1141 bits [158.020 s]
+S30|  (a) j = 4, order k = 27: r numerator 2247 bits, denominator 2238 bits [265.070 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 3 (model 6 bits)
+S30|  (a) j = 1, order k = 3: r numerator 24 bits, denominator 24 bits [265.410 s]
+S30|  (a) j = 2, order k = 11: r numerator 307 bits, denominator 303 bits [265.670 s]
+S30|  (a) j = 3, order k = 19: r numerator 849 bits, denominator 844 bits [272.050 s]
+S30|  (a) j = 4, order k = 27: r numerator 1669 bits, denominator 1663 bits [334.400 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 300 curve 1 (model 8 bits)
+S30|  (a) j = 1, order k = 3: r numerator 70 bits, denominator 67 bits [335.080 s]
+S30|  (a) j = 2, order k = 11: r numerator 620 bits, denominator 616 bits [335.630 s]
+=== script 30 with orders 3 and 11 only, full scan ===
+S30|BD 3 curve 1 (model 2 bits)
+S30|  (a) j = 1, order k = 3: r numerator 17 bits, denominator 15 bits [0.230 s]
+S30|  (a) j = 2, order k = 11: r numerator 165 bits, denominator 161 bits [0.390 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3 curve 2 (model 3 bits)
+S30|  (a) j = 1, order k = 3: r numerator 16 bits, denominator 12 bits [0.620 s]
+S30|  (a) j = 2, order k = 11: r numerator 185 bits, denominator 180 bits [0.770 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3 curve 3 (model 3 bits)
+S30|  (a) j = 1, order k = 3: r numerator 9 bits, denominator 7 bits [0.950 s]
+S30|  (a) j = 2, order k = 11: r numerator 101 bits, denominator 96 bits [1.070 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 1 (model 6 bits)
+S30|  (a) j = 1, order k = 3: r numerator 35 bits, denominator 29 bits [1.460 s]
+S30|  (a) j = 2, order k = 11: r numerator 381 bits, denominator 373 bits [1.790 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 2 (model 4 bits)
+S30|  (a) j = 1, order k = 3: r numerator 36 bits, denominator 36 bits [2.150 s]
+S30|  (a) j = 2, order k = 11: r numerator 373 bits, denominator 370 bits [2.450 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30 curve 3 (model 4 bits)
+S30|  (a) j = 1, order k = 3: r numerator 27 bits, denominator 21 bits [2.770 s]
+S30|  (a) j = 2, order k = 11: r numerator 256 bits, denominator 248 bits [3.000 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 300 curve 1 (model 7 bits)
+S30|  (a) j = 1, order k = 3: r numerator 61 bits, denominator 56 bits [3.610 s]
+S30|  (a) j = 2, order k = 11: r numerator 572 bits, denominator 566 bits [4.110 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 300 curve 2 (model 7 bits)
+S30|  (a) j = 1, order k = 3: r numerator 79 bits, denominator 77 bits [4.810 s]
+S30|  (a) j = 2, order k = 11: r numerator 654 bits, denominator 650 bits [5.400 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 300 curve 3 (model 9 bits)
+S30|  (a) j = 1, order k = 3: r numerator 71 bits, denominator 69 bits [6.080 s]
+S30|  (a) j = 2, order k = 11: r numerator 609 bits, denominator 605 bits [6.640 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3000 curve 1 (model 11 bits)
+S30|  (a) j = 1, order k = 3: r numerator 106 bits, denominator 103 bits [7.600 s]
+S30|  (a) j = 2, order k = 11: r numerator 885 bits, denominator 881 bits [8.440 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3000 curve 2 (model 11 bits)
+S30|  (a) j = 1, order k = 3: r numerator 102 bits, denominator 98 bits [9.350 s]
+S30|  (a) j = 2, order k = 11: r numerator 869 bits, denominator 863 bits [10.140 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 3000 curve 3 (model 11 bits)
+S30|  (a) j = 1, order k = 3: r numerator 94 bits, denominator 90 bits [11.030 s]
+S30|  (a) j = 2, order k = 11: r numerator 794 bits, denominator 788 bits [11.780 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30000 curve 1 (model 16 bits)
+S30|  (a) j = 1, order k = 3: r numerator 100 bits, denominator 97 bits [12.770 s]
+S30|  (a) j = 2, order k = 11: r numerator 866 bits, denominator 862 bits [13.590 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30000 curve 2 (model 14 bits)
+S30|  (a) j = 1, order k = 3: r numerator 120 bits, denominator 119 bits [14.740 s]
+S30|  (a) j = 2, order k = 11: r numerator 1020 bits, denominator 1016 bits [15.740 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+S30|BD 30000 curve 3 (model 14 bits)
+S30|  (a) j = 1, order k = 3: r numerator 115 bits, denominator 121 bits [16.920 s]
+S30|  (a) j = 2, order k = 11: r numerator 1065 bits, denominator 1059 bits [17.970 s]
+S30|  (b) rank 9, skipped
+S30|  (c) M0 singular, skipped
+DONE|30_CANDIDATES [17.970 s]
+=== script 31 ===
+S31|curve 1: l = [
+z,
+3*x + 2*y + z,
+-x - y + z,
+x - 2*y + z
+], q = 2*x^2 - x*y + 3*y^2 - 2*x*z + z^2
+S31|  r = -2771/19  (11 / 4 bits), denominator [ <19, 1> ]
+S31|  r = -125  (6 / 0 bits), denominator []
+S31|  r = -1737/11  (10 / 3 bits), denominator [ <11, 1> ]
+S31|  sum: 16 / 7 bits, denominator [ <11, 1>, <19, 1> ]
+S31|curve 2: l = [
+2*x - y + z,
+-3*x + z,
+-y + z,
+x + 3*y + z
+], q = -3*x*y + 2*y^2 + y*z + z^2
+S31|  r = -15  (4 / 0 bits), denominator []
+S31|  r = 19  (4 / 0 bits), denominator []
+S31|  r = -19/3  (4 / 1 bits), denominator [ <3, 1> ]
+S31|  sum: 3 / 1 bits, denominator [ <3, 1> ]
+S31|curve 3: l = [
+3*x - 2*y + z,
+2*x + 2*y + z,
+3*x + y + z,
+x - 2*y + z
+], q = x^2 - 2*x*y - 2*y^2 - 2*x*z + z^2
+S31|  r = -597/7  (9 / 2 bits), denominator [ <7, 1> ]
+S31|  r = -689/5  (9 / 2 bits), denominator [ <5, 1> ]
+S31|  r = -1302/23  (10 / 4 bits), denominator [ <23, 1> ]
+S31|  sum: 17 / 9 bits, denominator [ <5, 1>, <7, 1>, <23, 1> ]
+S31|curve 4: l = [
+y + z,
+2*x + z,
+3*x - 2*y + z,
+x + z
+], q = -x^2 - x*y - 2*y^2 - 2*x*z + y*z + z^2
+S31|  r = 203/18  (7 / 4 bits), denominator [ <2, 1>, <3, 2> ]
+S31|  r = 137/9  (7 / 3 bits), denominator [ <3, 2> ]
+S31|  r = 421/27  (8 / 4 bits), denominator [ <3, 3> ]
+S31|  sum: 11 / 5 bits, denominator [ <2, 1>, <3, 3> ]
+DONE|31_ADDITIVITY [0.210 s]

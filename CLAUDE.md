@@ -35,7 +35,11 @@ not recognized at 31^2048 or 31^8192 (height above 20000 bits, or a
 flaw in the chain); an exact genus-5 control then shows the
 evaluation map itself has large height (about 150 bits per point for
 single-digit coefficients, D175), so recognising the polynomial from
-this map is suspended pending a route decision; see the
+this map is suspended; the search for a better function (D176)
+finds that the height grows like the square of the order at the base
+point and that heights add over the 65535 points, so sums of an
+evaluation map over V_b are closed as a route unless an integral or
+per-line function is found; route decision with the user; see the
 top of HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.

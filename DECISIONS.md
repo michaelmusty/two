@@ -1,5 +1,65 @@
 # Decision log
 
+<!-- D176 -->
+
+**D176 (2026-11-30): search for a low-height function on the torsion (user chose option (a) of D175): the height grows like the square of the vanishing order at the base point; heights of different points add; no usable function found.**
+*Question:* is there a Galois-equivariant function on the torsion whose
+height is far below that of r(x)? Bounded effort, exact testbeds
+(Chatelet `pivot_lift/ctl5`, seconds each; scripts
+`dembele/pivot/30_control_g5_candidates.m`,
+`31_control_g3_additivity.m`; log
+`dembele/pivot/results/control_candidates_log.txt`).
+*Measured.* (1) *Order at the base point.* On the genus-5 curves of
+D175, s spanning H^0(x + jK - kP) with k = j(2g-2) - g = 3, 11, 19, 27
+(j = 2 is the map of D174/D175), r = ratio of the first two Taylor
+coefficients of s^2 at P. Numerator bits on three curves with
+single-digit coefficients: 17, 165, 455, 891; 20, 196, 547, 1078;
+8, 58, 173, 337. The exponent between consecutive orders is 1.8 to
+1.9. Over the whole coefficient scan (2 to 16 bits) the order-3 value
+is 9 to 10 times smaller than the order-11 value (e.g. 115 against
+1065 bits at 14-bit coefficients). (2) *Earlier data fit the same
+rule.* On C and Y the recognized Laurent ratios at P32 have 1966 bits
+at pole order 17 and 15600 bits at pole order 49 (D172): 6.8 and 6.5
+bits per order squared. So the 15600 bits measure the order at P32,
+not the size of the cover model. This is the behaviour of a
+Neron-Tate height: the divisor of s is k*P + D_x and the class of D_x
+moves by k*(P - K/(2g-2)). (3) *Additivity.* Genus-3 quartics
+q^2 = l1 l2 l3 l4 with rational bitangents, the three rational
+2-torsion points, map of lowest order (k = g - 2 = 1): each value has
+its own primes in the denominator (19, none, 11; 7, 5, 23; ...), so
+the denominator of the sum is their product. Heights of the values at
+different points add; the values are not integral. (4) *No base
+point.* The intended candidates built from Sym^2 H^0(K + x) -> H^0(2K)
+degenerate on the genus-5 testbed (there x is a difference of two
+vanishing theta-nulls, K + x = A + B and the image has rank 9), so
+they were not measured there. On the genus-3 family the image is
+span(l_i l_j, q, l_k l_m), read off the model: its Pluecker
+coordinates have a few times the bits of the model, and ratios of them
+again have point-dependent denominators.
+*Consequences (mine).* (a) Lowering the order on Y from 188 to the
+minimum 62 (s in H^0(x + K - 62P)) gains a factor of about 8; at
+6.6 bits per order squared that is still about 25000 bits per point.
+(b) Any function with a base point of high order is out; a function
+without base point costs at least a few bits per point. (c) The first
+coefficient of the degree-257 polynomial is a sum over all 65535
+points, so its height is about 65535 times the height per point when
+the denominators are independent, as measured in (3). At the largest
+precision reached (673^3408, 32000 bits; an F-lattice needs 8 to 9
+times the coefficient size) this allows 0.06 bits per point. No
+non-integral function of the points can meet that, at any precision
+within reach. (d) What could: a function whose values at the torsion
+points are integral outside a fixed small set of primes (the sum then
+has the size of one value), or a function attached directly to an
+F_256-line (to the quotient J/L or the cover of Y it defines) of
+height at most tens of bits. Neither is known to me in computable
+form at genus 64; theta-null quotients are the natural integral-type
+candidates and no method computes them at this genus (D173, finding
+5). *Chosen:* stop the search here; recognising the degree-257
+polynomial from sums of an evaluation map over V_b is closed as a
+route unless an integral or per-line function is found. Route
+decision returned to the user. *Not done:* validation of the p-adic
+chain against an exact value (D175 (b)); it would not change this.
+
 <!-- D175 -->
 
 **D175 (2026-11-30): exact control on a genus-5 curve: the evaluation map has large intrinsic height; the negatives of D169-D174 are explained by height.**

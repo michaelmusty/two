@@ -1,5 +1,21 @@
 # Session handoff
 
+<!-- D176, 2026-11-30 -->
+
+**Resume here (2026-11-30, later): search for a low-height function done (D176); torsion-evaluation route closed unless an integral or per-line function is found; route decision with the user; nothing running.**
+Scripts 30-31 (exact, Chatelet `pivot_lift/ctl5`; log
+`dembele/pivot/results/control_candidates_log.txt`): the height of the
+map grows like the vanishing order at the base point to the power 1.8
+to 1.9 (orders 3, 11, 19, 27 at genus 5), and the old values on C and
+Y fit 6.6 bits per order squared (1966 bits at order 17, 15600 at
+order 49). Values at different torsion points have different primes in
+their denominators, so heights add over the 65535 points; at 32000
+bits of precision that leaves 0.06 bits per point. Needed instead: a
+function integral outside a fixed set of primes at the torsion points,
+or a function of an F_256-line of height at most tens of bits; none is
+known in computable form. See DECISIONS D176. The block below is the
+earlier state.
+
 <!-- D175, 2026-11-30 -->
 
 **Resume here (2026-11-30): exact genus-5 control shows the evaluation map has large height (D175); route decision pending; nothing running.**
