@@ -15,6 +15,14 @@ functions -> lattice), so that large height can be told from a wrong
 Galois-stability assumption or a defect in the map. The block below
 is the earlier state.
 
+Update 2026-11-30: per-orbit recognition over F (script 27, each of
+the 30 Frobenius orbits as a degree-17 polynomial over F, 8 embeddings)
+is also negative at 31^8192: all 720 lattices at the random level
+(log `dembele/pivot/results/c16_recognition_orbits_8192_log.txt`,
+remote `s27_8192_{1,2}.out`). Nothing running. Open: positive control
+on a small curve, and the height scaling with the number of points
+(DECISIONS D174), which bears on the feasibility of the Y computation.
+
 
 **Resume here (2026-11-25): genus-16 calibration, lifts at 31^2048 running.**
 Galois stability of N1 u N2: argument in DECISIONS D174 (both pieces

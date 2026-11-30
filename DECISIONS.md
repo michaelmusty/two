@@ -132,6 +132,26 @@ The chain still has no positive control, so a wrong stability
 assumption or a defect in the map cannot be told from large height;
 building that control is the next step.
 
+Per-orbit test over F (2026-11-30; script
+`dembele/pivot/27_C_recognize_orbits.m`, log
+`dembele/pivot/results/c16_recognition_orbits_8192_log.txt`). Reason:
+a sum over n conjugate points is expected to have height about n times
+the height of one value (heuristic), so the 510-point test at 40585
+bits only saw per-point heights below about 40 bits (77 with a shared
+denominator) and says little. Under the Hecke structure assumed above,
+each N_i is 2-dimensional over F_16, the image of G_F is dihedral of
+order 34 and the reflection fixes every C_17-orbit, so each of the 30
+Frobenius orbits should be a G_F-orbit with a degree-17 polynomial
+over F. Tested per orbit, at all 8 roots of the octic in Z_31, with
+numerators in Z[b] and one integer denominator: e_1 of ratio 1 (n=1),
+e_1 of ratios 1..5 (n=5), e_1..e_6 of ratio 1 (n=6). Outcome: all 720
+lattices at the random level (n=1: 4507-4509 of 4509; n=5: 4948-4951
+of 4949; n=6: 4969-4971 of 4970). If the chain and the assumption
+hold, coefficients over F exceed about 4500-4970 bits, that is more
+than about 265 bits per point. Still no positive control. Consequence
+to settle before more work on Y: with 65535 points the same scaling
+puts the target polynomial far beyond 673^3408.
+
 <!-- D173 -->
 
 **D173 (2026-11-24): literature review on height and cost; plan before any further torsion run.**
