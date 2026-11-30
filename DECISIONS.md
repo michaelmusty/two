@@ -1,5 +1,43 @@
 # Decision log
 
+<!-- D175 -->
+
+**D175 (2026-11-30): exact control on a genus-5 curve: the evaluation map has large intrinsic height; the negatives of D169-D174 are explained by height.**
+
+Control chosen instead of generalising the p-adic chain first: a curve
+where the map can be computed exactly over Q. C5 = {x1*x3 - x2^2 =
+x2*x4 - x5^2 = Q3 = 0} in P^4 (genus 5, canonical). The two rank-3
+quadrics give div(x3) = 2A, div(x4) = 2B, so x = A - B is a rational
+2-torsion class (nonzero: dim L(A - B) = 0). P = (1:1:1:1:1). Same map
+as on the genus-16 curve: s_x spans H^0(x + 2K - (3g-4)P), f_x = s_x^2,
+r(x) = c_(6g-7)/c_(6g-8) at P. Scripts
+`dembele/pivot/28_control_g5_exact.m` (one curve, Magma function
+fields, 0.4 s) and `29_control_g5_height_scan.m` (random Q3 with
+coefficients up to BD); log
+`dembele/pivot/results/control_g5_exact_log.txt`.
+
+Outcome. For Q3 = x1^2 + x3^2 + x4^2 - x2*x5 + x1*x4 - 3*x2*x3 the
+value r(x) is a rational number with numerator 156 and denominator 152
+bits (a 126-bit prime in the denominator, the same for all four
+choices of parameter). Scan, three curves per size: coefficients of
+2 bits -> 109-199 bits; 4-6 bits -> 249-460; 8-10 bits -> 544-731;
+11-12 bits -> 763-898; 15 bits -> 974-1014. So one value of the map at
+one rational torsion point has height about 150 bits plus about 60
+times the coefficient size of the model, at genus 5.
+
+Consequences. (1) The genus-16 negatives need no flaw in the chain:
+the per-orbit test of D174 could see about 265 bits per point, less
+than this map costs on a genus-5 curve with 4-bit coefficients. (2) A
+sum over n conjugate points multiplies this by about n. For Y (genus
+64, 65535 points, cover invariants of 15600 bits) the symmetric
+functions of this map are out of reach of any precision we can lift
+to. (3) The p-adic chain itself is still unvalidated against an exact
+value; the genus-5 curve gives the target value for that test if it is
+wanted. Not done: dependence on the genus, and whether another
+Galois-equivariant function on the torsion has much smaller height.
+The route of D158 step 4 (recognise the polynomial from torsion
+values of this map) is suspended pending a decision.
+
 <!-- D174 -->
 
 **D174 (2026-11-24): joint reconstruction at 673^852 negative; rational-point proxy rejected; calibrate on real 2-torsion of the genus-16 curve instead.**

@@ -1,5 +1,19 @@
 # Session handoff
 
+<!-- D175, 2026-11-30 -->
+
+**Resume here (2026-11-30): exact genus-5 control shows the evaluation map has large height (D175); route decision pending; nothing running.**
+Scripts 28-29 (Chatelet `pivot_lift/ctl5`, seconds each) compute r(x)
+exactly at a rational 2-torsion point of a genus-5 curve: about 150
+bits for single-digit coefficients, about 1000 bits for 15-bit
+coefficients. This explains the negatives of D169-D174 by height and
+makes the symmetric functions over 65535 points of Y unreachable with
+this map. Open choices: (a) look for a Galois-equivariant function on
+the torsion of much smaller height; (b) validate the p-adic chain
+against the exact genus-5 value (target in
+`dembele/pivot/results/control_g5_exact_log.txt`); (c) reassess the
+route. See DECISIONS D175. The block below is the earlier state.
+
 <!-- D174, 2026-11-24 -->
 
 **Resume here (2026-11-26): genus-16 calibration negative at 31^8192; nothing running.**

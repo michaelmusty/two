@@ -32,7 +32,10 @@ reconstruction with a shared denominator at 673^852 is negative
 (bound about 7700 bits), and the next step is a calibration on the
 2-torsion of the genus-16 curve at 31 (D174), which is itself
 not recognized at 31^2048 or 31^8192 (height above 20000 bits, or a
-flaw in the chain: no positive control yet); see the
+flaw in the chain); an exact genus-5 control then shows the
+evaluation map itself has large height (about 150 bits per point for
+single-digit coefficients, D175), so recognising the polynomial from
+this map is suspended pending a route decision; see the
 top of HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.
