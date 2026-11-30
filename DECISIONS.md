@@ -119,6 +119,19 @@ cheaper (each Newton step in the ring of its target precision, no
 inverse update at the last step: 139 s per point at 31^2048, identical
 output) and 30 lifts at 31^8192 (40585 bits) were started.
 
+Outcome at 31^8192 (2026-11-26; log
+`dembele/pivot/results/c16_recognition_8192_log.txt`): all 30 lifts
+finished (setup 11623 s, Newton 1882 s per point; every residual zero,
+every lift reduces to its value mod 31). Nothing is recognized, for the
+510 points or for either piece: Q n=1 20291/20292, n=30 39275/39276;
+Q(sqrt 2) n=1 13526/13528, n=20 19797/19797; F n=5 4948/4949. So the
+first symmetric functions have height above about 20290 bits (above
+about 39270 with a shared denominator), more than 10.3 (20.0) times
+the 1966-bit model invariant on C. Precision is not raised further.
+The chain still has no positive control, so a wrong stability
+assumption or a defect in the map cannot be told from large height;
+building that control is the next step.
+
 <!-- D173 -->
 
 **D173 (2026-11-24): literature review on height and cost; plan before any further torsion run.**

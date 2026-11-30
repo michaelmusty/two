@@ -2,6 +2,20 @@
 
 <!-- D174, 2026-11-24 -->
 
+**Resume here (2026-11-26): genus-16 calibration negative at 31^8192; nothing running.**
+All 30 lifts at 31^8192 (40585 bits) finished on Chatelet
+(`pivot_lift/c16`: `fx8192_<set>_<i>.txt`, `s25_8192_*.out`,
+`s26_8192_{0,1,2}.out`). Recognition (script 26, SET 0, 1, 2) finds
+nothing in Q, Q(sqrt 2) or F: every shortest vector is at the random
+level (Q n=1 20291 of 20292 bits). Log:
+`dembele/pivot/results/c16_recognition_8192_log.txt`; outcome in
+DECISIONS D174. Do not raise precision again. Next: a positive control
+for the whole chain (torsion point -> map -> lift -> symmetric
+functions -> lattice), so that large height can be told from a wrong
+Galois-stability assumption or a defect in the map. The block below
+is the earlier state.
+
+
 **Resume here (2026-11-25): genus-16 calibration, lifts at 31^2048 running.**
 Galois stability of N1 u N2: argument in DECISIONS D174 (both pieces
 have a point of order 4, so both are 8-dimensional). Done on Chatelet
