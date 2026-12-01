@@ -147,7 +147,9 @@ for kappa in [1, -1, 2, -2, 3, -3, 6, -6] do
     printf "S41|kappa = %o: sqrt in degree 9 modulo p^%o (all %o series coefficients): %o; rational reconstruction: %o", kappa, m, nall, okp, okr;
     if okr then printf ", largest height %o bits of %o available", mx, Ilog2(p^m); end if;
     printf " [%o s]\n", Cputime();
-    if okp and okr and 2*mx lt Ilog2(p^m) then
+    // the identity is verified exactly afterwards (script 42), so a successful
+    // reconstruction is accepted without a margin on the heights
+    if okp and okr then
         found := true;
         if #out gt 0 then PrintFile(out, Sprintf("sq_kappa := %m;\nsq_exps := %m;\nsq_S := %m;\n", kappa, exps9, rec) : Overwrite := true); end if;
         printf "S41|S recognized with kappa = %o; common denominator %o bits\n", kappa, Ilog2(LCM([Denominator(r) : r in rec])) + 1;

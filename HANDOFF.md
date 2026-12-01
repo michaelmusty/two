@@ -1,27 +1,45 @@
 # Session handoff
 
-<!-- D180 in progress, 2026-12-01 -->
+<!-- D180 in progress, 2026-12-02 -->
 
-**Resume here (2026-12-02, 00:00 UTC): route B chosen by the user; stage 1 is computing on Chatelet.**
-Plan and lemmas: `dembele/certificates/route-b-plan-d180.md` (five
-stages). Remote folder: `two_remote_magma/pivot_lift/routeB` (links
-`exact_lists.m`, `cx_in.m`; `ring4.m` = integral ring of C to degree 4
-from script 37, linked as `ring_in.m`).
-Running there, all detached: `38_smooth_C.m` (output `s38.out`, file
-`gw.m` with the Gaussian cubics; slow step: integer nullspace of a
-6825 x 1680 matrix), `38b_torsion_primes.m` (`s38b.out`; four
-determinants of size 1380), `36_integral_forms.m` (`s36.out`, writes
-`ci_N.m` with N_A, N_P; about 10 minutes). In `verify/`:
-`37c_integral_ring.m` with DMAX=7 (`s37c.out`, `ring7c.m`); it may
-take a day and is only needed for the small-integer form of F4, F7.
-`37c_integral_ring.m` on Chatelet is the current
-`dembele/pivot/37_integral_ring.m`.
+**Resume here (2026-12-02, 03:00 UTC): route B (chosen by the user) is done up to two running computations for the statement "Q(Jac(Y)[2]) is ramified only at 2"; nonsolvability cannot be proved this way.**
+Read `dembele/certificates/route-b-plan-d180.md` (lemmas, certificates,
+and the last section on why stage 5 fails) and D180 in DECISIONS.
+Proved so far, with scripts and logs on Chatelet in
+`two_remote_magma/pivot_lift/routeB` (original model of C) and
+`routeB2` (model C' after the change of lattice of script 44):
+- C' is smooth modulo every odd prime (scripts 37, 38b, 38c, 38d in
+  `routeB2`; outputs `s37_4.out`, `s38b.out`, `s38c.out`, `s38d.out`).
+- The 27 branch points are distinct modulo every p >= 5 (script 43b,
+  G27 = 2^164 3^18).
+- Over Q the totally ramified points of Y -> C are exactly B3
+  (scripts 39, 40 at 31; `s39_31.out`, `s40_31.out`).
+- Hence, by Lemma 2 of the plan, Y has good reduction at every p >= 5,
+  **provided** the identity -3 Delta n d = S^2 holds exactly.
+Running (detached) in `routeB`:
+- `41b_sqrt_discriminant.m` at M=6000 (output `s41_6000b.out`, file
+  `sq6000.m`), chained into `42_verify_sqrt_identity.m` (`s42.out`):
+  the exact verification of the identity on 19 hyperplane sections.
+  Expect "verified on 19 sections: true". `41_sqrt_discriminant.m` at
+  M=20000 (`s41_20000.out`) is a second, slower run of the same.
+- `45b_genus_mod3.m` (`s45b.out`): genus of the reduced cubic modulo 3
+  (input `three.m` from script 45). Expect 64; then Y has good reduction
+  at 3. It uses several GiB and may be slow; if it does not finish,
+  compute the genus by local analysis at the zeros of the discriminant
+  instead.
+- In `verify/`: `37c_integral_ring.m` with DMAX=7 (`s37c.out`,
+  `ring7c.m`), only for the small-integer form of F4, F7; can be killed.
+`37c_...` and `41b_...` on Chatelet are the current scripts 37 and 41.
 When detaching a job through `cocalc.py exec`, redirect the whole
-subshell: `(nohup magma ... > out 2>&1 &) > /dev/null 2>&1`; otherwise
-the call hangs until the job ends, and stopping the call kills the job.
-Next: read N_C from `s38.out`/`s38b.out`; then stages 2 and 3 (branch
-locus over Q, uniform good reduction at p >= 5), which need a
-power-series engine at P32 and evaluation at D17, B3.
+subshell: `(nohup ... > out 2>&1 &) > /dev/null 2>&1`.
+Not done and not possible by this route: nonsolvability (stage 5). It
+needs Hecke operators on Y, hence route A (D155), or class number facts
+for fields of degree up to 128. The user has not yet been asked how to
+proceed on that.
+After the two computations: copy the logs into
+`dembele/pivot/results/` (a new file `route_b_log.txt`), finish D180,
+write the certificate `dembele/certificates/good-reduction-d180.md`
+with the full statement and proof, update CLAUDE.md.
 
 <!-- D179, 2026-12-01 -->
 
