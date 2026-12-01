@@ -136,9 +136,44 @@ has good reduction at 3 (the special fibre of the normalization of the
 model of C in Q(Y) is reduced of arithmetic genus 64 and birational to
 that curve).
 
-## Stage 5. Nonsolvability
+## Stage 5. Nonsolvability: the planned argument does not work
 
-Néron-Ogg-Shafarevich gives Q(Jac(Y)[2]) unramified outside 2 once
-stages 1 to 4 are complete. Nonsolvability from the characteristic
-polynomials of Frobenius on Jac(Y)[2] at a few primes (point counts of
-Y), using elements whose order is divisible by 257. Not designed yet.
+Stages 1 to 4 give (once the two open items are closed) that
+K = Q(Jac(Y)[2]) is unramified outside 2. The plan was to prove that
+Gal(K/Q) is nonsolvable from Frobenius elements. Worked through in D180,
+this fails for a structural reason.
+
+- What can be known about Frobenius at p from the curve alone: its
+  conjugacy class in G = Gal(K/Q) acting on M = Jac(Y)[2] (dimension
+  128 over F_2), through explicit 2-torsion points modulo p. The full
+  characteristic polynomial needs point counts over F_(p^k), k <= 64,
+  which is out of reach; orders and partial factors can be had.
+- Frobenius elements at different primes can only be compared on pieces
+  of M that are known to be Galois-stable. The pieces V1, V2 (dimension
+  16, with an F_256-structure) are cut out by the Hecke algebra, and the
+  Hecke correspondences on Y are not available without identifying Y
+  with the Shimura cover. The automorphisms that are proved (S3 on the
+  Galois closure) only split off Jac(C).
+- Without them: assume G solvable and let g = Frob_31 have an
+  irreducible factor of degree 16 with roots of order divisible by 257.
+  The composition factor W of M containing it is a sum of n blocks of
+  dimension 16 permuted by a 2-group (Harbater: no non-2-group of order
+  below 272 is unramified outside 2), each block an F_(2^16)-line, and
+  G acts on W through GammaL_1(2^16) wreath a 2-group. For n = 1 class
+  field theory gives a contradiction (the cyclic 2-extensions of Q
+  unramified outside 2 of degree at most 16 lie in Q(zeta_64), whose
+  subfields have class numbers 1 and 17, and 2 is totally ramified, so
+  there is no abelian extension of degree 257 unramified outside 2).
+  For n = 2, 4, 8 one would need: no cyclic extension K_A/K_1 of degree
+  at most 16, K_1 a 2-field of degree n unramified outside 2, has 257
+  dividing the relevant part of its class number. These are fields of
+  degree up to 128; I cannot verify this, and n >= 2 cannot be excluded
+  from characteristic polynomials because every Frobenius has eigenvalue
+  1 with large multiplicity on the 96-dimensional solvable part of M.
+
+So nonsolvability needs the Hecke structure, that is, one of:
+(a) route A (identify C with the Shimura quotient; then D51 and
+Dembélé's theorem give the field itself); (b) one certified Hecke
+correspondence on Y (no feasible method at genus 64); (c) the class
+number statement above. What route B proves on its own is the
+ramification statement.

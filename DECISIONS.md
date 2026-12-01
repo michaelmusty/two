@@ -107,9 +107,24 @@ A1 = (2B^2 + F4)/3 and A0 = (2 B^3 ell + 3 F4 B ell + F7)/27 integral
 curve defined by this cubic over F_3(C) has genus 64, Y has good
 reduction at 3. Script 45b computes that genus with function fields
 over F_3 (running).
+*Stage 5 (nonsolvability): the planned argument does not work.*
+Details in the plan, last section. Frobenius elements at different
+primes can only be compared on Galois-stable pieces of Jac(Y)[2]; the
+pieces that matter are cut out by Hecke operators, which are not
+available on Y without the identification with the Shimura cover. From
+characteristic polynomials alone, a solvable group cannot be excluded:
+assuming solvability, the factor of order 257 forces a structure
+GammaL_1(2^16) wreath a 2-group on n blocks; n = 1 contradicts class
+field theory (class numbers of the subfields of Q(zeta_64)), but
+n = 2, 4, 8 would need class number facts for fields of degree up to
+128. So route B alone gives "ramified only at 2", not "nonsolvable".
+Nonsolvability needs route A, or a certified Hecke correspondence, or
+those class number facts. This is a correction to what I told the user
+when recommending B ("then show from Frobenius data that its 2-torsion
+field is nonsolvable").
 *Not done.* The exact verification of the identity for S (stage 2; the
-m = 20000 run of script 41 is still going). The genus at 3. Stage 5
-(nonsolvability).
+m = 20000 run of script 41 is still going, script 42 is ready). The
+genus at 3 (script 45b running).
 *Alternatives considered.* Jacobian minors for stage 1: rejected, the
 minors are forms of degree 14 and there are more than 2^30 of them; the
 Gaussian cubics do the same work in degree 3. Proving the branch locus
