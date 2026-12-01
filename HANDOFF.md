@@ -1,45 +1,37 @@
 # Session handoff
 
-<!-- D180 in progress, 2026-12-02 -->
+<!-- D180, 2026-12-02 -->
 
-**Resume here (2026-12-02, 03:00 UTC): route B (chosen by the user) is done up to two running computations for the statement "Q(Jac(Y)[2]) is ramified only at 2"; nonsolvability cannot be proved this way.**
-Read `dembele/certificates/route-b-plan-d180.md` (lemmas, certificates,
-and the last section on why stage 5 fails) and D180 in DECISIONS.
-Proved so far, with scripts and logs on Chatelet in
-`two_remote_magma/pivot_lift/routeB` (original model of C) and
-`routeB2` (model C' after the change of lattice of script 44):
-- C' is smooth modulo every odd prime (scripts 37, 38b, 38c, 38d in
-  `routeB2`; outputs `s37_4.out`, `s38b.out`, `s38c.out`, `s38d.out`).
-- The 27 branch points are distinct modulo every p >= 5 (script 43b,
-  G27 = 2^164 3^18).
-- Over Q the totally ramified points of Y -> C are exactly B3
-  (scripts 39, 40 at 31; `s39_31.out`, `s40_31.out`).
-- Hence, by Lemma 2 of the plan, Y has good reduction at every p >= 5,
-  **provided** the identity -3 Delta n d = S^2 holds exactly.
-Running (detached) in `routeB`:
-- `41b_sqrt_discriminant.m` at M=6000 (output `s41_6000b.out`, file
-  `sq6000.m`), chained into `42_verify_sqrt_identity.m` (`s42.out`):
-  the exact verification of the identity on 19 hyperplane sections.
-  Expect "verified on 19 sections: true". `41_sqrt_discriminant.m` at
-  M=20000 (`s41_20000.out`) is a second, slower run of the same.
-- `45b_genus_mod3.m` (`s45b.out`): genus of the reduced cubic modulo 3
-  (input `three.m` from script 45). Expect 64; then Y has good reduction
-  at 3. It uses several GiB and may be slow; if it does not finish,
-  compute the genus by local analysis at the zeros of the discriminant
-  instead.
-- In `verify/`: `37c_integral_ring.m` with DMAX=7 (`s37c.out`,
-  `ring7c.m`), only for the small-integer form of F4, F7; can be killed.
-`37c_...` and `41b_...` on Chatelet are the current scripts 37 and 41.
+**Resume here (2026-12-02, 05:00 UTC): route B is finished as far as it goes (D180). g(Y) = 64 and Jac(Y) has good reduction at every odd prime, so Q(Jac(Y)[2]) is ramified only at 2. Nonsolvability is not reachable by this route; the user has to choose what next.**
+Read `dembele/certificates/good-reduction-d180.md` (statement, chain of
+steps, weak points) and `dembele/certificates/route-b-plan-d180.md`
+(lemmas with proofs; last section: why Frobenius data cannot give
+nonsolvability). Scripts 36-45c in `dembele/pivot/`; log
+`dembele/pivot/results/route_b_log.txt`; data in the same folder
+(`C_model_good_at_odd_primes.m`, `cubic_contents.m`,
+`sqrt_discriminant_S.m`, `prime3_cubic.m`).
+Chatelet: `two_remote_magma/pivot_lift/routeB` (original model) and
+`routeB2` (model C'). Remote names differ for two scripts:
+`37c_integral_ring.m` = script 37, `41b_sqrt_discriminant.m` = script
+41. Still running there, not needed for the result: script 37 with
+DMAX=7 in `verify/` (`s37c.out`, `ring7c.m`; small-integer coordinates
+of F4 and F7) and script 41 at M=20000 in `routeB`
+(`s41_20000.out`). Both can be killed.
 When detaching a job through `cocalc.py exec`, redirect the whole
-subshell: `(nohup ... > out 2>&1 &) > /dev/null 2>&1`.
-Not done and not possible by this route: nonsolvability (stage 5). It
-needs Hecke operators on Y, hence route A (D155), or class number facts
-for fields of degree up to 128. The user has not yet been asked how to
-proceed on that.
-After the two computations: copy the logs into
-`dembele/pivot/results/` (a new file `route_b_log.txt`), finish D180,
-write the certificate `dembele/certificates/good-reduction-d180.md`
-with the full statement and proof, update CLAUDE.md.
+subshell: `(nohup ... > out 2>&1 &) > /dev/null 2>&1`; otherwise the
+call hangs, and stopping the call kills the job.
+Open decision for the user (asked at the end of the session):
+(1) route A, the D155 identification, which is the only known way to
+nonsolvability and to "this is Dembélé's field" (19.7-26.5 active days,
+26 GiB short on disk, not authorized); (2) stop here and write up: an
+explicit curve over Q of genus 64 whose 2-torsion field is ramified only
+at 2, with the nonsolvability conditional on the identification;
+(3) have the proof in `good-reduction-d180.md` reviewed first (its weak
+points are listed there: Lemmas 1 and 2 are mine and unreviewed, the
+truncation at 3, the determinant gcd).
+Possible small improvements: a rigorous precision bound for script 45c;
+the specialization arguments of stage 2 written out; G27 and the
+change of lattice rechecked with independent code.
 
 <!-- D179, 2026-12-01 -->
 

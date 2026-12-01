@@ -1,9 +1,8 @@
 # Y has good reduction at every odd prime (D180)
 
 Date: 2026-12-02. Status: every step below is computed and logged
-(`dembele/pivot/results/route_b_log.txt`) except the exact verification
-of identity (S) in section 2, which is the output of script 42; see the
-D180 entry of DECISIONS for its outcome. Lemmas and proofs are in
+(`dembele/pivot/results/route_b_log.txt`), including the exact
+verification of identity (S) by script 42 (true on all 19 sections). Lemmas and proofs are in
 `route-b-plan-d180.md`. This is a computer-assisted argument written by
 me; it has not been checked by anyone else.
 

@@ -2,7 +2,8 @@
 
 <!-- D180 -->
 
-**D180 (2026-12-01/02, in progress): route B, chosen by the user: a self-contained proof that the 2-torsion field of Y is nonsolvable and ramified only at 2. Stage 1 (good reduction of C) is done up to one number; stage 2 (branch locus over Q) is done except for one identity.**
+**D180 (2026-12-01/02): route B, chosen by the user. Result: g(Y) = 64 and Jac(Y) has good reduction at every odd prime, so Q(Jac(Y)[2]) is ramified only at 2; this uses no Shimura or Hecke input. Nonsolvability is not provable by this route.**
+Statement, dependencies and weak points: `dembele/certificates/good-reduction-d180.md`.
 Plan, lemmas and proofs: `dembele/certificates/route-b-plan-d180.md`.
 Statement aimed at: for the curve Y: 2 Z^3 + 3 F4 Z + F7/ell = 0 over C
 (D179), Q(Jac(Y)[2]) is unramified outside 2 and nonsolvable. It does
@@ -122,9 +123,39 @@ Nonsolvability needs route A, or a certified Hecke correspondence, or
 those class number facts. This is a correction to what I told the user
 when recommending B ("then show from Frobenius data that its 2-torsion
 field is nonsolvable").
-*Not done.* The exact verification of the identity for S (stage 2; the
-m = 20000 run of script 41 is still going, script 42 is ready). The
-genus at 3 (script 45b running).
+*Stage 2 closed: -3 Delta n d = S^2 holds exactly.* Script 41 at
+m = 6000 gives S (kappa = 1) with rational coordinates on 255 monomials
+(heights up to 23666 bits, common denominator 11545 bits; the size is
+again that of a monomial basis). Script 42 verifies the identity in the
+30-dimensional algebras of the 19 sections x15 = c x16, c = 0..18
+(base locus empty), by exact normal forms: true on all 19; 570 > 540
+points, so the identity holds on C. With D76 the odd-order zeros of
+Delta are D17 + P32, and g(Y) = 64.
+*Stage 4, the prime 3, closed.* Script 45b (genus through Magma's
+function fields over F_3) used 6.7 GiB without finishing the function
+field of C and was stopped. Script 45c computes the degree of the
+different of the reduced cubic locally at the reductions of the 27
+branch points (22 geometric points modulo 3; D17 stays 17 points, B3
+becomes 5 points, one of them meeting a point of D17): 1 at P32, 1 at
+each of 16 points of D17, 4 at each of 4 points of B3 (e = 3, wild), 3
+at the common point. Total 36, genus 64 = g(Y), so Y has good reduction
+at 3. The coefficients are truncated Laurent series at two orders with
+equal results; I have no proven bound for the truncation.
+*Result.* Jac(Y) has good reduction at every odd prime; Q(Jac(Y)[2])
+is unramified outside 2. Not shown: that the field is nonsolvable, or
+Dembélé's.
+*Data.* `dembele/pivot/results/`: `C_model_good_at_odd_primes.m` (the
+model C' in the format of exact_lists.m), `cubic_contents.m` (N_A, N_P,
+constant -2), `sqrt_discriminant_S.m`, `prime3_cubic.m` (B, A1, A0
+modulo 3), `route_b_log.txt`.
+*Still running, not needed for the result.* Script 37 to degree 7 on
+Chatelet (small-integer coordinates of F4, F7; L_6 took 5822 s) and
+script 41 at m = 20000.
+*What I told the user before starting and how it turned out.* I said B
+would show good reduction outside 2 and then nonsolvability from
+Frobenius data, with the prime 3 as the hard step, in weeks. The prime
+3 and the six primes where the model degenerates were easy (hours);
+nonsolvability is the part that fails.
 *Alternatives considered.* Jacobian minors for stage 1: rejected, the
 minors are forms of degree 14 and there are more than 2^30 of them; the
 Gaussian cubics do the same work in degree 3. Proving the branch locus

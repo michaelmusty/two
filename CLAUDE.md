@@ -49,9 +49,14 @@ itself stays out of reach (D177); a literature review (D179,
 method that avoids the height obstacle (modular invariants of isogenous
 quotients from a period matrix) but it needs a small principally
 polarized carrier, which we do not have; in integral bases the cubic
-of Y is 2 Z^3 + 3 F4 Z + F7/ell = 0 (script 36); proof routes A (D155)
-and B (good reduction plus Frobenius) are described there and neither
-is started; see the top of HANDOFF. Local Magma is not
+of Y is 2 Z^3 + 3 F4 Z + F7/ell = 0 (script 36); the user chose proof route B, and D180 completes its first half:
+g(Y) = 64 and Jac(Y) has good reduction at every odd prime, so
+Q(Jac(Y)[2]) is ramified only at 2, with no Shimura or Hecke input
+(`dembele/certificates/good-reduction-d180.md`; C has a model smooth
+at all odd primes after a change of lattice at 5, 13, 17, 139, 311,
+137126333); nonsolvability cannot be proved from Frobenius data
+without Hecke operators, so it still needs route A (D155); see the
+top of HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.
 

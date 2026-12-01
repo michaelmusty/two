@@ -338,3 +338,48 @@ S45c|orbit of degree 16 (on D17: true, on B3: false): different at the two trunc
 ]
 S45c|22 geometric points; total degree of the different: 36; genus of the reduced cubic: 64
 DONE|45c [74.230 s]
+=== routeB/s41_6000b.out ===
+S41|255 standard monomials of degree 9 modulo 31 [0.090 s]
+S41|series of the coordinates to 2 terms [3.950 s]
+S41|series of the coordinates to 4 terms [6.770 s]
+S41|series of the coordinates to 8 terms [14.420 s]
+S41|series of the coordinates to 16 terms [36.710 s]
+S41|series of the coordinates to 32 terms [76.120 s]
+S41|series of the coordinates to 64 terms [156.310 s]
+S41|series of the coordinates to 128 terms [319.430 s]
+S41|series of the coordinates to 256 terms [645.690 s]
+S41|series of the coordinates to 300 terms [689.890 s]
+S41|all 91 quadrics vanish on the series modulo p^6000, t^300
+S41|order at P32: Delta 1, n 1, d 0, -3*Delta*n*d 2; leading coefficient a unit: true [905.520 s]
+S41|255 monomials evaluated [1041.650 s]
+S41|coordinate matrix inverted [1549.180 s]
+S41|kappa = 1: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: true, largest height 23666 bits of 29725 available [1556.320 s]
+S41|S recognized with kappa = 1; common denominator 11545 bits
+S41|kappa = 2: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1563.370 s]
+S41|kappa = -3: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1570.410 s]
+S41|kappa = -6: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1577.460 s]
+S41|recognized: true
+DONE|41_SQRT [1577.510 s]
+=== routeB/s42.out ===
+S42|pencil x15 = c*x16: Hilbert polynomial of the base locus on C: 0
+S42|c = 0: algebra of dimension 30; identity holds: true; S nonzero on the section: true [5.910 s]
+S42|c = 1: algebra of dimension 30; identity holds: true; S nonzero on the section: true [11.720 s]
+S42|c = 2: algebra of dimension 30; identity holds: true; S nonzero on the section: true [17.530 s]
+S42|c = 3: algebra of dimension 30; identity holds: true; S nonzero on the section: true [23.440 s]
+S42|c = 4: algebra of dimension 30; identity holds: true; S nonzero on the section: true [29.250 s]
+S42|c = 5: algebra of dimension 30; identity holds: true; S nonzero on the section: true [35.110 s]
+S42|c = 6: algebra of dimension 30; identity holds: true; S nonzero on the section: true [40.870 s]
+S42|c = 7: algebra of dimension 30; identity holds: true; S nonzero on the section: true [46.800 s]
+S42|c = 8: algebra of dimension 30; identity holds: true; S nonzero on the section: true [52.630 s]
+S42|c = 9: algebra of dimension 30; identity holds: true; S nonzero on the section: true [58.570 s]
+S42|c = 10: algebra of dimension 30; identity holds: true; S nonzero on the section: true [64.420 s]
+S42|c = 11: algebra of dimension 30; identity holds: true; S nonzero on the section: true [70.310 s]
+S42|c = 12: algebra of dimension 30; identity holds: true; S nonzero on the section: true [76.140 s]
+S42|c = 13: algebra of dimension 30; identity holds: true; S nonzero on the section: true [81.990 s]
+S42|c = 14: algebra of dimension 30; identity holds: true; S nonzero on the section: true [87.870 s]
+S42|c = 15: algebra of dimension 30; identity holds: true; S nonzero on the section: true [93.800 s]
+S42|c = 16: algebra of dimension 30; identity holds: true; S nonzero on the section: true [99.730 s]
+S42|c = 17: algebra of dimension 30; identity holds: true; S nonzero on the section: true [105.640 s]
+S42|c = 18: algebra of dimension 30; identity holds: true; S nonzero on the section: true [111.560 s]
+S42|identity -3*Delta*n*d = 1*S^2 verified on 19 sections: true
+DONE|42 [111.560 s]

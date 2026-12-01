@@ -13,6 +13,32 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D180 sources (2026-12-02), route B.** Standard results used in
+`dembele/certificates/good-reduction-d180.md` and
+`route-b-plan-d180.md`; cited from memory, statements not re-read in
+the sources during D180.
+
+- **[theorem used, stage 3]** A. Grothendieck, J. Murre, *The tame
+  fundamental group of a formal neighbourhood of a divisor with normal
+  crossings on a scheme* (LNM 208); SGA 1, exp. XIII (Abhyankar's
+  lemma): a cover of a regular scheme tamely ramified along a divisor
+  with normal crossings is locally Kummer, hence smooth over the base
+  when the divisor is relatively étale.
+- **[theorem used, stages 3-4]** Zariski-Nagata purity of the branch
+  locus (SGA 1, exp. X, 3.1).
+- **[theorem used]** Serre-Tate, *Good reduction of abelian varieties*
+  (Néron-Ogg-Shafarevich criterion).
+- **[theorem used, stage 1]** Max Noether's theorem (projective
+  normality of canonical curves), for L_d/p = H^0(C_p, O(d)).
+- **[used in the stage 5 analysis only]** D. Harbater, *Galois groups
+  with prescribed ramification* (1994): a Galois extension of Q
+  ramified only at 2 of degree below 272 has a 2-group as Galois group.
+  Class numbers of Q(zeta_64) (17) and of its subfields, from memory.
+- **[our own, D76]** the double cover w^2 = n/d and its odd branch
+  divisor D17 + P32 (`dembele/certificates/cm-frame-rational-double-cover.md`).
+- **[software]** Magma V2.30-1 on Chatelet (Gröbner bases, integer
+  kernels, LLL, HermiteForm, function fields over finite fields).
+
 **D179 sources (2026-12-01), literature review on reaching the field
 and proving the curve.** Read by four search agents; reading level per
 item is in `dembele/certificates/literature-review-d179.md`. I checked
