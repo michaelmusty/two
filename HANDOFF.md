@@ -1,5 +1,21 @@
 # Session handoff
 
+<!-- D178, 2026-12-01 -->
+
+**Resume here (2026-12-01): exact model of Y over Q in progress (D178); script 32 running on Chatelet at N = 1704 and 3408.**
+Script `dembele/pivot/32_canonical_cubic.m` rewrites the cubic of Y
+over C with the canonical divisor E40 (class E' - D0 + pi^*(D17 +
+3 P32)): Yv^3 - 3 A4 Yv - P7/ell = 0, A4 quartic, P7 septic on C.
+Script `33_joint_cubic.m` (joint lattice, shared denominator) recognizes
+A4 at N = 852: denominator about 5465 bits. P7 needs more precision.
+Remote: `two_remote_magma/pivot_lift/prec_<N>/` with `s32.out`, `cc<N>.m`
+(N = 213 and 852 done; 1704 and 3408 launched 1 December about 15:30
+UTC, detached; expected about 1 and 3 hours). When done: `ln -sf
+cc<N>.m cc_in.m; K=8 magma -b ../33_joint_cubic.m` in `prec_<N>`; at
+3408 script 32 itself should recognize every ratio (lines "all
+recognized"). Then assemble the exact cubic and verify it (D178). The
+block below is the earlier state.
+
 <!-- D177, 2026-11-30 -->
 
 **Resume here (2026-11-30, evening): reassessment after D176 (D177); waiting for the user's choice; nothing running.**

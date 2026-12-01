@@ -1,5 +1,42 @@
 # Decision log
 
+<!-- D178 -->
+
+**D178 (2026-12-01): exact model of Y over Q (option 1 of D177, chosen by the user): the cubic of Y over C in a gauge without a high-order condition at P32; its quartic coefficient is recognized at 673^852.**
+*Gauge.* Script 15 gives the Kummer function h' on X with div(h') =
+Dplus - Dminus + 3E' - 3D0, where E' (degree 120) depends on 79
+auxiliary points, so its coefficients are not rational numbers. The
+class E' - D0 is canonical. Take R0 = pi^*(D17 + 3 P32), of degree 40 =
+genus of X, and E40 = the effective divisor in the class E' - D0 + R0.
+Script `dembele/pivot/32_canonical_cubic.m` computes it from `lx_in.m`:
+G = a rational quadric through D17 + 3 P32 (exact linear algebra, 13-bit
+coefficients), Z = pi^*(div G - D17 - 3 P32), t40 spanning {t in
+L(2 D0 - R'') vanishing on Z}, phi = t40/r, h40 = h' phi^3/G^3. The
+cubic of Y over C is Yv^3 - 3 A4 Yv - P7/ell = 0 with A4 = c' f
+N(t40)/N(r) a quartic form on C, P7 = Tr(h' phi^3) ell a septic form
+(ell = the linear form through B3), up to (A4, P7) -> (mu^2 A4, mu^3
+P7). Canonical numbers: the ratios of the 105 coordinates of A4, of the
+195 coordinates of P7 (monomial bases chosen mod p), and j = p1^2/a1^3.
+*Checks (N = 5, 213, 852):* the space of t is a line mod p and lifts
+(h^0 of the class is 1); h40 tau(h40) = a40^3 at 512 points; A4 lies
+in the quartics and P7 in the septics of C (919 and 829 conditions mod
+p^N), which confirms the divisors, including simple poles of Tr(h40)
+on B3.
+*Recognition.* One ratio at a time (needs twice the height): nothing
+at N = 213 or 852 (random 1001 and 4002 bits). Jointly with a shared
+denominator (script `33_joint_cubic.m`, k = 8 ratios, random 7115 bits
+at N = 852): for A4 three disjoint blocks give shortest vectors of
+5467, 5467, 5468 bits with denominators of 5464 to 5465 bits (small
+factors 2, 41, 233, 3617); P7 is at random size (expected about 3/2 of
+A4, about 8200 bits). So A4/a1 is a rational form of height about 5465
+bits, a third of the 15600 bits of the P32-normalized invariants of
+D172. *Running:* script 32 at N = 1704 and 3408 (`prec_<N>/s32.out`,
+output `cc<N>.m`). *Next:* recognize P7 and j, assemble the exact
+cubic, check it against the 3408 data, then verify it independently
+(reduction at 31 and point counts against Hecke; genus and branching).
+Other choices of R0 (for example pi^*(K_C - L - P32)) may give smaller
+numbers; not tried.
+
 <!-- D177 -->
 
 **D177 (2026-11-30): step back after D176 (user request): what the route can still deliver.**
