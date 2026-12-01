@@ -1,0 +1,340 @@
+Route B (D180): outputs of the scripts on Chatelet, folders routeB (original model of C) and routeB2 (model after script 44). Lines cut at 1500 characters.
+
+=== routeB/s37_4.out ===
+S37|L_2: coordinates of the 136 monomials at most 23 bits [0.300 s]
+S37|L_3: rank 75, 1920 relations of rank 645, multiplication matrices at most 45 bits [14.210 s]
+S37|L_4: rank 105, 5400 relations of rank 1095, multiplication matrices at most 69 bits [137.600 s]
+DONE|37_INTEGRAL_RING [137.660 s]
+=== routeB/s38b_first.out ===
+S38b|Rel: 6825 x 1680, rank 1380 [8.360 s]
+S38b|determinant 1: 110921 bits; gcd so far: 110921 bits [555.740 s]
+S38b|determinant 2: 110919 bits; gcd so far: 2965 bits [1108.160 s]
+S38b|determinant 3: 110926 bits; gcd so far: 2965 bits [1660.120 s]
+S38b|determinant 4: 110917 bits; gcd so far: 2965 bits [2222.700 s]
+S38b|primes below 10^6 dividing the gcd: [ 2, 5, 13, 17, 139, 311 ]; cofactor 1217 bits
+S38b|rank of Rel mod p for these primes: [ <2, 1129>, <5, 1330>, <13, 1335>, <17, 1335>, <139, 1335>, <311, 1335> ]
+DONE|38b [2225.610 s]
+=== routeB/s38b.out ===
+S38b|Rel: 6825 x 1680, rank 1380 [8.600 s]
+S38b|determinant 1: 110921 bits; gcd so far: 110921 bits [560.530 s]
+S38b|determinant 2: 110919 bits; gcd so far: 2965 bits [1113.580 s]
+S38b|primes below 10^6 dividing the gcd: [ 2, 5, 13, 17, 139, 311 ]; cofactor 1217 bits
+S38b|cofactor = 137126333^45 (prime); rank of Rel modulo it: 1335
+S38b|gcd = 34130472662414663682749281002637335958304481565329649225417521040381865581344678933709174286449864573191083477509314990581860718803757724474277254749685839207606642673176396741936007928439607107773506978222273580744705631766725799048766562934370219839826024825093176212897907743064255676182216543359834597538008503802959577945462040711375338244605067574628120384651353083208772996243784697954770557186653697369172265641533350071800056230370459116977681935900896524202561277695264560354212841721391135364479958367391069084656369597641902014090566285243609089530944608438571294759841243773640499004212860216276249353759794323298805780408685018564675722637767516632435818753847523030674295339470163628149741590953179469152479023323385243057174167399049686605422947340238618272762897556762382885373174756343678288588910782065041083112121624533401600000000000000000000000000000000000000000000000000
+S38b|rank of Rel mod p for these primes: [ <2, 1129>, <5, 1330>, <13, 1335>, <17, 1335>, <139, 1335>, <311, 1335> ]
+DONE|38b [1120.440 s]
+=== routeB/s38c.out ===
+S38c|Rel built [8.090 s]
+S38c|5 primes done [59.450 s]
+S38c|10 primes done [110.380 s]
+S38c|15 primes done [160.780 s]
+S38c|20 primes done [211.090 s]
+S38c|25 primes done [262.060 s]
+S38c|30 primes done [313.490 s]
+S38c|35 primes done [364.910 s]
+S38c|40 primes done [416.470 s]
+S38c|rational reconstruction: true; largest height 187 bits of 1199 available
+S38c|120 cubics, primitive as a family, coordinates at most 114 bits [416.710 s]
+S38c|(2) x_e W_ab - x_b W_ae + x_a W_be = 0 in L_4: 560 triples [416.980 s]
+S38c|(3) sum_i (dq/dx_i) W_ib = 0 in L_4: 1456 identities [420.700 s]
+S38c|span of the W_ab in L_3: rank 75 of 75
+S38c|index I_W of the span of the W_ab in L_3: [ <2, 331>, <5, 122>, <13, 122>, <17, 122>, <139, 122>, <311, 122> ], cofactor 535482408861451289913650376613744528838800039132043667396993399453841355012725276195882804041320992079193330385330120928016368260112081464794156832503284917785421686796426988536815478879163626835407766647097663019549495786984262477851834232877617862392114382664282686211576931584343406475833682984336267846700779423072355391044657816142206467916069570937001346014763858273739574114839207827107764183893926838541352944692083295296013447495680654569483633882299351914035446746421372053046414813387204970377718879567809650489614437517492153099591594050409995026649015079976503376386565996943228900416284631954335936160622078899307067186866911711762290675129583064802806131346991370477206473889072005660347148351318446195750358695405971467632865810252686860113360614406830586804423130989658403823781554457797700603948712586604421610924015889368061260624836871516880101684579743050211954593435852541383877586423394586245197450260811455661943373785285411645017691383401886905754757790048246155757289
+S38c|W*L_1 in L_4: rank 105 of 105
+S38c|index of W*L_1 in L_4: [ <2, 327>, <5, 124>, <13, 123>, <17, 123>, <139, 123>, <311, 123> ], cofactor 73428739113177520443978762789111744638477397486433650906021360092309467776646185461153598615943928119741826993797796477305441543486759900264491326268070671230121356769068550440286542116338658254919861600036207622740529669268101042297315745678375775245129253411311854835583206775552891542759526065526528848723884030527767688446734965567368979474212772035474368595068731746009617995349621453956185698366111848339458798164377196414498473573770721500152984417794263736248212044353543622462936342156666726707270214860002362213652482400631322310821579089757339764552616715978879634166008585623314188293707285064152710375828204678298654364319685362068715887960614025495310172901529277216183783848268692909158647960423294242081046871335684813659123078841024752524629105360235648520728732132990517838988342755837601939651372277072009257091963040542775927988841168914301915944673542810557800206160364329728701878747130685023856165215214968519314382500824517857276773739531597816666866533052499888420343878591237
+DONE|38c [429.520 s]
+=== routeB/s38d.out ===
+S38d|#C(F_673) = 670 [72.170 s]
+S38d|evaluation matrix 1680 x 1340; Rel*Ev = 0: true; rank 300 (rank of Omega'_5: 300) [76.590 s]
+DONE|38d [76.590 s]
+=== routeB/s39_31.out ===
+S39|E1: Hilbert polynomial of D17: 17; Delta vanishes on D17: true [0.200 s]
+S39|E2: Hilbert polynomial of V(ell): 30; F7*lambda in (I, ell) for the 7 linear forms through B3: [ true, true, true, true, true, true, true ] [22.010 s]
+S39|M2: V(ell): dimension, degree, reduced, degree of B3, B3 reduced: <0, 30, true, 9, true> [23.200 s]
+S39|M3: F7 has no zero on B3: true
+S39|D17 mod p: degree 17, reduced true, 17 points over F_p^17
+S39|M4: order of vanishing of Delta at the points of D17 and at P32: [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ]
+S39|all checks at p = 31: true
+DONE|39_BRANCH_CHECKS [27.380 s]
+=== routeB/s39_673.out ===
+S39|E1: Hilbert polynomial of D17: 17; Delta vanishes on D17: true [0.200 s]
+S39|E2: Hilbert polynomial of V(ell): 30; F7*lambda in (I, ell) for the 7 linear forms through B3: [ true, true, true, true, true, true, true ] [21.800 s]
+S39|M2: V(ell): dimension, degree, reduced, degree of B3, B3 reduced: <0, 30, true, 9, true> [22.920 s]
+S39|M3: F7 has no zero on B3: true
+S39|D17 mod p: degree 17, reduced true, 17 points over F_p^2
+S39|M4: order of vanishing of Delta at the points of D17 and at P32: [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 7, 1, 1, 1, 1, 1, 1 ]
+S39|all checks at p = 673: false
+DONE|39_BRANCH_CHECKS [24.440 s]
+=== routeB/s40_31.out ===
+S40|G is the quadric of D178; V = second reduced quadric through D17 + 3*P32 [0.390 s]
+S40|E3: F4*V^2 in (I, G^2): true [13.170 s]
+S40|E3: F7*V^3 in (I, G^3): true [160.320 s]
+S40|V(G) on C mod 31: dimension 0, degree 60 [160.340 s]
+S40|  P32
+S40|  orbit of degree 4: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 5: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 6: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 10: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 15: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|M5: 40 points of G_res, all with orders <1, 0, 0, 2, 3>: true [162.430 s]
+S40|M6: zeros of F4 outside V(G): Hilbert polynomial 40; no zero of F7 among them: true [162.550 s]
+S40|all checks at p = 31: true
+DONE|40_TOTAL_RAMIFICATION [162.550 s]
+=== routeB/s40_673.out ===
+S40|G is the quadric of D178; V = second reduced quadric through D17 + 3*P32 [0.390 s]
+S40|E3: F4*V^2 in (I, G^2): true [15.700 s]
+S40|E3: F7*V^3 in (I, G^3): true [162.260 s]
+S40|V(G) on C mod 673: dimension 0, degree 60 [162.290 s]
+S40|  orbit of degree 1: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  P32
+S40|  orbit of degree 1: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 2: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 2: D17
+S40|  orbit of degree 5: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 8: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 8: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|  orbit of degree 15: orders of G, V, ell, F4, F7: <1, 0, 0, 2, 3>
+S40|M5: 39 points of G_res, all with orders <1, 0, 0, 2, 3>: false [172.040 s]
+S40|M6: zeros of F4 outside V(G): Hilbert polynomial 40; no zero of F7 among them: true [172.160 s]
+S40|all checks at p = 673: false
+DONE|40_TOTAL_RAMIFICATION [172.160 s]
+=== routeB/s43_gauge.out ===
+S43|polynomial representatives of the Gaussian cubics ready [0.280 s]
+S43|P32: gcd over the charts: 1860 bits = [ <2, 4>, <3, 3>, <5, 8>, <13, 3>, <17, 2>, <59, 2>, <139, 22>, <257, 2>, <311, 16>, <171007, 2> ] * (cofactor of 1462 bits) [8.900 s]
+S43|B3: algebra of dimension 9 [9.390 s]
+S43|  chart 1: denominators 479 bits, B_b 13969 bits; gcd so far 13969 bits [9.560 s]
+S43|  chart 2: denominators 486 bits, B_b 14439 bits; gcd so far 9424 bits [9.730 s]
+S43|  chart 3: denominators 476 bits, B_b 13665 bits; gcd so far 9145 bits [9.890 s]
+S43|  chart 4: denominators 479 bits, B_b 13805 bits; gcd so far 9145 bits [10.050 s]
+S43|  chart 5: denominators 485 bits, B_b 14460 bits; gcd so far 9145 bits [10.220 s]
+S43|  chart 6: denominators 475 bits, B_b 14277 bits; gcd so far 9145 bits [10.380 s]
+S43|  chart 7: denominators 489 bits, B_b 14396 bits; gcd so far 9119 bits [10.550 s]
+S43|  chart 8: denominators 482 bits, B_b 14318 bits; gcd so far 9119 bits [10.720 s]
+S43|  chart 9: denominators 483 bits, B_b 14282 bits; gcd so far 9095 bits [10.880 s]
+S43|  chart 10: denominators 487 bits, B_b 14358 bits; gcd so far 9095 bits [11.050 s]
+S43|  chart 11: denominators 484 bits, B_b 14378 bits; gcd so far 9095 bits [11.220 s]
+S43|  chart 12: denominators 479 bits, B_b 14400 bits; gcd so far 9095 bits [11.380 s]
+S43|  chart 13: denominators 473 bits, B_b 14271 bits; gcd so far 9095 bits [11.550 s]
+S43|  chart 14: denominators 484 bits, B_b 13789 bits; gcd so far 8801 bits [11.720 s]
+S43|  chart 15: denominators 484 bits, B_b 14434 bits; gcd so far 8801 bits [11.880 s]
+S43|  chart 16: denominators 485 bits, B_b 13801 bits; gcd so far 8801 bits [12.050 s]
+S43|B3: gcd over the charts: 8801 bits = [ <2, 80>, <3, 15>, <5, 23>, <11, 3>, <13, 20>, <17, 18>, <59, 3>, <139, 90>, <257, 3>, <281, 3>, <311, 90>, <14449, 3>, <707647, 3> ] * (cofactor of 6934 bits)
+S43|D17: algebra of dimension 17 [12.610 s]
+S43|  chart 1: denominators 72 bits, B_b 21315 bits; gcd so far 21315 bits [12.770 s]
+S43|  chart 2: denominators 74 bits, B_b 21610 bits; gcd so far 20309 bits [12.930 s]
+S43|  chart 3: denominators 73 bits, B_b 21333 bits; gcd so far 20235 bits [13.080 s]
+S43|  chart 4: denominators 72 bits, B_b 21451 bits; gcd so far 20235 bits [13.240 s]
+S43|  chart 5: denominators 70 bits, B_b 21545 bits; gcd so far 20235 bits [13.390 s]
+S43|  chart 6: denominators 75 bits, B_b 21419 bits; gcd so far 20221 bits [13.540 s]
+S43|  chart 7: denominators 72 bits, B_b 21430 bits; gcd so far 20176 bits [13.700 s]
+S43|  chart 8: denominators 72 bits, B_b 21358 bits; gcd so far 20176 bits [13.850 s]
+S43|  chart 9: denominators 72 bits, B_b 21456 bits; gcd so far 20176 bits [14.000 s]
+S43|  chart 10: denominators 68 bits, B_b 21375 bits; gcd so far 20176 bits [14.160 s]
+S43|  chart 11: denominators 70 bits, B_b 21312 bits; gcd so far 20138 bits [14.310 s]
+S43|  chart 12: denominators 73 bits, B_b 21597 bits; gcd so far 20138 bits [14.470 s]
+S43|  chart 13: denominators 71 bits, B_b 21371 bits; gcd so far 20138 bits [14.620 s]
+S43|  chart 14: denominators 73 bits, B_b 19512 bits; gcd so far 19165 bits [14.750 s]
+S43|  chart 15: denominators 70 bits, B_b 21548 bits; gcd so far 19165 bits [14.900 s]
+S43|  chart 16: denominators 70 bits, B_b 19457 bits; gcd so far 19165 bits [15.030 s]
+S43|D17: gcd over the charts: 19165 bits = [ <2, 10>, <3, 9>, <5, 14>, <7, 2>, <13, 24>, <17, 34>, <37, 2>, <139, 32>, <151, 6>, <311, 32>, <673, 6>, <727, 4>, <5227, 2>, <6971, 2>, <23117, 4>, <189671, 4> ] * (cofactor of 18056 bits)
+DONE|43_UNIFORM [15.150 s]
+=== routeB/s43_norms.out ===
+S43|polynomial representatives of the Gaussian cubics ready [0.360 s]
+S43|P32: gcd over charts and parameters: 1737 bits = [ <2, 6>, <3, 9>, <5, 12>, <13, 9>, <17, 2>, <59, 2>, <139, 28>, <257, 2>, <311, 28>, <171007, 2> ] * (cofactor of 1153 bits) [44.820 s]
+S43|B3: algebra of dimension 9 [45.320 s]
+S43|  chart 1: denominators 479 bits, B_b 8147 bits; gcd so far 8147 bits [45.490 s]
+S43|  chart 2: denominators 486 bits, B_b 8309 bits; gcd so far 6329 bits [45.660 s]
+S43|  chart 3: denominators 476 bits, B_b 8044 bits; gcd so far 6259 bits [45.830 s]
+S43|  chart 4: denominators 479 bits, B_b 8093 bits; gcd so far 6259 bits [46.010 s]
+S43|  chart 5: denominators 485 bits, B_b 8315 bits; gcd so far 6259 bits [46.180 s]
+S43|  chart 6: denominators 475 bits, B_b 8247 bits; gcd so far 6259 bits [46.350 s]
+S43|  chart 7: denominators 489 bits, B_b 8296 bits; gcd so far 6253 bits [46.520 s]
+S43|  chart 8: denominators 482 bits, B_b 8266 bits; gcd so far 6253 bits [46.690 s]
+S43|  chart 9: denominators 483 bits, B_b 8254 bits; gcd so far 6247 bits [46.860 s]
+S43|  chart 10: denominators 487 bits, B_b 8282 bits; gcd so far 6247 bits [47.040 s]
+S43|  chart 11: denominators 484 bits, B_b 8287 bits; gcd so far 6247 bits [47.210 s]
+S43|  chart 12: denominators 479 bits, B_b 8291 bits; gcd so far 6247 bits [47.390 s]
+S43|  chart 13: denominators 473 bits, B_b 8244 bits; gcd so far 6247 bits [47.560 s]
+S43|  chart 14: denominators 484 bits, B_b 8091 bits; gcd so far 6173 bits [47.740 s]
+S43|  chart 15: denominators 484 bits, B_b 8306 bits; gcd so far 6173 bits [47.910 s]
+S43|  chart 16: denominators 485 bits, B_b 8096 bits; gcd so far 6173 bits [48.080 s]
+S43|B3: gcd over the charts: 6173 bits = [ <2, 86>, <3, 24>, <5, 50>, <11, 3>, <13, 47>, <17, 18>, <59, 3>, <139, 63>, <257, 3>, <281, 3>, <311, 63>, <14449, 3> ] * (cofactor of 4598 bits)
+S43|D17: algebra of dimension 17 [48.630 s]
+S43|  chart 1: denominators 72 bits, B_b 13341 bits; gcd so far 13341 bits [48.790 s]
+S43|  chart 2: denominators 74 bits, B_b 13374 bits; gcd so far 13071 bits [48.960 s]
+S43|  chart 3: denominators 73 bits, B_b 13349 bits; gcd so far 13071 bits [49.120 s]
+S43|  chart 4: denominators 72 bits, B_b 13365 bits; gcd so far 13071 bits [49.290 s]
+S43|  chart 5: denominators 70 bits, B_b 13358 bits; gcd so far 13071 bits [49.450 s]
+S43|  chart 6: denominators 75 bits, B_b 13345 bits; gcd so far 13069 bits [49.610 s]
+S43|  chart 7: denominators 72 bits, B_b 13365 bits; gcd so far 13069 bits [49.770 s]
+S43|  chart 8: denominators 72 bits, B_b 13341 bits; gcd so far 13069 bits [49.940 s]
+S43|  chart 9: denominators 72 bits, B_b 13341 bits; gcd so far 13069 bits [50.100 s]
+S43|  chart 10: denominators 68 bits, B_b 13332 bits; gcd so far 13069 bits [50.260 s]
+S43|  chart 11: denominators 70 bits, B_b 13310 bits; gcd so far 13063 bits [50.420 s]
+S43|  chart 12: denominators 73 bits, B_b 13371 bits; gcd so far 13063 bits [50.590 s]
+S43|  chart 13: denominators 71 bits, B_b 13323 bits; gcd so far 13063 bits [50.750 s]
+S43|  chart 14: denominators 73 bits, B_b 12954 bits; gcd so far 12924 bits [50.900 s]
+S43|  chart 15: denominators 70 bits, B_b 13358 bits; gcd so far 12924 bits [51.060 s]
+S43|  chart 16: denominators 70 bits, B_b 12940 bits; gcd so far 12924 bits [51.200 s]
+S43|D17: gcd over the charts: 12924 bits = [ <2, 274>, <3, 51>, <5, 18>, <7, 2>, <13, 20>, <17, 102>, <37, 2>, <139, 14>, <311, 14>, <727, 4>, <5227, 2>, <6971, 2>, <23117, 4>, <189671, 4> ] * (cofactor of 11588 bits)
+DONE|43_UNIFORM [51.290 s]
+=== routeB/s43.out ===
+S43|chart 16: denominators 579 bits; gcd so far 35193 bits [0.420 s]
+S43|chart 15: denominators 612 bits; gcd so far 8318 bits [0.810 s]
+S43|chart 1: denominators 602 bits; gcd so far 8059 bits [1.180 s]
+S43|chart 2: denominators 622 bits; gcd so far 8059 bits [1.580 s]
+S43|chart 7: denominators 616 bits; gcd so far 8059 bits [1.970 s]
+S43|chart 11: denominators 608 bits; gcd so far 8059 bits [2.360 s]
+S43|G27 = [ <2, 137>, <3, 18>, <5, 10>, <13, 90>, <17, 702>, <139, 110>, <311, 110>, <137126333, 110> ] * (cofactor of 1 bits)
+S43|GDelta (from 16 charts and parameters) = [ <2, 11>, <3, 2>, <5, 6>, <13, 3>, <17, 2>, <139, 14>, <311, 12>, <137126333, 12>, <1612138812800617, 2>, <36060795602709089, 2> ] * (cofactor of 1 bits) [5.490 s]
+DONE|43_UNIFORM [5.490 s]
+=== routeB/s44.out ===
+S44|step 1: quadrics of rank 91 modulo 5; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 12 bits; det of the accumulated change [ <5, 1> ]
+S44|step 2: quadrics of rank 91 modulo 5; common singular points: projective dimension -1
+S44|step 1: quadrics of rank 91 modulo 13; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 12 bits; det of the accumulated change [ <5, 1>, <13, 1> ]
+S44|step 2: quadrics of rank 91 modulo 13; common singular points: projective dimension -1
+S44|step 1: quadrics of rank 91 modulo 17; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 12 bits; det of the accumulated change [ <5, 1>, <13, 1>, <17, 1> ]
+S44|step 2: quadrics of rank 91 modulo 17; common singular points: projective dimension -1
+S44|step 1: quadrics of rank 91 modulo 139; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 12 bits; det of the accumulated change [ <5, 1>, <13, 1>, <17, 1>, <139, 1> ]
+S44|step 2: quadrics of rank 91 modulo 139; common singular points: projective dimension -1
+S44|step 1: quadrics of rank 91 modulo 311; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 11 bits; det of the accumulated change [ <5, 1>, <13, 1>, <17, 1>, <139, 1>, <311, 1> ]
+S44|step 2: quadrics of rank 91 modulo 311; common singular points: projective dimension -1
+S44|step 1: quadrics of rank 91 modulo 137126333; common singular points: projective dimension 0
+S44|  new quadrics: largest coefficient 12 bits; det of the accumulated change [ <5, 1>, <13, 1>, <17, 1>, <139, 1>, <311, 1>, <137126333, 1> ]
+S44|step 2: quadrics of rank 91 modulo 137126333; common singular points: projective dimension -1
+DONE|44_CHANGE_LATTICE [0.370 s]
+=== routeB2/s37_4.out ===
+S37|L_2: coordinates of the 136 monomials at most 18 bits [0.390 s]
+S37|L_3: rank 75, 1920 relations of rank 645, multiplication matrices at most 32 bits [17.780 s]
+S37|L_4: rank 105, 5400 relations of rank 1095, multiplication matrices at most 36 bits [179.860 s]
+DONE|37_INTEGRAL_RING [179.940 s]
+=== routeB2/s38b.out ===
+S38b|Rel: 6825 x 1680, rank 1380 [11.170 s]
+S38b|determinant 1: 66635 bits; gcd so far: 66635 bits [107.260 s]
+S38b|determinant 2: 66649 bits; gcd so far: 599 bits [202.950 s]
+S38b|determinant 3: 66647 bits; gcd so far: 593 bits [298.750 s]
+S38b|primes below 10^6 dividing the gcd: [ 2, 7 ]; cofactor 1 bits
+S38b|gcd = 28365829084147412802330913130701296930749144165719783496064063777182196953017926782029247404911842343766977740506938988551529353054572682768757933436325923642019797484190006509568
+S38b|rank of Rel mod p for these primes: [ <2, 1129>, <7, 1380> ]
+DONE|38b [299.390 s]
+=== routeB2/s38c.out ===
+S38c|Rel built [10.910 s]
+S38c|5 primes done [62.280 s]
+S38c|10 primes done [114.090 s]
+S38c|15 primes done [164.620 s]
+S38c|20 primes done [215.350 s]
+S38c|25 primes done [265.900 s]
+S38c|30 primes done [316.760 s]
+S38c|35 primes done [366.500 s]
+S38c|40 primes done [416.310 s]
+S38c|rational reconstruction: true; largest height 205 bits of 1199 available
+S38c|120 cubics, primitive as a family, coordinates at most 103 bits [416.570 s]
+S38c|(2) x_e W_ab - x_b W_ae + x_a W_be = 0 in L_4: 560 triples [416.890 s]
+S38c|(3) sum_i (dq/dx_i) W_ib = 0 in L_4: 1456 identities [421.040 s]
+S38c|span of the W_ab in L_3: rank 75 of 75
+S38c|index I_W of the span of the W_ab in L_3: [ <2, 331> ], cofactor 1
+S38c|W*L_1 in L_4: rank 105 of 105
+S38c|index of W*L_1 in L_4: [ <2, 327> ], cofactor 1
+DONE|38c [422.010 s]
+=== routeB2/s38d.out ===
+S38d|#C(F_673) = 670 [74.100 s]
+S38d|evaluation matrix 1680 x 1340; Rel*Ev = 0: true; rank 300 (rank of Omega'_5: 300) [78.520 s]
+DONE|38d [78.520 s]
+=== routeB2/s43b.out ===
+S43|chart 16: denominators 1285 bits; gcd so far 56571 bits [0.470 s]
+S43|chart 15: denominators 1273 bits; gcd so far 197 bits [4.310 s]
+S43|chart 1: denominators 1252 bits; gcd so far 195 bits [7.920 s]
+S43|chart 2: denominators 967 bits; gcd so far 193 bits [10.460 s]
+S43|chart 7: denominators 1204 bits; gcd so far 193 bits [14.210 s]
+S43|chart 11: denominators 1266 bits; gcd so far 193 bits [18.260 s]
+S43|G27 = [ <2, 164>, <3, 18> ] * (cofactor of 1 bits)
+DONE|43b [18.300 s]
+=== routeB/s41_test.out ===
+S41|255 standard monomials of degree 9 modulo 31 [0.100 s]
+S41|series of the coordinates to 2 terms [0.130 s]
+S41|series of the coordinates to 4 terms [0.140 s]
+S41|series of the coordinates to 8 terms [0.160 s]
+S41|series of the coordinates to 16 terms [0.200 s]
+S41|series of the coordinates to 32 terms [0.280 s]
+S41|series of the coordinates to 64 terms [0.470 s]
+S41|series of the coordinates to 128 terms [0.900 s]
+S41|series of the coordinates to 256 terms [1.770 s]
+S41|series of the coordinates to 300 terms [1.900 s]
+S41|all 91 quadrics vanish on the series modulo p^40, t^300
+S41|order at P32: Delta 1, n 1, d 0, -3*Delta*n*d 2; leading coefficient a unit: true [2.580 s]
+S41|255 monomials evaluated [3.010 s]
+S41|coordinate matrix inverted [3.260 s]
+S41|kappa = 1: sqrt in degree 9 modulo p^40 (all 299 series coefficients): true; rational reconstruction: false [3.280 s]
+S41|kappa = 2: sqrt in degree 9 modulo p^40 (all 299 series coefficients): true; rational reconstruction: false [3.290 s]
+S41|kappa = -3: sqrt in degree 9 modulo p^40 (all 299 series coefficients): true; rational reconstruction: false [3.300 s]
+S41|kappa = -6: sqrt in degree 9 modulo p^40 (all 299 series coefficients): true; rational reconstruction: false [3.320 s]
+S41|recognized: false
+DONE|41_SQRT [3.320 s]
+=== routeB/s41_6000.out ===
+S41|255 standard monomials of degree 9 modulo 31 [0.100 s]
+S41|series of the coordinates to 2 terms [4.000 s]
+S41|series of the coordinates to 4 terms [6.840 s]
+S41|series of the coordinates to 8 terms [14.600 s]
+S41|series of the coordinates to 16 terms [37.150 s]
+S41|series of the coordinates to 32 terms [76.890 s]
+S41|series of the coordinates to 64 terms [157.870 s]
+S41|series of the coordinates to 128 terms [323.190 s]
+S41|series of the coordinates to 256 terms [658.290 s]
+S41|series of the coordinates to 300 terms [703.660 s]
+S41|all 91 quadrics vanish on the series modulo p^6000, t^300
+S41|order at P32: Delta 1, n 1, d 0, -3*Delta*n*d 2; leading coefficient a unit: true [924.890 s]
+S41|255 monomials evaluated [1064.220 s]
+S41|coordinate matrix inverted [1579.680 s]
+S41|kappa = 1: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: true, largest height 23666 bits of 29725 available [1586.820 s]
+S41|kappa = 2: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1593.840 s]
+S41|kappa = -3: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1600.880 s]
+S41|kappa = -6: sqrt in degree 9 modulo p^6000 (all 299 series coefficients): true; rational reconstruction: false [1607.910 s]
+S41|recognized: false
+DONE|41_SQRT [1607.950 s]
+=== routeB/s45.out ===
+S45|series of the coordinates to 2 terms [0.100 s]
+S45|series of the coordinates to 4 terms [0.110 s]
+S45|series of the coordinates to 8 terms [0.110 s]
+S45|series of the coordinates to 16 terms [0.120 s]
+S45|series of the coordinates to 32 terms [0.130 s]
+S45|series of the coordinates to 64 terms [0.150 s]
+S45|series of the coordinates to 128 terms [0.180 s]
+S45|series of the coordinates to 240 terms [0.190 s]
+S45|all 91 quadrics vanish on the series modulo p^11, t^240
+S45|3-adic valuations of N_A, N_P: 0, 3; F4, F7, ell as series modulo 81 [0.250 s]
+S45|B*ell*F4 = F7 modulo 3 has a solution B in L_2: true; solution space dimension 0
+S45|B^2 = F4 modulo 3: true
+S45|3-adic valuation of 2B^2 + F4: 1 (need >= 1); of 2B^3 ell + 3 F4 B ell + F7: 3 (need >= 3)
+S45|A1 in L_4 modulo 3: true; A0 in L_7 modulo 3: true
+DONE|45_PRIME_3 [0.310 s]
+=== routeB/s45c.out ===
+S45c|modulo 3: D17: 119 quadrics, degree 17, reduced true; B3: 7 linear forms, degree 9, reduced false, degree of the reduced scheme 5
+S45c|P32: different <total, [<e, f, d>]> at the two truncations: [
+<1, [ <1, 1, 0>, <2, 1, 1> ]>,
+<1, [ <1, 1, 0>, <2, 1, 1> ]>
+]
+S45c|orbit of degree 1 (on D17: true, on B3: true): different at the two truncations: [
+<3, [ <3, 1, 3> ]>,
+<3, [ <3, 1, 3> ]>
+]
+S45c|orbit of degree 4 (on D17: false, on B3: true): different at the two truncations: [
+<4, [ <3, 1, 4> ]>,
+<4, [ <3, 1, 4> ]>
+]
+S45c|orbit of degree 16 (on D17: true, on B3: false): different at the two truncations: [
+<1, [ <1, 1, 0>, <2, 1, 1> ]>,
+<1, [ <1, 1, 0>, <2, 1, 1> ]>
+]
+S45c|22 geometric points; total degree of the different: 36; genus of the reduced cubic: 64
+DONE|45c [74.230 s]
