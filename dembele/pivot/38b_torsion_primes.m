@@ -44,6 +44,8 @@ end for;
 small := [p : p in PrimesUpTo(10^6) | G mod p eq 0];
 cof := G; for p in small do while cof mod p eq 0 do cof div:= p; end while; end for;
 printf "S38b|primes below 10^6 dividing the gcd: %o; cofactor %o bits\n", small, Ilog2(cof) + 1;
+for e in [1..60] do b, r := IsPower(cof, e); if b and IsProbablePrime(r) then printf "S38b|cofactor = %o^%o (prime); rank of Rel modulo it: %o\n", r, e, Rank(ChangeRing(Rel, GF(r))); end if; end for;
+printf "S38b|gcd = %o\n", G;
 printf "S38b|rank of Rel mod p for these primes: %o\n", [<p, Rank(ChangeRing(Rel, GF(p)))> : p in small];
 printf "DONE|38b [%o s]\n", Cputime();
 quit;

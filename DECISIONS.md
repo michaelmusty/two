@@ -1,5 +1,76 @@
 # Decision log
 
+<!-- D180 -->
+
+**D180 (2026-12-01/02, in progress): route B, chosen by the user: a self-contained proof that the 2-torsion field of Y is nonsolvable and ramified only at 2. Stage 1 (good reduction of C) is done up to one number; stage 2 (branch locus over Q) is done except for one identity.**
+Plan, lemmas and proofs: `dembele/certificates/route-b-plan-d180.md`.
+Statement aimed at: for the curve Y: 2 Z^3 + 3 F4 Z + F7/ell = 0 over C
+(D179), Q(Jac(Y)[2]) is unramified outside 2 and nonsolvable. It does
+not identify the field with Dembélé's.
+*Integral ring of C (script 37).* L_d = image of Z[x]_d, built as
+(L_1 tensor L_(d-1)) modulo the saturation of the commutation relations
+x_i (x_j c) = x_j (x_i c); coordinates = LLL-reduced integer nullspace.
+Multiplication matrices have at most 23, 45, 69 bits for L_1->L_2,
+L_2->L_3, L_3->L_4 (`ring4.m` on Chatelet). Degree 5 and higher are slow
+(more than 30 minutes for degree 5); a run to degree 7 is going.
+*Stage 1: C is smooth modulo p for every prime p outside
+{2, 5, 13, 17, 139, 311, q}, q one prime of about 27 bits.* Lemma 1 of
+the plan: if the Gaussian cubics W_ab (integral family) satisfy
+E_abc = W_ab theta_cb - W_cb theta_ab = 0 in Omega'_5 tensor Z_(p) and
+have no common zero modulo p, then C mod p is smooth. Computed:
+(a) script 38c: the 120 cubics W_ab, by linear algebra modulo 40 primes
+and rational reconstruction (coordinates at most 114 bits), then verified
+exactly through x_e W_ab - x_b W_ae + x_a W_be = 0 (560 triples) and
+sum_i (dq/dx_i) W_ib = 0 (1456 identities) in L_4; these identities
+characterize the Gaussian cubics up to a constant. (b) script 38d: the
+evaluation of Omega'_5 in the fibres at the 670 points of C(F_673) has
+rank 300 = rank of Omega'_5, so an element of Omega'_5 that vanishes
+generically over Q is torsion; hence E_abc is torsion. (c) script 38b:
+the gcd of four determinants det(U Rel V) of size 1380 has 2965 bits and
+equals a product of powers of 2, 5, 13, 17, 139, 311 and a cofactor of
+1217 bits (a prime power, being recomputed); Rel has rank 1335 instead
+of 1380 modulo 5, 13, 17, 139, 311. So Omega'_5 has no p-torsion
+outside these primes. (d) script 38c: the W_ab span a sublattice of L_3
+of index 2^331 5^122 13^122 17^122 139^122 311^122 times a cofactor with
+no prime below 10^6. The same primes appear in (c) and (d); the model of
+C degenerates there (17 was known, D160). The first script 38 (exact
+integer nullspace of the 6825 x 1680 relation matrix) was stopped after
+50 minutes and replaced by (a)-(c).
+*Stage 2, total ramification: the totally ramified points of Y -> C are
+exactly B3* (scripts 39, 40, at p = 31; exact parts over Q). A point is
+totally ramified iff 3 does not divide ord F7 - ord ell and
+3 ord F4 > 2 (ord F7 - ord ell). Exact: Delta = 2 F4^3 ell^2 + F7^2
+vanishes on D17; F7 lambda lies in (I, ell) for the 7 linear forms
+through B3; F4 V^2 lies in (I, G^2) and F7 V^3 in (I, G^3), G the quadric
+of D178, V a second quadric through D17 + 3 P32. Modulo 31: ell has 30
+simple zeros, F7 is nonzero on B3, Delta has simple zeros at the 17
+points of D17 and at P32; the zeros of G other than D17, P32 are 40
+points with orders (G, V, ell, F4, F7) = (1, 0, 0, 2, 3); F4 and F7 have
+no other common zero. The common zeros of F4 and F7 are therefore the 40
+points where the weight-2 coordinate is rescaled (an artifact of the
+gauge), with orders (2, 3), not ramified. At 673 the same checks fail at
+one point: a zero of G meets a point of D17 modulo 673 (Delta has order
+7 there). This is a degeneration of the gauge at 673, to be handled in
+stage 4.
+*Stage 2, simple ramification, not finished.* Needed: -3 Delta n d =
+kappa S^2 with S of degree 9 (then the odd zeros of Delta are D17 + P32).
+Script 41 (power series at P32 over Z/31^m, square root of the series,
+coordinates on 255 monomials): at m = 40 the square root is a form of
+degree 9 modulo 31^40, checked on 44 further series coefficients, for
+the classes kappa = 1, 2, -3, -6 modulo squares of Q_31. Runs at
+m = 6000 and 20000 are going, to recognize S over Q; the identity must
+then be verified exactly (planned: on 19 hyperplane sections).
+*Not done.* The value of q. Stage 3 (uniform good reduction of Y at
+p >= 5 through norms from the residue fields of D17 and B3; gauge
+collisions like the one at 673 will need a second gauge). Stage 4 (the
+primes 5, 13, 17, 139, 311, q, where the model of C degenerates, and
+p = 3). Stage 5 (nonsolvability).
+*Alternatives considered.* Jacobian minors for stage 1: rejected, the
+minors are forms of degree 14 and there are more than 2^30 of them; the
+Gaussian cubics do the same work in degree 3. Proving the branch locus
+modulo one prime only: not valid for simple branch points (two of them
+can meet modulo p), hence the exact identity.
+
 <!-- D179 -->
 
 **D179 (2026-12-01): literature review on reaching the field and on proving the curve (requested by the user); the 3408-digit confirmation of D178 passes; in integral bases the cubic of Y over C has constant 2.**
