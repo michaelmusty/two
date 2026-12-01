@@ -2,7 +2,7 @@
 
 <!-- D178 -->
 
-**D178 (2026-12-01): exact model of Y over Q (option 1 of D177, chosen by the user): the cubic of Y over C in a gauge without a high-order condition at P32; its quartic coefficient is recognized at 673^852.**
+**D178 (2026-12-01): exact model of Y over Q (option 1 of D177, chosen by the user): the cubic of Y over C in a gauge without a high-order condition at P32; the exact cubic is obtained from 673^1704 and has the predicted point counts at 31 and 673.**
 *Gauge.* Script 15 gives the Kummer function h' on X with div(h') =
 Dplus - Dminus + 3E' - 3D0, where E' (degree 120) depends on 79
 auxiliary points, so its coefficients are not rational numbers. The
@@ -24,18 +24,39 @@ p^N), which confirms the divisors, including simple poles of Tr(h40)
 on B3.
 *Recognition.* One ratio at a time (needs twice the height): nothing
 at N = 213 or 852 (random 1001 and 4002 bits). Jointly with a shared
-denominator (script `33_joint_cubic.m`, k = 8 ratios, random 7115 bits
-at N = 852): for A4 three disjoint blocks give shortest vectors of
-5467, 5467, 5468 bits with denominators of 5464 to 5465 bits (small
-factors 2, 41, 233, 3617); P7 is at random size (expected about 3/2 of
-A4, about 8200 bits). So A4/a1 is a rational form of height about 5465
-bits, a third of the 15600 bits of the P32-normalized invariants of
-D172. *Running:* script 32 at N = 1704 and 3408 (`prec_<N>/s32.out`,
-output `cc<N>.m`). *Next:* recognize P7 and j, assemble the exact
-cubic, check it against the 3408 data, then verify it independently
-(reduction at 31 and point counts against Hecke; genus and branching).
-Other choices of R0 (for example pi^*(K_C - L - P32)) may give smaller
-numbers; not tried.
+denominator (script `33_joint_cubic.m`, k = 8 ratios): A4 at N = 852
+(three disjoint blocks, shortest vectors 5467 to 5468 bits against
+7115 random), P7 at N = 1704 (12340 to 12341 bits against 14229).
+Script `34_assemble_cubic.m` then takes the common denominator from the
+blocks and gets every coordinate from it: all 105 coordinates of A4
+are integers of at most 5468 bits and all 195 of P7 of at most 12341
+bits (modulus 16008 bits), so A4 = alpha Ahat, P7 = beta Phat with
+primitive integer vectors. With Yv = (beta/alpha) Z the cubic is
+**jj Z^3 - 3 Ahat Z - Phat/ell = 0**, jj = beta^2/alpha^3. jj is not
+recognized by a lattice at N = 1704, but it is determined exactly: Y is
+simply branched over P32, so the discriminant vanishes there and jj =
+4 Ahat^3 ell^2/Phat^2 at P32. This rational number (2165-bit
+numerator, 10426-bit denominator) equals beta^2/alpha^3 mod 673^1704.
+Exact data: `dembele/pivot/results/canonical_cubic_exact.m` (sha256
+aa014862...7f49); log `dembele/pivot/results/canonical_cubic_log.txt`.
+*Independent check* (script `35_verify_cubic_modp.m`, only the exact
+data: C, D17, B3, P32, the cubic; degenerate fibres by Newton polygons
+over k((t))): #Y(F_31) = 68 and #Y(F_961) = 2818, both equal to the
+Hecke prediction (D80); #Y(F_673) = 692, equal to the prediction of
+D161. 31 was not used anywhere in the p-adic computation.
+*Result:* an explicit curve over Q, the cubic above over the genus-16
+curve C (91 quadrics), with coefficients of up to 12341 bits; smooth
+model of genus 64. Under the assumptions of D158 (C is the Shimura
+quotient and this is the right cover) Dembele's field is contained in
+the field of its 2-torsion. What is checked: the cover is rational,
+branched as expected at P32 and B3, and has the predicted number of
+points at 31 (two degrees) and 673. Not proved: the identification
+with the Shimura curve. *Still running:* script 32 at N = 3408
+(`prec_3408/s32.out`), a confirmation at twice the precision; then
+`34_assemble_cubic.m` there must reproduce the same file.
+*Not tried:* other choices of R0 (for example pi^*(K_C - L - P32)),
+which may give smaller coefficients; a third prime (needs new Hecke
+data, script 02).
 
 <!-- D177 -->
 

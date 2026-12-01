@@ -39,8 +39,12 @@ this map is suspended; the search for a better function (D176)
 finds that the height grows like the square of the order at the base
 point and that heights add over the 65535 points, so sums of an
 evaluation map over V_b are closed as a route unless an integral or
-per-line function is found; route decision with the user; see the
-top of HANDOFF. Local Magma is not
+per-line function is found; the user then chose an exact model of
+Y over Q (D177 option 1), and D178 obtains it: the cubic of Y over C
+in a canonical gauge, integer coefficients up to 12341 bits
+(`dembele/pivot/results/canonical_cubic_exact.m`), with the Hecke
+point counts at 31 (two degrees) and 673; the degree-257 polynomial
+itself stays out of reach (D177); see the top of HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.
 

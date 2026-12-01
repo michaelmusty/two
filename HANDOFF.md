@@ -2,19 +2,26 @@
 
 <!-- D178, 2026-12-01 -->
 
-**Resume here (2026-12-01): exact model of Y over Q in progress (D178); script 32 running on Chatelet at N = 1704 and 3408.**
-Script `dembele/pivot/32_canonical_cubic.m` rewrites the cubic of Y
-over C with the canonical divisor E40 (class E' - D0 + pi^*(D17 +
-3 P32)): Yv^3 - 3 A4 Yv - P7/ell = 0, A4 quartic, P7 septic on C.
-Script `33_joint_cubic.m` (joint lattice, shared denominator) recognizes
-A4 at N = 852: denominator about 5465 bits. P7 needs more precision.
-Remote: `two_remote_magma/pivot_lift/prec_<N>/` with `s32.out`, `cc<N>.m`
-(N = 213 and 852 done; 1704 and 3408 launched 1 December about 15:30
-UTC, detached; expected about 1 and 3 hours). When done: `ln -sf
-cc<N>.m cc_in.m; K=8 magma -b ../33_joint_cubic.m` in `prec_<N>`; at
-3408 script 32 itself should recognize every ratio (lines "all
-recognized"). Then assemble the exact cubic and verify it (D178). The
-block below is the earlier state.
+**Resume here (2026-12-01, 17:00 UTC): exact cubic of Y over C obtained and checked at 31 and 673 (D178); one confirmation run still going on Chatelet.**
+Result: `dembele/pivot/results/canonical_cubic_exact.m` holds the cubic
+cx_j Z^3 - 3 A Z - P/ell = 0 over C (A quartic, P septic, integer
+coordinates up to 12341 bits on the monomials listed there; ell =
+`branch_parameter_linear_form`). Pipeline: script 32 (canonical gauge
+E40, p-adic coordinates, output `cc<N>.m`), 33 (joint lattice test),
+34 (exact vectors and jj from the branch point P32, output
+`cx<N>.m`), 35 (point counts from the exact data). Counts: 68 over
+F_31, 2818 over F_961, 692 over F_673, all equal to the Hecke
+predictions. Log: `dembele/pivot/results/canonical_cubic_log.txt`.
+Remote: `two_remote_magma/pivot_lift/prec_<N>/` (N = 213, 852, 1704
+done) and `verify/`. Still running, detached: script 32 at N = 3408
+(`prec_3408/s32.out`, started 1 December about 15:30 UTC, expected
+about 3 to 4 hours). When DONE: in `prec_3408`, `ln -sf cc3408.m
+cc_in.m; ln -sf ../exact_lists.m .; OUT=cx3408.m magma -b
+../34_assemble_cubic.m` and compare `sha256sum cx3408.m` after
+replacing 3408 by 1704 in its third line with that of `cx1704.m`
+(or compare cx_A, cx_P, cx_j directly). Open choices for the user:
+write-up (option 2 of D177); a gauge with smaller coefficients; a
+third prime. The block below is the earlier state.
 
 <!-- D177, 2026-11-30 -->
 

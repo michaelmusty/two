@@ -1,0 +1,93 @@
+== N = 213
+S32|quadrics through D17 + 3*P32: 25; largest coefficient of the reduced basis 13 bits; G has 13 bits [0.600 s]
+S32|N = 213; 512 evaluation points lifted [61.950 s]
+S32|section values at the evaluation points [66.270 s]
+S32|G*L(2*D0): rank 201 mod p; 823 equations [88.990 s]
+S32|  multiplier 1: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|  multiplier 2: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|t40 exists and is unique mod p^213: h^0(E' - D0 + R0) = 1 [99.150 s]
+S32|evaluation points where N(q) is not a unit: 0
+S32|h40*tau(h40) = a40^3 at all evaluation points [99.860 s]
+S32|monomial bases: 105 quartics, 195 septics [99.960 s]
+S32|A4 is a quartic form on C (all 919 conditions hold mod p^213) [103.570 s]
+S32|P7 is a septic form on C (all 829 conditions hold mod p^213) [116.550 s]
+S32|A4/a1: 105 numbers; bits min 1, median 999, max 1000 (random: 1001); below 0.9*random: 1
+S32|P7/p1: 195 numbers; bits min 1, median 999, max 1000 (random: 1001); below 0.9*random: 1
+S32|j = p1^2/a1^3: 1 numbers; bits min 998, median 998, max 998 (random: 1001); below 0.9*random: 0
+DONE|32_CANONICAL_CUBIC [116.650 s]
+== N = 852
+S32|quadrics through D17 + 3*P32: 25; largest coefficient of the reduced basis 13 bits; G has 13 bits [1.040 s]
+S32|N = 852; 512 evaluation points lifted [504.000 s]
+S32|section values at the evaluation points [531.410 s]
+S32|G*L(2*D0): rank 201 mod p; 823 equations [777.130 s]
+S32|  multiplier 1: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|  multiplier 2: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|t40 exists and is unique mod p^852: h^0(E' - D0 + R0) = 1 [865.360 s]
+S32|evaluation points where N(q) is not a unit: 0
+S32|h40*tau(h40) = a40^3 at all evaluation points [869.880 s]
+S32|monomial bases: 105 quartics, 195 septics [870.000 s]
+S32|A4 is a quartic form on C (all 919 conditions hold mod p^852) [912.280 s]
+S32|P7 is a septic form on C (all 829 conditions hold mod p^852) [1067.980 s]
+S32|A4/a1: 105 numbers; bits min 1, median 4001, max 4002 (random: 4002); below 0.9*random: 1
+S32|P7/p1: 195 numbers; bits min 1, median 4001, max 4002 (random: 4002); below 0.9*random: 1
+S32|j = p1^2/a1^3: 1 numbers; bits min 4001, median 4001, max 4001 (random: 4002); below 0.9*random: 0
+DONE|32_CANONICAL_CUBIC [1068.310 s]
+== N = 1704
+S32|quadrics through D17 + 3*P32: 25; largest coefficient of the reduced basis 13 bits; G has 13 bits [2.010 s]
+S32|N = 1704; 512 evaluation points lifted [1509.630 s]
+S32|section values at the evaluation points [1585.330 s]
+S32|G*L(2*D0): rank 201 mod p; 823 equations [2485.750 s]
+S32|  multiplier 1: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|  multiplier 2: dimension of {t in T0 : t vanishes on Z} mod p: 1
+S32|t40 exists and is unique mod p^1704: h^0(E' - D0 + R0) = 1 [2774.570 s]
+S32|evaluation points where N(q) is not a unit: 0
+S32|h40*tau(h40) = a40^3 at all evaluation points [2787.160 s]
+S32|monomial bases: 105 quartics, 195 septics [2787.300 s]
+S32|A4 is a quartic form on C (all 919 conditions hold mod p^1704) [2950.750 s]
+S32|P7 is a septic form on C (all 829 conditions hold mod p^1704) [3543.960 s]
+S32|A4/a1: 105 numbers; bits min 1, median 5462, max 5467 (random: 8004); below 0.9*random: 105
+S32|A4/a1: all recognized; common denominator 5465 bits
+S32|P7/p1: 195 numbers; bits min 1, median 8003, max 8004 (random: 8004); below 0.9*random: 1
+S32|j = p1^2/a1^3: 1 numbers; bits min 8003, median 8003, max 8003 (random: 8004); below 0.9*random: 0
+DONE|32_CANONICAL_CUBIC [3544.670 s]
+== assembly (34), N = 1704
+S34|A4 block 1: shortest vector 5467 bits (random 14229)
+S34|A4 block 2: shortest vector 5467 bits (random 14229)
+S34|A4 block 3: shortest vector 5468 bits (random 14229)
+S34|A4: block denominators [ 5463, 5464, 5464 ] bits, their lcm 5464 bits
+S34|A4: all 105 numerators from the common denominator: largest 5468 bits (modulus 16008 bits)
+S34|A4: primitive integer vector, largest entry 5468 bits, smallest nonzero 5456 bits, zeros 0; content removed 1 bits
+S34|P7 block 1: shortest vector 12340 bits (random 14229)
+S34|P7 block 2: shortest vector 12341 bits (random 14229)
+S34|P7 block 3: shortest vector 12341 bits (random 14229)
+S34|P7: block denominators [ 12338, 12339, 12339 ] bits, their lcm 12339 bits
+S34|P7: all 195 numerators from the common denominator: largest 12341 bits (modulus 16008 bits)
+S34|P7: primitive integer vector, largest entry 12341 bits, smallest nonzero 12326 bits, zeros 0; content removed 1 bits
+S34|jj from the branch point P32: 2165 / 10426 bits; equal to beta^2/alpha^3 mod p^1704: true
+S34|jj numerator: small factors [ <7, 2>, <19, 1>, <23, 1>, <173, 1>, <14303, 1> ]; denominator: small factors [ <3, 6>, <13, 4>, <578063, 4> ]
+DONE|34_ASSEMBLE [0.840 s]
+== 35, p = 31, e = 2
+S35|fibres 200, points 301 [23.770 s]
+S35|fibres 400, points 595 [47.740 s]
+S35|fibres 600, points 892 [71.680 s]
+S35|fibres 800, points 1156 [95.490 s]
+S35|#C(F_31^2) = 1400 [114.840 s]
+S35|points of C on B3: 0, on D17: 0, at P32: 1; exceptional fibres: 7
+S35|fibres with 0, 1, 2, 3 points: [ 219, 362, 1, 818 ]
+S35|#Y(F_31^2) = 2818; Hecke prediction 2818; match true [116.160 s]
+DONE|35_VERIFY_CUBIC
+== 35, p = 31, e = 1 (EXPECTED 68)
+S35|#C(F_31^1) = 50 [3.310 s]
+S35|points of C on B3: 0, on D17: 0, at P32: 1; exceptional fibres: 5
+S35|fibres with 0, 1, 2, 3 points: [ 9, 27, 1, 13 ]
+S35|#Y(F_31^1) = 68; Hecke prediction 68; match true [3.920 s]
+DONE|35_VERIFY_CUBIC
+== 35, p = 673, e = 1 (Hecke prediction 692, D161)
+S35|fibres 200, points 206 [18.510 s]
+S35|fibres 400, points 402 [36.850 s]
+S35|fibres 600, points 585 [55.150 s]
+S35|#C(F_673^1) = 670 [61.980 s]
+S35|points of C on B3: 0, on D17: 1, at P32: 1; exceptional fibres: 3
+S35|fibres with 0, 1, 2, 3 points: [ 216, 334, 2, 118 ]
+S35|#Y(F_673^1) = 692 [62.380 s]
+DONE|35_VERIFY_CUBIC
