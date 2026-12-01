@@ -1,5 +1,42 @@
 # Decision log
 
+<!-- D177 -->
+
+**D177 (2026-11-30): step back after D176 (user request): what the route can still deliver.**
+*Why the polynomial is out of reach by any sum over torsion points
+(my estimate, not a theorem).* The group fixes the degree: 257 over
+F, 2056 over Q, and each root is attached to an F_256-line of 255
+points. In dimension above 1 no function on J is known whose values
+at torsion points are integral outside a fixed set of primes: a
+torsion point meets the polar divisor modulo a prime of norm N with
+chance about 1/N, for every point separately (D176 (3) shows this at
+genus 3). Even the best case, about one bit per point, gives
+coefficients of about 10^5 bits and needs about 10^6 bits of p-adic
+precision over F; the functions we can actually compute cost hundreds
+to tens of thousands of bits per point. We have reached 32000 bits
+(40 hours for the model alone, four days on 24 cores for the torsion
+at 8000 bits). A function of a line with height of tens of bits would
+change this; none is known to me.
+*What the same data may still give.* C (91 quadrics, coefficients
+below 1000, D140) and the double cover X (D76) are exact over Q. Only
+the cubic step X -> Y is p-adic, and D172 shows it is defined over Q.
+The 15600 bits there come from a normalisation at P32 of order 49
+(D176 (2)), not from the cover. So the cubic may have coefficients of
+moderate size in a gauge fixed without a high-order condition at one
+point, and the 673^3408 model (32000 bits) may already suffice to
+recognise it. Result if it works: an explicit genus-64 curve Y over Q
+whose Jacobian's 2-torsion contains Dembele's field (conditional on
+the D158 assumptions; point counts at 31 and 673 already agree with
+Hecke). That is an explicit curve in the sense of the original
+question of the project, not the degree-257 polynomial.
+*Options put to the user:* (1) bounded attempt at an exact model of Y
+over Q from existing lifts, first step a gauge for the cubic with no
+high-order base-point condition and a test recognition; (2) park the
+construction and write up the state (what is exact, what is p-adic,
+the height obstruction); (3) research question without a schedule: a
+low-height function of an F_256-line. *Recommended:* (1), then (2)
+whatever its outcome. *Outcome:* pending.
+
 <!-- D176 -->
 
 **D176 (2026-11-30): search for a low-height function on the torsion (user chose option (a) of D175): the height grows like the square of the vanishing order at the base point; heights of different points add; no usable function found.**

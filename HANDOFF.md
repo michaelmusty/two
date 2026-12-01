@@ -1,5 +1,15 @@
 # Session handoff
 
+<!-- D177, 2026-11-30 -->
+
+**Resume here (2026-11-30, evening): reassessment after D176 (D177); waiting for the user's choice; nothing running.**
+The degree-257 polynomial is out of reach by sums over torsion points
+(estimate in D177). Proposed instead: (1) bounded attempt at an exact
+model of Y over Q from the existing 673^3408 lift, with a gauge for
+the cubic that has no high-order condition at P32; (2) write up the
+state; (3) open question: a low-height function of an F_256-line.
+Recommended (1) then (2). The block below is the earlier state.
+
 <!-- D176, 2026-11-30 -->
 
 **Resume here (2026-11-30, later): search for a low-height function done (D176); torsion-evaluation route closed unless an integral or per-line function is found; route decision with the user; nothing running.**
