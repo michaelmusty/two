@@ -1,5 +1,28 @@
 # Session handoff
 
+<!-- D180 in progress, 2026-12-01 -->
+
+**Resume here (2026-12-02, 00:00 UTC): route B chosen by the user; stage 1 is computing on Chatelet.**
+Plan and lemmas: `dembele/certificates/route-b-plan-d180.md` (five
+stages). Remote folder: `two_remote_magma/pivot_lift/routeB` (links
+`exact_lists.m`, `cx_in.m`; `ring4.m` = integral ring of C to degree 4
+from script 37, linked as `ring_in.m`).
+Running there, all detached: `38_smooth_C.m` (output `s38.out`, file
+`gw.m` with the Gaussian cubics; slow step: integer nullspace of a
+6825 x 1680 matrix), `38b_torsion_primes.m` (`s38b.out`; four
+determinants of size 1380), `36_integral_forms.m` (`s36.out`, writes
+`ci_N.m` with N_A, N_P; about 10 minutes). In `verify/`:
+`37c_integral_ring.m` with DMAX=7 (`s37c.out`, `ring7c.m`); it may
+take a day and is only needed for the small-integer form of F4, F7.
+`37c_integral_ring.m` on Chatelet is the current
+`dembele/pivot/37_integral_ring.m`.
+When detaching a job through `cocalc.py exec`, redirect the whole
+subshell: `(nohup magma ... > out 2>&1 &) > /dev/null 2>&1`; otherwise
+the call hangs until the job ends, and stopping the call kills the job.
+Next: read N_C from `s38.out`/`s38b.out`; then stages 2 and 3 (branch
+locus over Q, uniform good reduction at p >= 5), which need a
+power-series engine at P32 and evaluation at D17, B3.
+
 <!-- D179, 2026-12-01 -->
 
 **Resume here (2026-12-01, 22:00 UTC): literature review done (D179); the cubic of Y has constant 2 in integral bases; two small jobs may still be running on Chatelet.**

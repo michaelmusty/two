@@ -74,16 +74,8 @@ end function;
 fn, cn := Sm(Numerator(j2)); fd, cd := Sm(Denominator(j2));
 printf "S36|jj' = jj*N_P^2/N_A^3: numerator %o bits = %o * (cofactor of %o bits); denominator %o bits = %o * (cofactor of %o bits)\n", Ilog2(Abs(Numerator(j2))) + 1, fn, Ilog2(cn) + 1, Ilog2(Denominator(j2)) + 1, fd, Ilog2(cd) + 1;
 printf "S36|jj' = %o\n", j2;
-Bt := func<s | Max([Ilog2(Abs(c) + 1) : c in s])>;
-for d in [4, 7] do
-    HL := LLL(Hs[d][1] : Delta := 0.75); Bs[d] := ChangeRing(HL, QQ)/Hs[d][2];
-    printf "S36|L_%o reduced: basis entries (in standard monomials, times the denominator) at most %o bits [%o s]\n", d, Bt(Eltseq(HL)), Cputime();
-    if d eq 4 then F4 := [ZZ!c div NA : c in Eltseq(vA*Bs[4]^-1)]; printf "S36|F4 coordinates in the reduced basis at most %o bits (D178: %o bits)\n", Bt(F4), Bt(cx_A);
-    else F7 := [ZZ!c div NP : c in Eltseq(vP*Bs[7]^-1)]; printf "S36|F7 coordinates in the reduced basis at most %o bits (D178: %o bits)\n", Bt(F7), Bt(cx_P); end if;
-end for;
+// The LLL-reduced bases tried first (D179) are superseded by script 37.
 out := GetEnv("OUT");
-if out cmpne "" and #out gt 0 then
-    PrintFile(out, Sprintf("ci_S4 := %m;\nci_B4 := %m;\nci_S7 := %m;\nci_B7 := %m;\nci_F4 := %m;\nci_F7 := %m;\nci_j := %m;\n", [Exponents(m) : m in S[4]], Bs[4], [Exponents(m) : m in S[7]], Bs[7], F4, F7, j2) : Overwrite := true);
-end if;
+if #out gt 0 then PrintFile(out, Sprintf("ci_NA := %m;\nci_NP := %m;\nci_j := %m;\n", NA, NP, j2) : Overwrite := true); end if;
 printf "DONE|36_INTEGRAL [%o s]\n", Cputime();
 quit;
