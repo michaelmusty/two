@@ -80,9 +80,35 @@ necessary; it fails at 1612138812800617 and 36060795602709089).
 *S at m = 6000.* Script 41 finds, for kappa = 1 only, rational
 coordinates for S with heights up to 23666 bits out of 29725 available;
 this is below the margin I require, so the m = 20000 run decides.
-*Not done.* The exact verification of the identity for S (stage 2).
-Stage 4: the primes 5, 13, 17, 139, 311, q, where this model of C
-degenerates, and p = 3, where the cubic cover is wild. Stage 5
+*Stage 4, the primes 5, 13, 17, 139, 311, q: done by a change of
+lattice.* At each of them all 91 quadrics are singular at one point P of
+P^15(F_p): the model reduces to the cone over a hyperplane section,
+which is the flat limit of a canonical curve under x -> (x_1, p x_2,
+..., p x_16). Script 44 replaces the coordinates by a basis of the
+linear forms vanishing at P modulo p (index p) and saturates the
+quadrics; one step per prime removes the vertex, and the new quadrics
+have at most 12 bits. The six steps together give one global model C'
+(`routeB2/exact_lists.m` on Chatelet, change of basis of determinant
+5*13*17*139*311*q). On C': the Gaussian cubics (script 38c, coordinates
+at most 103 bits, the 560 + 1456 identities verified) span a sublattice
+of L_3 of index 2^331; Rel has full rank 1380 modulo every odd prime
+(script 38b: the gcd of three determinants is 2^a 7^b and the rank
+modulo 7 is 1380); the evaluation rank at 673 is 300 (script 38d). So
+by Lemma 1, C' is smooth modulo every odd prime. The certificate G27 on
+C' (script 43b) is 2^164 3^18: the 27 branch points are distinct modulo
+every p >= 5. With Lemma 2: **Y has good reduction at every prime
+p >= 5**, given stage 2.
+*Stage 4, the prime 3, in progress.* Modulo 3 the cubic is Z^3 =
+F7/ell. Script 45 (series at P32 over Z/3^11): there is a quadric B,
+unique modulo 3, with B ell F4 = F7 and B^2 = F4 modulo 3; with
+Z = B + 3z the cubic becomes 2 z^3 + 2 B z^2 + A1 z + A0/ell with
+A1 = (2B^2 + F4)/3 and A0 = (2 B^3 ell + 3 F4 B ell + F7)/27 integral
+(valuations exactly 1 and 3), A1 in L_4 and A0 in L_7 modulo 3. If the
+curve defined by this cubic over F_3(C) has genus 64, Y has good
+reduction at 3. Script 45b computes that genus with function fields
+over F_3 (running).
+*Not done.* The exact verification of the identity for S (stage 2; the
+m = 20000 run of script 41 is still going). The genus at 3. Stage 5
 (nonsolvability).
 *Alternatives considered.* Jacobian minors for stage 1: rejected, the
 minors are forms of degree 14 and there are more than 2^30 of them; the

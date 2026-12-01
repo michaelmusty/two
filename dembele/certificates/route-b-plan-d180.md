@@ -119,10 +119,22 @@ is wrong with Y.
 
 ## Stage 4. The remaining primes
 
-5, 13, 17, 139, 311, 137126333: the model of C in P^15 degenerates
-there (the same primes in N_Omega, I_W and G27); another integral model
-of C is needed at each. p = 3: C is smooth modulo 3 in this model, but
-the cubic cover is wild. Not designed yet.
+**5, 13, 17, 139, 311, 137126333 (done, D180).** At each of them the
+model in P^15 reduces to a cone over a hyperplane section with vertex a
+rational point P: the coordinates span a lattice of index p^15 in the
+right lattice of differentials. Script 44 passes to the linear forms
+vanishing at P modulo p. The resulting global model C' is smooth modulo
+every odd prime (Lemma 1 with scripts 38b, 38c, 38d on C') and its 27
+branch points are distinct modulo every p >= 5 (script 43b). So Y has
+good reduction at every p >= 5.
+
+**3 (in progress).** C is smooth modulo 3; the cubic is inseparable
+modulo 3 as written. With a quadric B (script 45) and Z = B + 3z it
+becomes 2 z^3 + 2 B z^2 + A1 z + A0/ell, integral and separable modulo
+3. Criterion: if the curve it defines over F_3(C) has genus 64, then Y
+has good reduction at 3 (the special fibre of the normalization of the
+model of C in Q(Y) is reduced of arithmetic genus 64 and birational to
+that curve).
 
 ## Stage 5. Nonsolvability
 
