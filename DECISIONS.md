@@ -60,11 +60,30 @@ degree 9 modulo 31^40, checked on 44 further series coefficients, for
 the classes kappa = 1, 2, -3, -6 modulo squares of Q_31. Runs at
 m = 6000 and 20000 are going, to recognize S over Q; the identity must
 then be verified exactly (planned: on 19 hyperplane sections).
-*Not done.* The value of q. Stage 3 (uniform good reduction of Y at
-p >= 5 through norms from the residue fields of D17 and B3; gauge
-collisions like the one at 673 will need a second gauge). Stage 4 (the
-primes 5, 13, 17, 139, 311, q, where the model of C degenerates, and
-p = 3). Stage 5 (nonsolvability).
+*q = 137126333* (script 38b, second run: the cofactor is q^45 and Rel
+has rank 1335 modulo q).
+*Stage 3: Y has good reduction at every prime outside {2, 3, 5, 13, 17,
+139, 311, q}, given stages 1 and 2.* Lemma 2 of the plan: for p >= 5
+with C smooth modulo p and the 27 branch points distinct modulo p, the
+S3-closure Z -> C is unramified along the fibre (the fibre valuation is
+inert in X with geometric residue extension, and an element outside A3
+would have to act on tame inertia both by inversion and trivially), so
+the tame-cover theorem gives a smooth model. No condition on the
+constant of the cubic is needed. Certificate (script 43): gcd over six
+charts and three linear forms each of (denominators times discriminant
+of the product of the characteristic polynomials on D17, B3, P32) =
+2^137 3^18 5^10 13^90 17^702 139^110 311^110 q^110. Two earlier
+certificates were dropped: norms of derivatives of the discriminant at
+the branch points (they depend on the equation; cofactors of 1153 to
+18056 bits remain), and "Delta is nonzero modulo p" (sufficient, not
+necessary; it fails at 1612138812800617 and 36060795602709089).
+*S at m = 6000.* Script 41 finds, for kappa = 1 only, rational
+coordinates for S with heights up to 23666 bits out of 29725 available;
+this is below the margin I require, so the m = 20000 run decides.
+*Not done.* The exact verification of the identity for S (stage 2).
+Stage 4: the primes 5, 13, 17, 139, 311, q, where this model of C
+degenerates, and p = 3, where the cubic cover is wild. Stage 5
+(nonsolvability).
 *Alternatives considered.* Jacobian minors for stage 1: rejected, the
 minors are forms of degree 14 and there are more than 2^30 of them; the
 Gaussian cubics do the same work in degree 3. Proving the branch locus

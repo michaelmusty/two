@@ -41,9 +41,11 @@ P has dimension at most 1. Proj L is flat over Z with generic fibre of
 dimension 1, so C_p has dimension 1 at P. Hence C_p is regular at P;
 the argument is over the algebraic closure, so C_p is smooth. QED
 
-**Certificate** (script 38): N_Omega = exponent of the torsion of
-Omega'_5 (covers (ii), because E_abc is zero over Q); I_W = index of
-sum W_ab L_2 in L_5 (covers (iii)). N_C = lcm(N_Omega, I_W).
+**Certificate** (scripts 38b, 38c, 38d; D180): the torsion of Omega'_5
+is supported at 2, 5, 13, 17, 139, 311 and q = 137126333 (covers (ii),
+because E_abc is torsion); the index I_W of the span of the W_ab in L_3
+is 2^331 (5 13 17 139 311)^122 times a power of q (covers (iii)).
+N_C = 2 * 5 * 13 * 17 * 139 * 311 * 137126333.
 For p not dividing N_C: C_p is a smooth curve of genus 16, canonically
 embedded, and L_d/p = H^0(C_p, O(d)) for d >= 2 (Noether).
 
@@ -67,32 +69,60 @@ All statements over the algebraic closure of Q.
   modulo p. It can be verified on 19 hyperplane sections.
 - Then the ramification divisor has degree 18 + 2*9 and g(Y) = 64.
 
-## Stage 3. Good reduction of Y at p >= 5, uniformly
+## Stage 3. Good reduction of Y at p >= 5, uniformly (done, D180)
 
-**Lemma 2.** Let p >= 5 with C_p smooth and Delta not identically zero
-on C_p. Let Y'_p be the smooth curve with function field
-F_p(C_p)[Z]/(cubic mod p). Then g(Y'_p) <= g(Y), with equality if and
-only if Y has good reduction at p.
+Let Z -> C be the Galois closure of Y -> C: group S3, quadratic
+subcover X, branch divisor D17 + P32 + B3 over Q (stage 2).
 
-*Proof.* The cubic is separable modulo p, so the normalization N of the
-model of C in Q(Y) is étale over the generic point of C_p. N is finite
-and flat over the regular model, its special fibre is reduced with
-arithmetic genus g(Y) and normalization Y'_p. QED
+**Lemma 2.** Let p >= 5 be a prime such that C_p is smooth and the 27
+branch points are distinct modulo p. Then Z, and hence Y, has good
+reduction at p.
 
-Uniform lower bound g(Y'_p) >= 64: modulo p the cover is ramified at the
-18 points of D17 + P32 if Delta has a simple zero at each of them
-modulo p, and totally ramified at the 9 points of B3 if F7 is nonzero
-and ell has a simple zero there modulo p. Each condition is the
-nonvanishing modulo p of a norm from the residue field of D17 (degree
-17), B3 (degree 9) or P32. Those norms, with the content of the
-quantities, give an integer N_Y. For p >= 5 not dividing N_C N_Y: Y has
-good reduction at p.
+*Proof.* Let v be the valuation of Q(C) given by the fibre C_p.
+(a) X -> C is w^2 = n/d with n, d primitive quadrics, so v is unramified
+in Q(X); the normalization of the smooth model of C in Q(X) is a double
+cover branched along 18 disjoint sections, so it is smooth and X_p is the
+double cover of C_p branched at 18 points, geometrically irreducible.
+Hence v is inert in Q(X) and the residue extension is geometric.
+(b) Inertia of v in Q(Z) is tame, so cyclic, and by (a) it lies in A3.
+The decomposition group is all of S3 (it maps onto Gal(X/C)) and acts on
+tame inertia through the cyclotomic character of the residue field. An
+element of the decomposition group outside A3 acts on A3 by inversion,
+but it acts trivially on the constants, so the character is trivial on
+it. Hence the inertia group is trivial: Z -> C is unramified along C_p.
+(c) The normalization of the smooth model of C in Q(Z) is tamely
+ramified along a divisor with normal crossings (the 27 disjoint
+sections), so it is smooth over Z_(p) (Abhyankar's lemma;
+Grothendieck-Murre). Jac(Y) is an isogeny factor of Jac(Z). QED
+
+No condition on the constant of the cubic is needed: (b) excludes cubic
+twists. The identity of stage 2 (the resolvent is X itself) is what
+makes (a) apply.
+
+**Certificate** (script 43): for six charts b and three integer linear
+forms lambda each, f = product of the characteristic polynomials of
+lambda/x_b on D17 (degree 17), B3 (degree 9) and P32; if p divides
+neither the denominators of the coordinates on the chart nor disc(f),
+the 27 points are distinct modulo p. The gcd over all choices is
+2^137 3^18 5^10 13^90 17^702 139^110 311^110 137126333^110.
+So Y has good reduction at every prime outside
+{2, 3, 5, 13, 17, 139, 311, 137126333}, given stages 1 and 2.
+
+Two earlier certificates were dropped. Norms of derivatives of the
+discriminant of the cubic at the branch points depend on the equation
+(they fail where a zero of G or a double zero of Delta meets a branch
+point modulo p, for example at 673) and their gcds keep unfactored
+cofactors of 1153 to 18056 bits. The condition "Delta is not zero modulo
+p" is sufficient but not necessary: it fails at 1612138812800617 and
+36060795602709089, where the order Z[Z]/(cubic) has index p and nothing
+is wrong with Y.
 
 ## Stage 4. The remaining primes
 
-The odd primes dividing N_C N_Y, one by one (other charts, other
-certificates, or another model of C where the model in P^15 degenerates),
-and p = 3, where the cubic cover is wild. Not designed yet.
+5, 13, 17, 139, 311, 137126333: the model of C in P^15 degenerates
+there (the same primes in N_Omega, I_W and G27); another integral model
+of C is needed at each. p = 3: C is smooth modulo 3 in this model, but
+the cubic cover is wild. Not designed yet.
 
 ## Stage 5. Nonsolvability
 
