@@ -91,3 +91,73 @@ S35|points of C on B3: 0, on D17: 1, at P32: 1; exceptional fibres: 3
 S35|fibres with 0, 1, 2, 3 points: [ 216, 334, 2, 118 ]
 S35|#Y(F_673^1) = 692 [62.380 s]
 DONE|35_VERIFY_CUBIC
+
+=== D179 (2026-12-01): confirmation at 673^3408 ===
+S32|A4/a1: all recognized; common denominator 5465 bits
+S32|P7/p1: 195 numbers; bits min 1, median 12334, max 12341 (random: 16008); below 0.9*random: 195
+S32|P7/p1: all recognized; common denominator 12340 bits
+S32|j = p1^2/a1^3: 1 numbers; bits min 16007, median 16007, max 16007 (random: 16008); below 0.9*random: 0
+DONE|32_CANONICAL_CUBIC [12251.630 s]
+Loading "cc_in.m"
+Loading "exact_lists.m"
+S34|A4 block 1: shortest vector 5467 bits (random 28459)
+S34|A4 block 2: shortest vector 5467 bits (random 28459)
+S34|A4 block 3: shortest vector 5468 bits (random 28459)
+S34|A4: block denominators [ 5463, 5464, 5464 ] bits, their lcm 5464 bits
+S34|A4: all 105 numerators from the common denominator: largest 5468 bits (modulus 32016 bits)
+S34|A4: primitive integer vector, largest entry 5468 bits, smallest nonzero 5456 bits, zeros 0; content removed 1 bits
+S34|P7 block 1: shortest vector 12340 bits (random 28459)
+S34|P7 block 2: shortest vector 12341 bits (random 28459)
+S34|P7 block 3: shortest vector 12341 bits (random 28459)
+S34|P7: block denominators [ 12338, 12339, 12339 ] bits, their lcm 12339 bits
+S34|P7: all 195 numerators from the common denominator: largest 12341 bits (modulus 32016 bits)
+S34|P7: primitive integer vector, largest entry 12341 bits, smallest nonzero 12326 bits, zeros 0; content removed 1 bits
+S34|jj from the branch point P32: 2165 / 10426 bits; equal to beta^2/alpha^3 mod p^3408: true
+S34|jj numerator: small factors [ <7, 2>, <19, 1>, <23, 1>, <173, 1>, <14303, 1> ]; denominator: small factors [ <3, 6>, <13, 4>, <578063, 4> ]
+S34|written cx3408.m
+DONE|34_ASSEMBLE [1.540 s]
+cx3408.m equals cx1704.m except for the comment line naming the precision (cmp, sha256 of lines 4..end equal).
+
+=== D179: test of the forms at primes dividing jj (verify/bp.m, inline) ===
+p = 3: rank of the 105 quartic monomials mod I: 99; A in I: false; P in I: true; v(jj) = -6
+p = 5: rank 102; A in I: false; P in I: false; v(jj) = 0
+p = 7: rank 103; A in I: true; P in I: true; v(jj) = 2
+p = 11: rank 105; A in I: false; P in I: false; v(jj) = 0
+p = 13: rank 104; A in I: true; P in I: true; v(jj) = -4
+p = 17: rank 105; A in I: false; P in I: false; v(jj) = 0
+p = 19: rank 104; A in I: true; P in I: true; v(jj) = 1
+p = 23: rank 103; A in I: true; P in I: true; v(jj) = 1
+p = 29: rank 105; A in I: false; P in I: false; v(jj) = 0
+p = 31: rank 105; A in I: false; P in I: false; v(jj) = 0
+p = 173: rank 104; A in I: true; P in I: true; v(jj) = 1
+p = 14303: rank 104; A in I: true; P in I: true; v(jj) = 1
+p = 578063: rank 104; A in I: true; P in I: true; v(jj) = -4
+(Hilbert polynomial 30t - 15 at every prime listed.)
+
+=== D179: script 36 (integral lattices of forms), run on cx1704.m ===
+Loading "exact_lists.m"
+Loading "cx_in.m"
+S36|Groebner basis over Q: 105 elements [0.740 s]
+S36|degree 2: 256 generators, denominator 709 bits [0.830 s]
+S36|  generators outside the lattice: 0 [0.910 s]
+S36|L_2: index of the standard monomials 712 bits, primes below 10^5: [ 2, 3, 7, 19, 173, 14303 ] [0.910 s]
+S36|degree 3: 720 generators, denominator 2210 bits [1.570 s]
+S36|  generators outside the lattice: 0 [3.730 s]
+S36|L_3: index of the standard monomials 2930 bits, primes below 10^5: [ 2, 3, 7, 13, 19, 173, 2719, 14303 ] [3.740 s]
+S36|degree 4: 1200 generators, denominator 3767 bits [5.960 s]
+S36|  generators outside the lattice: 0 [20.350 s]
+S36|L_4: index of the standard monomials 6712 bits, primes below 10^5: [ 2, 3, 7, 13, 19, 29, 173, 2719, 14303 ] [20.400 s]
+S36|degree 5: 1680 generators, denominator 5325 bits [24.500 s]
+S36|  generators outside the lattice: 0 [71.360 s]
+S36|L_5: index of the standard monomials 12057 bits, primes below 10^5: [ 2, 3, 7, 13, 19, 29, 173, 2719, 14303 ] [71.580 s]
+S36|degree 6: 2160 generators, denominator 6883 bits [78.270 s]
+S36|  generators outside the lattice: 0 [205.770 s]
+S36|L_6: index of the standard monomials 18966 bits, primes below 10^5: [ 2, 3, 7, 13, 19, 29, 173, 2719, 14303 ] [206.620 s]
+S36|degree 7: 2640 generators, denominator 8440 bits [216.340 s]
+S36|  generators outside the lattice: 0 [479.970 s]
+S36|L_7: index of the standard monomials 27437 bits, primes below 10^5: [ 2, 3, 7, 13, 19, 29, 173, 2719, 14303 ] [482.090 s]
+S36|A = N_A*F4 with F4 primitive in L_4: N_A 5105 bits; P = N_P*F7 with F7 primitive in L_7: N_P 11788 bits [491.860 s]
+S36|jj' = jj*N_P^2/N_A^3: numerator 2 bits = [ <2, 1> ] * (cofactor of 1 bits); denominator 1 bits = [] * (cofactor of 1 bits)
+S36|jj' = -2
+S36|L_4 reduced: basis entries (in standard monomials, times the denominator) at most 3751 bits [545.770 s]
+S36|F4 coordinates in the reduced basis at most 446 bits (D178: 5468 bits)

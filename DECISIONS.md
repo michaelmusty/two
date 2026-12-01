@@ -1,5 +1,73 @@
 # Decision log
 
+<!-- D179 -->
+
+**D179 (2026-12-01): literature review on reaching the field and on proving the curve (requested by the user); the 3408-digit confirmation of D178 passes; in integral bases the cubic of Y over C has constant 2.**
+*Review.* Four search agents; report with sources and reading levels:
+`dembele/certificates/literature-review-d179.md`. Findings.
+(1) One published method avoids the additive heights of D175-D177:
+evaluate a level-one Siegel modular form (E4) at the quotients A/K by
+O-stable maximal isotropic subgroups of A[2], from a complex period
+matrix (Elkies-Kieffer, arXiv 2505.22382, section 6: degree 65,
+SL2(F64), dimension 6, about 41 bits per root; van Bommel-Costa-Elkies-
+Keller-Schiavone-Voight, arXiv 2411.07857: degree 17, dimension 4). The
+height of such an invariant is governed by the Faltings height, which
+changes by O(log degree) under isogeny. This is the per-line function
+of small height asked for in D177. (2) It does not reach Dembélé's
+field: the smallest carrier is the conjectural A_f of dimension 16 over
+F (no Shimura curve contains it, D38; the carrier in Jac(Y) has
+dimension 48, D39); 2 splits in the coefficient field, so one root per
+line needs a principal polarization on A_f/L1 or a further sum over 257
+lines; a period matrix from L-values needs Hecke eigenvalues at about
+10^20 ideals (my estimate); the theta step has 2^32 characteristics.
+(3) Nothing else found: no smaller evaluation function, no method to get
+a small generator from approximate conjugates, no easier nonsolvable
+field ramified only at 2, and no published model of any kind for such a
+field; Dembélé's 2020 paper gives no equation for C. (4) Proof of the
+curve: no published technique proves an equation of a Shimura curve of
+this type. Route A is D155 (P10480 jets, then the marked cover, D88).
+Route B is self-contained: good reduction of Y outside 2 (tame argument
+at p >= 5, the wild prime 3 separately), then nonsolvability from
+Frobenius polynomials modulo 2. Route B does not show that the field is
+Dembélé's.
+*Confirmation at 673^3408.* Script 32 at PREC 3408 (12252 s) and script
+34: `cx3408.m` equals `cx1704.m` except for the comment naming the
+precision. The exact cubic of D178 is confirmed at twice the precision.
+*The size of the D178 coefficients is an artifact.* The constant jj
+(2165/10426 bits) has odd and negative valuations, which is impossible
+for primitive forms on a good model. Test at 13 primes (log): at each
+prime dividing jj the 105 quartic monomials of D178 are dependent
+modulo p on C and both A and P vanish on C modulo p. Script
+`dembele/pivot/36_integral_forms.m` builds the lattices L_d = image of
+Z[x]_d in Q[x]_d / I_d for d = 1..7 by L_(d+1) = sum_i x_i L_d
+(multiplication matrices on the standard monomials of a Gröbner basis
+over Q; Hermite form of random integer combinations of the generators
+together with the standard monomials; every generator then tested for
+membership). Index of the standard monomials: 712, 2930, 6712, 12057,
+18966, 27437 bits for d = 2..7. Result: A = N_A F4 with N_A of 5105 bits,
+P = N_P F7 with N_P of 11788 bits, F4 and F7 primitive in L_4 and L_7,
+and jj N_P^2 / N_A^3 = -2 exactly. So Y is
+    2 Z^3 + 3 F4 Z + F7/ell = 0
+over C. In an LLL-reduced basis of L_4 the coordinates of F4 have at
+most 446 bits (D178: 5468). The reduction of L_7 (195-dimensional,
+for the size of F7) was still running when this entry was written; see
+HANDOFF. The reduced basis of L_4 is made of rational combinations of
+standard monomials with entries up to 3751 bits, so 446 bits measures
+F4 against that basis and is not yet the size of an integer polynomial.
+*What this changes.* The model of Y is much smaller than D178 said, and
+the constant 2 is what route B needs at every odd prime: no prime other
+than 2 divides it. It does not change the height of torsion values
+(D175-D176 measured those on exact small curves).
+*Not done.* L_d is the image of Z[x]_d; whether it is saturated at the
+primes where the model of C degenerates is not checked. Integer
+polynomial representatives of F4 and F7 are not written out (the bases
+are rational combinations of standard monomials). No step of route B
+has been carried out. The principal-generator question for the primes
+above 2 of the coefficient field was not computed.
+*Alternatives considered.* Running the Elkies-Kieffer method on A_f:
+rejected, no period matrix. Starting route A: not started, cost in D157
+and not authorized. Log: `dembele/pivot/results/canonical_cubic_log.txt`.
+
 <!-- D178 -->
 
 **D178 (2026-12-01): exact model of Y over Q (option 1 of D177, chosen by the user): the cubic of Y over C in a gauge without a high-order condition at P32; the exact cubic is obtained from 673^1704 and has the predicted point counts at 31 and 673.**

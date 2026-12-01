@@ -13,6 +13,52 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D179 sources (2026-12-01), literature review on reaching the field
+and proving the curve.** Read by four search agents; reading level per
+item is in `dembele/certificates/literature-review-d179.md`. I checked
+the first item in the PDF text.
+
+- **[method that avoids additive heights; not applicable to our carrier]**
+  N. Elkies, J. Kieffer, *Fast evaluation of Riemann theta functions in
+  any dimension* (arXiv 2505.22382), section 6: E4 at the 65 quotients
+  J/K of Jac(X0(271)/w), degree-65 polynomial, conjectural SL2(F64),
+  coefficients of about 800 digits; FLINT `acb_theta`, timings to g = 10.
+- **[same method from L-value periods; closest precedent]** R. van
+  Bommel, E. Costa, N. Elkies, T. Keller, S. Schiavone, J. Voight, *The
+  constructive inverse Galois problem via Hilbert modular forms:
+  realizing the transitive group 17T7* (arXiv 2411.07857). Remark 4.3.13
+  records a torsion computation by Mascot on a genus-4 Shimura curve.
+- **[heights under isogeny]** J. Kieffer, *Degree and height estimates
+  for modular equations on PEL Shimura varieties* (arXiv 2001.04138);
+  F. Pazuki, *Theta height and Faltings height* (arXiv 0907.1458).
+- **[isogeny algorithms, limits]** Dudeanu-Jetchev-Robert-Vuille (arXiv
+  1710.05147); Lubicz-Robert (1001.2016); Dartois (ePrint 2024/1180);
+  Milio (1709.06063); Couveignes-Ezome (1409.0481). Not used.
+- **[state of the art on the field]** Dembélé (arXiv 0811.4379) with
+  Serre's complement; Dembélé-Greenberg-Voight (0906.4374), section 1
+  (constituents 1, 2, 2, 4, 16, 32; coefficient field of the
+  16-dimensional one); Cunningham-Dembélé (1705.03054), Thm 7.3;
+  Dembélé, genus-16 paper (1906.06772), Remark 5.14 (no equation);
+  Roberts, IJNT 7 (2011) (the 5^A polynomials); Dieulefait (1005.4209);
+  Moon-Taguchi (0710.1319); Jones (math/0605649 and *Wild ramification
+  bounds and simple group Galois extensions ramified only at 2*);
+  Ghitza-Yamauchi (2509.00635); Qiu (2509.06175).
+- **[proving equations of Shimura curves; none applies]** Elkies
+  (math/0005160), Hallouin (0707.1617), Guo-Yang (1510.06193), Molina
+  (1004.3675), Voight-Willis (1205.0045), Franc-Masdeu (1201.0356),
+  Masdeu-Torrents (2510.09356).
+- **[proof tools considered for route B]** Brumer-Pacetti-Poor-Tornaría-
+  Voight-Yuen (1805.10873), Faltings-Serre, not usable here; Mascot
+  (2205.14030), large image; Guralnick-Penttila-Praeger-Saxl, PLMS 78
+  (1999), linear groups with primitive-prime-divisor elements; Liu-
+  Lorenzini, Compositio 118 (1999), models under covers; Obus
+  (1208.3909), wild case.
+- **[torsion-evaluation literature, re-read]** Mascot (1211.1635,
+  1312.6418, 1611.01464, 1808.03939, 1810.05885, 2004.14683, 2304.04701),
+  Derickx-van Hoeij-Zeng (1312.6819), Zeng-Yin (1211.1124), Tian
+  (1311.0577), Bosman (0710.1237), Lupoian (2205.13017), Misme
+  (2610.29449, 2611.35310).
+
 **D173 sources (2026-11-24), literature review on height and cost.**
 Read by three search agents (arXiv full texts unless noted); figures
 below are theirs and were not rechecked by a second reading.

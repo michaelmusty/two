@@ -1,5 +1,40 @@
 # Session handoff
 
+<!-- D179, 2026-12-01 -->
+
+**Resume here (2026-12-01, 22:00 UTC): literature review done (D179); the cubic of Y has constant 2 in integral bases; two small jobs may still be running on Chatelet.**
+Read `dembele/certificates/literature-review-d179.md` first. Short
+version: the only published method that avoids the height obstacle
+(modular invariants of the quotients A/K from a period matrix,
+Elkies-Kieffer section 6 and the 17T7 paper) needs a principally
+polarized carrier of small dimension with a period matrix; ours is the
+conjectural 16-dimensional A_f with no curve, so the degree-257
+polynomial stays out of reach. No published model exists for any
+nonsolvable field ramified only at 2.
+State of the curve: the 3408-digit run reproduces
+`dembele/pivot/results/canonical_cubic_exact.m` (D178). Script
+`dembele/pivot/36_integral_forms.m` (Chatelet,
+`two_remote_magma/pivot_lift/verify`, about 10 minutes to the main
+result) shows A = N_A F4, P = N_P F7 with F4, F7 primitive integral forms
+and the cubic 2 Z^3 + 3 F4 Z + F7/ell = 0. Output file `ci1704.m`
+(lattice bases of L_4, L_7 on standard monomials, F4, F7, constant) is
+written when the run ends; check `s36.out` for DONE and copy the file to
+`dembele/pivot/results/` (gzip + base64, see `remote_magma/CHATELET.md`).
+The last stage is an LLL of the 195-dimensional lattice L_7 and may take
+hours. `verify/sm.m` (output `sm.out`) tests whether C is reduced,
+irreducible and nonsingular modulo 3, 5, 7, 11, 13, 17, 19, 23; it is a
+probe for route B and can be killed.
+Open choices for the user: (A) the D155 identification (P10480 jets,
+19.7 to 26.5 active days, 26 GiB short on disk, not authorized);
+(B) the self-contained proof that the 2-torsion field of Y is
+nonsolvable and ramified only at 2 (steps in the review, section II.3;
+hard step: the prime 3); (C) write up the curve as it stands.
+Useful next steps that do not depend on that choice: integer polynomial
+representatives of F4 and F7 with small coefficients (a closest-vector
+problem modulo the ideal; a natural norm is the quotient norm on
+R[x]_d / I_d), and a point count of the new form of the cubic at 31 as a
+regression test (script 35 with the new data).
+
 <!-- D178, 2026-12-01 -->
 
 **Resume here (2026-12-01, 17:00 UTC): exact cubic of Y over C obtained and checked at 31 and 673 (D178); one confirmation run still going on Chatelet.**

@@ -44,7 +44,14 @@ Y over Q (D177 option 1), and D178 obtains it: the cubic of Y over C
 in a canonical gauge, integer coefficients up to 12341 bits
 (`dembele/pivot/results/canonical_cubic_exact.m`), with the Hecke
 point counts at 31 (two degrees) and 673; the degree-257 polynomial
-itself stays out of reach (D177); see the top of HANDOFF. Local Magma is not
+itself stays out of reach (D177); a literature review (D179,
+`dembele/certificates/literature-review-d179.md`) finds one published
+method that avoids the height obstacle (modular invariants of isogenous
+quotients from a period matrix) but it needs a small principally
+polarized carrier, which we do not have; in integral bases the cubic
+of Y is 2 Z^3 + 3 F4 Z + F7/ell = 0 (script 36); proof routes A (D155)
+and B (good reduction plus Frobenius) are described there and neither
+is started; see the top of HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.
 
