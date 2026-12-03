@@ -12,10 +12,14 @@ first. The D180 files are superseded as proofs but kept.
 New scripts: `dembele/pivot/46_saturation.m` (run in `routeB2`),
 `47_orders_mod3.m` (run in `routeB`); outputs appended to
 `dembele/pivot/results/route_b_log.txt`.
-Lean side task (offered, not started): check with Aristotle (harmonic
-MCP; sign-in was pending) the small steps: the S3 inertia step of Lemma
-3(b), disc(2Z^3 + 3aZ + b) = -108(2a^3 + b^2), the substitution
-Z = B + 3z, and the Plücker computation of Lemma 1a.
+Small algebraic steps (discriminant formula, substitution Z = B + 3z,
+the Plücker identities of Lemma 1a, the S3 step of Lemma 3(b)): checked
+symbolically by `dembele/pivot/48_small_checks.py` (needs sympy; passes).
+Lean: the harmonic MCP connector is signed in, but in its current
+version it verifies code (uploaded or inline source files), not
+standalone mathematical statements, and says Lean input returns later;
+the old `aristotle` CLI and its key are not on host otto. No Aristotle
+run was started (runs are billed and need the user's confirmation).
 Open decision for the user, unchanged: route A, write up, or outside
 review first.
 
