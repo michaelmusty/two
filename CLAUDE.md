@@ -58,7 +58,10 @@ at all odd primes after a change of lattice at 5, 13, 17, 139, 311,
 without Hecke operators, so it still needs route A (D155); D181
 writes the proof out in full for review
 (`dembele/certificates/good-reduction-proof-d181.md`) and closes two
-gaps with scripts 46 and 47; see the top of HANDOFF. Local Magma is not
+gaps with scripts 46 and 47; D182 revises that note after a machine
+referee report (Lemma; no error found, about thirty small repairs,
+script 49; `dembele/certificates/lemma-review-d181/`); see the top of
+HANDOFF. Local Magma is not
 licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
 `otto` and is not required.
 

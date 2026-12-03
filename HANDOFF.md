@@ -1,5 +1,25 @@
 # Session handoff
 
+<!-- D182, 2026-12-03 -->
+
+**Resume here (2026-12-03, later): the D181 proof note has been through a machine referee (Lemma) and revised (D182); no error found; next is the user's decision (route A, write-up, or human review).**
+Read `dembele/certificates/good-reduction-proof-d181.md` (revised;
+section 10 lists the changes) and
+`dembele/certificates/lemma-review-d181/referee-report-d181.md` (Lemma's
+report; Lean files under `lean/`). New script
+`dembele/pivot/49_hilbert_mod_p.m` (run in `routeB` and `routeB2`,
+output `s49.out`, appended to the log).
+Lemma session: https://lemma.axiomatic.ai/en/lemma/e32dc99c-5dbb-46dd-b05f-a3183b0185c4
+(conversation id e32dc99c-5dbb-46dd-b05f-a3183b0185c4; plan completed;
+one review question on the last task is waiting for the user, who
+decides it). Lemma runs are billed to the user's account; its report
+was written against the note before revision, so its gap labels refer
+to the old text. Not downloaded: the four per-section reports
+(`referee_sections*.md`, `referee_section5_lemma3.md`), which hold the
+detailed repairs.
+Not done: the Lean files were not recompiled locally; no printed source
+was opened.
+
 <!-- D181, 2026-12-03 -->
 
 **Resume here (2026-12-03): the good-reduction proof is written out in full (D181) and two gaps are closed; next is review, then the user's decision between writing up and route A.**

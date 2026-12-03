@@ -13,6 +13,21 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D182 sources (2026-12-03), the referee report.** Lemma (Axiomatic
+AI's research agent, used through the Claude Code plugin `lemma`,
+session e32dc99c): referee reading of the D181 note and Lean 4 / Mathlib
+formalization of its small steps
+(`dembele/certificates/lemma-review-d181/`); role: independent machine
+review, not a human referee; citations checked from memory only. Lean
+4.33.0 and Mathlib (commit db584cd6, 2026-08-10): toolchain of those
+files. S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron models*, §9.4
+Prop. 4 (relative Jacobian of a smooth proper curve is an abelian
+scheme): cited in section 7 of the note, from memory. Serre, *Corps
+locaux*, III §6 Prop. 13 (different exponent at wild ramification):
+cited in 6.3, from memory. No longer used in the proof after D182:
+Serre *Algèbre locale* (replaced by a direct freeness argument), SGA 1
+X/XIII and Grothendieck–Murre (replaced by a Kummer argument).
+
 **D181 sources (2026-12-03), the written proof.** Used in
 `dembele/certificates/good-reduction-proof-d181.md`; cited from memory,
 statements not re-read in the sources.

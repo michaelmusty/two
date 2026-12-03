@@ -1,5 +1,52 @@
 # Decision log
 
+<!-- D182 -->
+
+**D182 (2026-12-03): machine referee report on the D181 proof (Lemma, Axiomatic); all its points repaired in the note; one new check (script 49).**
+The user asked to try Axiomatic's Lemma agent after the Aristotle
+connector turned out to accept code only. A Lemma session in plan mode
+(seven tasks: four referee readings by section, two Lean tasks, one
+report) was approved and started by the user in the browser. Its
+outputs are in `dembele/certificates/lemma-review-d181/`
+(`referee-report-d181.md`, three Lean files).
+*Verdict of the report.* No mathematical error. About thirty places
+where a hypothesis or a short argument was missing, each with a repair;
+three places where the note did not say what a script certifies. Every
+citation was checked from memory only (Lemma did not open the sources).
+The Magma outputs were taken as given.
+*What I did with it.* I checked each point myself before changing the
+note. Script-side items (Lemma could not see the scripts): script 46
+does check the ranks (P1); script 43b was run on C' and its integer
+includes the denominators (G7); script 38b uses integer matrices U, V
+with entries in {-1,0,1}, not unimodular ones as the note said (B1);
+scripts 45, 47 expand in a coordinate chosen by a nonvanishing Jacobian
+minor (C6.1, C6.3). New script 49 shows that the quadrics modulo 3, 31,
+673 generate the ideal of the fibre (Hilbert series
+(1+14t+14t^2+t^3)/(1-t)^2, both models), so the schemes used by scripts
+38d, 39, 40, 45, 47 are the fibres of the model (C31, D1).
+*Changes to the proof (section 10 of the note lists them).* Proposition
+1 now proves freeness over F_p[l1, l2] directly, with no citation.
+Lemma 3(b): the residue field and the equivariance of the tame
+character are proved, not cited. Lemma 3(c): Abhyankar's lemma is
+replaced by a direct Kummer argument on the strict henselization (the
+report pointed out that tameness at a characteristic-0 generic point is
+vacuous; what is used is that 3 is a unit), and smoothness of the
+quotient by the involution is argued. Section 6: integrality in the
+parity step now needs only that a discrete valuation ring is integrally
+closed; irreducibility is proved before separability. The rank of Rel
+over Q is shown to be exactly 1380 by lifting the evaluation matrix.
+*Lean.* Formally verified by Lemma (Lean 4.33.0, Mathlib of
+2026-08-10; not recompiled here): the group-theoretic end of Lemma
+3(b), the identities of Lemma 1a, the Newton-polygon case analyses, the
+discriminant and substitution identities, the integer arithmetic. No
+step is verified as a whole.
+*Alternatives.* Leave the citations (SGA 1, Serre) and add hypotheses:
+rejected where a short self-contained argument exists, because nobody
+has opened the printed sources.
+*Status.* Theorem of D180 unchanged, no known gap. Still not read by a
+human other than the user; citations still unchecked against print.
+The user's decision (route A, write-up, further review) is still open.
+
 <!-- D181 -->
 
 **D181 (2026-12-02/03): the good-reduction proof written out in full for review; two gaps found and closed by new exact checks.**
