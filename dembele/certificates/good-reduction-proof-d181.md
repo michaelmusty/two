@@ -86,7 +86,9 @@ Cohen–Macaulay. Equality holds.
 Script 46 computes, for 24 pairs $(\lambda_1,\lambda_2)$, the product
 $N(\lambda_1,\lambda_2)$ of the orders of the torsion subgroups of
 $T_1,\dots,T_4$ (elementary divisors of integer matrices of size at most
-$150\times 105$). The gcd of the 24 numbers is $4$. So for every odd $p$
+$150\times 105$). For each pair the script first checks that the ranks
+of $T_1,\dots,T_4$ are $14, 14, 1, 0$ and discards the pair otherwise
+(none of the 24 was discarded). The gcd of the 24 numbers is $4$. So for every odd $p$
 one of the pairs has no $p$-torsion.
 
 (a) A Cohen–Macaulay graded ring of dimension 2 has depth 2 at the
