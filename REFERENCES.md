@@ -13,6 +13,27 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D181 sources (2026-12-03), the written proof.** Used in
+`dembele/certificates/good-reduction-proof-d181.md`; cited from memory,
+statements not re-read in the sources.
+
+- **[theorem used, Proposition 1]** J.-P. Serre, *Algèbre locale.
+  Multiplicités*, LNM 11, ch. IV: for a system of parameters q of a
+  module M, length(M/qM) >= e(q, M), with equality exactly when M is
+  Cohen-Macaulay. Used to show L/pL is Cohen-Macaulay from script 46.
+- **[theorem used, Lemma 3(b)]** J.-P. Serre, *Corps locaux*, ch. IV §2:
+  the tame inertia character and its compatibility with the action of
+  the decomposition group.
+- **[theorem used, section 6.2 and Lemma 1]** Q. Liu, *Algebraic
+  geometry and arithmetic curves*: finiteness of normalization, flatness
+  of a Cohen-Macaulay scheme finite over a regular one, Zariski's
+  connectedness theorem.
+- **[theorem used, section 7]** J.-P. Serre, J. Tate, *Good reduction of
+  abelian varieties*, Ann. of Math. 88 (1968), Thm 1.
+- **[tool, offered]** Aristotle (Harmonic), through the harmonic.fun MCP
+  connector the user added on 2026-12-02: intended for Lean checks of
+  the small algebraic steps; sign-in pending, nothing run.
+
 **D180 sources (2026-12-02), route B.** Standard results used in
 `dembele/certificates/good-reduction-d180.md` and
 `route-b-plan-d180.md`; cited from memory, statements not re-read in

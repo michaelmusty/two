@@ -383,3 +383,40 @@ S42|c = 17: algebra of dimension 30; identity holds: true; S nonzero on the sect
 S42|c = 18: algebra of dimension 30; identity holds: true; S nonzero on the section: true [111.560 s]
 S42|identity -3*Delta*n*d = 1*S^2 verified on 19 sections: true
 DONE|42 [111.560 s]
+=== routeB2/s46.out (D181) ===
+S46|choice 1: N has 1572 bits; gcd so far [ <2, 4>, <3, 7>, <29, 1> ], cofactor 89787316445974714228412251028865973692172393838374704949438997376451667961013612350976547854252645751323216497064841329040031608979237882950531855888881605692598021117286359399908505624152533295771725426135712058228402813780606759014436121987447745087310092907295109740650331850408716170035164220403818342192102117297076624866525136098506799086478095420965829506050473090678954634310638012970016879265609395230406654142466010619339645950255549408008763244324871547819 [0.540 s]
+S46|choice 2: N has 1528 bits; gcd so far [ <2, 4>, <3, 1> ], cofactor 1 [1.000 s]
+S46|choice 3: N has 1463 bits; gcd so far [ <2, 4> ], cofactor 1 [1.350 s]
+S46|choice 4: N has 1440 bits; gcd so far [ <2, 4> ], cofactor 1 [1.690 s]
+S46|choice 5: N has 1655 bits; gcd so far [ <2, 2> ], cofactor 1 [2.100 s]
+S46|choice 6: N has 1673 bits; gcd so far [ <2, 2> ], cofactor 1 [2.500 s]
+S46|choice 7: N has 1701 bits; gcd so far [ <2, 2> ], cofactor 1 [3.080 s]
+S46|choice 8: N has 1678 bits; gcd so far [ <2, 2> ], cofactor 1 [3.480 s]
+S46|choice 9: N has 1536 bits; gcd so far [ <2, 2> ], cofactor 1 [3.880 s]
+S46|choice 10: N has 1670 bits; gcd so far [ <2, 2> ], cofactor 1 [4.280 s]
+S46|choice 11: N has 1683 bits; gcd so far [ <2, 2> ], cofactor 1 [4.820 s]
+S46|choice 12: N has 1571 bits; gcd so far [ <2, 2> ], cofactor 1 [5.200 s]
+S46|choice 13: N has 1713 bits; gcd so far [ <2, 2> ], cofactor 1 [5.620 s]
+S46|choice 14: N has 1610 bits; gcd so far [ <2, 2> ], cofactor 1 [6.020 s]
+S46|choice 15: N has 1701 bits; gcd so far [ <2, 2> ], cofactor 1 [6.420 s]
+S46|choice 16: N has 1623 bits; gcd so far [ <2, 2> ], cofactor 1 [6.820 s]
+S46|choice 17: N has 1616 bits; gcd so far [ <2, 2> ], cofactor 1 [7.200 s]
+S46|choice 18: N has 1646 bits; gcd so far [ <2, 2> ], cofactor 1 [7.610 s]
+S46|choice 19: N has 1528 bits; gcd so far [ <2, 2> ], cofactor 1 [8.000 s]
+S46|choice 20: N has 1703 bits; gcd so far [ <2, 2> ], cofactor 1 [8.540 s]
+S46|choice 21: N has 1628 bits; gcd so far [ <2, 2> ], cofactor 1 [8.940 s]
+S46|choice 22: N has 1661 bits; gcd so far [ <2, 2> ], cofactor 1 [9.420 s]
+S46|choice 23: N has 1577 bits; gcd so far [ <2, 2> ], cofactor 1 [9.950 s]
+S46|choice 24: N has 1686 bits; gcd so far [ <2, 2> ], cofactor 1 [10.400 s]
+S46|gcd of N over 24 choices: [ <2, 2> ], cofactor 1
+S46|rational_numerator: 136 coefficients, common denominator [], content in L_2 of the cleared form []; so the form is 1 times a primitive element of L_2
+S46|rational_denominator: 136 coefficients, common denominator [], content in L_2 of the cleared form []; so the form is 1 times a primitive element of L_2
+DONE|46_SATURATION
+=== routeB/s47.out (D181) ===
+S45c|modulo 3: D17: 119 quadrics, degree 17, reduced true; B3: 7 linear forms, degree 9, reduced false, degree of the reduced scheme 5
+S47|P32 (on D17: false, on B3: false): orders of [ell, A0, A1, B, n, d] = [ 1, 1, 1, 2, 1, 2 ]
+S47|orbit of degree 1 (on D17: true, on B3: true): orders of [ell, A0, A1, B, n, d] = [ 1, 0, 0, 0, 4, 3 ]; c0 = -1; totally ramified by the Newton polygon: true; ord(n) + ord(d) odd: true; different exponent >= 3
+S47|orbit of degree 4 (on D17: false, on B3: true): orders of [ell, A0, A1, B, n, d] = [ 2, 0, 0, 0, 4, 0 ]; c0 = -2; totally ramified by the Newton polygon: true; ord(n) + ord(d) odd: false; different exponent >= 4
+S47|orbit of degree 16 (on D17: true, on B3: false): orders of [ell, A0, A1, B, n, d] = [ 0, 0, 0, 0, 1, 0 ]; c0 = 0; totally ramified by the Newton polygon: false; ord(n) + ord(d) odd: true; different exponent >= 1
+S47|22 geometric points; degree of the different >= 36; genus of the reduced cubic >= 64
+DONE|47

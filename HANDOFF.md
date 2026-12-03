@@ -1,5 +1,24 @@
 # Session handoff
 
+<!-- D181, 2026-12-03 -->
+
+**Resume here (2026-12-03): the good-reduction proof is written out in full (D181) and two gaps are closed; next is review, then the user's decision between writing up and route A.**
+Read `dembele/certificates/good-reduction-proof-d181.md`. It is
+self-contained: statement, Proposition 1 (L/pL Cohen-Macaulay, script
+46), Lemma 1 (smoothness of C'), Lemma 2 (specialization), section 4
+(branch locus and genus over Q), Lemma 3 (p >= 5), section 6 (p = 3,
+script 47), table of computations, list of what a reviewer should check
+first. The D180 files are superseded as proofs but kept.
+New scripts: `dembele/pivot/46_saturation.m` (run in `routeB2`),
+`47_orders_mod3.m` (run in `routeB`); outputs appended to
+`dembele/pivot/results/route_b_log.txt`.
+Lean side task (offered, not started): check with Aristotle (harmonic
+MCP; sign-in was pending) the small steps: the S3 inertia step of Lemma
+3(b), disc(2Z^3 + 3aZ + b) = -108(2a^3 + b^2), the substitution
+Z = B + 3z, and the Plücker computation of Lemma 1a.
+Open decision for the user, unchanged: route A, write up, or outside
+review first.
+
 <!-- D180, 2026-12-02 -->
 
 **Resume here (2026-12-02, 05:00 UTC): route B is finished as far as it goes (D180). g(Y) = 64 and Jac(Y) has good reduction at every odd prime, so Q(Jac(Y)[2]) is ramified only at 2. Nonsolvability is not reachable by this route; the user has to choose what next.**

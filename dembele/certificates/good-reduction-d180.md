@@ -1,5 +1,10 @@
 # Y has good reduction at every odd prime (D180)
 
+**Superseded as a proof by `good-reduction-proof-d181.md` (2026-12-03),
+which writes every argument out, closes a gap in Lemma 2 (script 46) and
+replaces the truncated computation at 3 (script 47). Kept as the D180
+record.**
+
 Date: 2026-12-02. Status: every step below is computed and logged
 (`dembele/pivot/results/route_b_log.txt`), including the exact
 verification of identity (S) by script 42 (true on all 19 sections). Lemmas and proofs are in

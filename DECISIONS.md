@@ -1,5 +1,41 @@
 # Decision log
 
+<!-- D181 -->
+
+**D181 (2026-12-02/03): the good-reduction proof written out in full for review; two gaps found and closed by new exact checks.**
+The user asked whether Lean verification would help; my answer: only for
+small algebraic and group-theoretic steps, because the geometric inputs
+(Abhyankar's lemma, purity, normalization) are not in Mathlib and the
+computations live in Magma. Chosen instead: write every argument out
+(`dembele/certificates/good-reduction-proof-d181.md`), with Lean checks
+of the small steps as a side task once the Aristotle connector is
+signed in (not done yet).
+*Gap 1 (found while writing).* D180 used "a form primitive in L_d does
+not vanish on C mod p" (for n, d in Lemma 2 and for the reductions at
+3) without proof; smoothness of C mod p does not imply it (a smooth
+fibre can lie in a hyperplane). Closed by script 46: for 24 pairs of
+linear forms the torsion of L_d/(l1 L_(d-1) + l2 L_(d-1)), d <= 4, has
+orders with gcd 4, so L/pL has a system of parameters of length 30 =
+multiplicity and is Cohen-Macaulay for every odd p (Serre). The same
+script shows n and d are primitive in L_2 of the model C'.
+*Gap 2 (known weak point).* The different at 3 came from truncated
+function fields (script 45c). Replaced by script 47: only a lower bound
+36 for the degree of the different is needed (the genus of the reduced
+curve is at most 64 automatically), and it follows from exact orders of
+vanishing of ell, A0, A1, B, n, d at the 22 points: parity of the
+different from disc(g) n d = square, and wild total ramification from a
+one-slope Newton polygon. Result: degree >= 1 + 16 + 4*4 + 3 = 36.
+*Other changes.* Lemma 1 is now stated with the hypotheses the scripts
+verify (identities 1-3 for the Gaussian cubics, no p-torsion in
+Omega'_5, evaluation rank) and the passage to E_abc = 0 is proved
+(Lemma 1a); the specialization arguments of stage 2 are written out
+(Lemma 2 of the note and section 4.2); the numbering of the lemmas
+differs from the D180 plan (old Lemma 2 is Lemma 3).
+Alternatives not taken: formalizing the geometric part in Lean (out of
+reach); leaving the D180 sketches as the record.
+Outcome: the theorem of D180 stands, with no known gap; still unreviewed
+by a second person.
+
 <!-- D180 -->
 
 **D180 (2026-12-01/02): route B, chosen by the user. Result: g(Y) = 64 and Jac(Y) has good reduction at every odd prime, so Q(Jac(Y)[2]) is ramified only at 2; this uses no Shimura or Hecke input. Nonsolvability is not provable by this route.**
