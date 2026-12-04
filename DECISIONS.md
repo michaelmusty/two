@@ -1,5 +1,42 @@
 # Decision log
 
+<!-- D184 -->
+
+**D184 (2026-12-04): Lemma survey of alternatives to route A finished; nothing cheaper found; route A stays the only proof route. An outside reader's suggestion (moduli interpretation, Viehweg-Zuo) was assessed and does not apply.**
+Report: `dembele/certificates/lemma-survey-d183/alternatives-survey-d184.md`
+(per-task files in the same folder). Verdicts, as Lemma gives them:
+Faltings-Serre is circular at 2 and needs real multiplication at odd
+primes; modularity lifting needs what is to be proved; automorphisms and
+stable reduction are necessary conditions only; an isogeny of Jacobians
+does not give the curve; certified endomorphisms are out of range at
+genus 16 and 64; no discriminant bound is available at 2. Nonsolvability
+needs less than the identification of C (an odd-degree isogeny from a
+factor of Jac(Y) to a modular abelian variety would do) but no method
+supplies it. Stage 5 of `route-b-plan-d180.md` (my argument that
+Frobenius data cannot give nonsolvability) has gaps and overstates its
+conclusion: Harbater's order bound is the wrong tool for the block
+permutation group (a classification of fields of degree at most 8 is
+needed), the case n >= 2 needs ray class groups, one step is circular,
+and the factor of Frobenius at 31 it assumes was never computed. The
+plan file is not edited; this entry is the correction.
+Moduli interpretation (suggested by S. Schiavone, after Bouchet,
+Hanselman, Pieper, Schiavone, arXiv:2510.00093): the Viehweg-Zuo
+criterion certifies a family of abelian varieties one already has; the
+families here (dimension 32 after Carayol's unitary twist, 256 for the
+corestriction) are only known over the Shimura curve itself, so the
+argument is circular; the base has 72 moduli where theirs is rigid.
+Reliability: tasks 2 to 4 cite every source from memory, against the
+agreed reading depth and a reminder; only task 5 opened its sources, in
+part. The structural negatives do not depend on theorem numbers; the
+cost estimates and the citations are unchecked.
+One check redone here: zeta_F(-1) = 5820 for F = Q(zeta_32)^+, so the
+volume formula gives Euler characteristic 1455/32 for the normalizer
+group, equal to the orbifold Euler characteristic of C with 17 points of
+order 2, 9 of order 3, one of order 32 and genus 16
+(`lemma-survey-d183/own_check_zeta_euler.py`). Consistency, not proof.
+The user reviewed each task (approved 3, 4, 5; task 5 was replaced at the
+user's instruction). Open: route A or write-up, the user's decision.
+
 <!-- D183 -->
 
 **D183 (2026-12-04): cover summary for an outside reader; Lemma asked for a survey of alternatives to route A.**

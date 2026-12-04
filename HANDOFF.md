@@ -1,5 +1,20 @@
 # Session handoff
 
+<!-- D184, 2026-12-04 -->
+
+**Resume here (2026-12-04, later): the Lemma survey of alternatives to route A is finished (D184): nothing cheaper; next is the user's decision between route A and a write-up.**
+Report: `dembele/certificates/lemma-survey-d183/alternatives-survey-d184.md`;
+D184 in DECISIONS has the verdicts, the correction to stage 5 of
+`route-b-plan-d180.md`, and the reliability caveat (tasks 2 to 4 cite
+from memory). Session:
+https://lemma.axiomatic.ai/en/lemma/0a85c07d-d5fd-439f-8c3c-cc6a816edea7
+(a review of the last task may be waiting there; the user decides it).
+An outside reader (S. Schiavone) has the repository and the summary
+`reader-summary-d183.md`; his moduli-interpretation suggestion is
+assessed in section 4 of the report (does not apply). Not done: nobody
+has read the sources behind the survey's sections 2 and 3; the Lean
+files of D182 are still not recompiled locally.
+
 <!-- D183, 2026-12-04 -->
 
 **Resume here (2026-12-04): reader summary written (D183); a Lemma session on alternatives to route A is in plan mode and waits for the user's approval.**

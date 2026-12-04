@@ -13,6 +13,25 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D184 sources (2026-12-04), the survey of alternatives to route A.**
+Lemma (Axiomatic), session 0a85c07d: desk survey
+(`dembele/certificates/lemma-survey-d183/`); role: machine survey, its
+sections 2 and 3 cite from memory. S. Schiavone: suggested the
+moduli-interpretation approach (personal communication to the user) and
+asked the questions answered in the session. T. Bouchet, J. Hanselman,
+A. Pieper, S. Schiavone, *Mumford-type Shimura curves contained in the
+Torelli locus*, arXiv:2510.00093: the method assessed (Theorem 4.3,
+stacky Viehweg-Zuo criterion); read in part by Lemma and, for the
+abstract and first sections, by a fetch agent here. E. Viehweg, K. Zuo,
+*A characterization of certain Shimura curves in the moduli stack of
+abelian varieties*, arXiv:math/0207228 (Prop. 0.3, Lemma 2.1): quoted by
+Lemma from the arXiv version. H. Carayol, *Sur la mauvaise réduction des
+courbes de Shimura*, Compositio Math. 59 (1986): moduli problem of the
+unitary twist (abelian schemes of relative dimension 4d); quoted by
+Lemma from an OCR copy. B. Moonen, *A classification of Shimura curves
+in A_g*, arXiv:2405.20673: quoted by Lemma. None of these is used in a
+proof in this repository.
+
 **D182 sources (2026-12-03), the referee report.** Lemma (Axiomatic
 AI's research agent, used through the Claude Code plugin `lemma`,
 session e32dc99c): referee reading of the D181 note and Lean 4 / Mathlib
