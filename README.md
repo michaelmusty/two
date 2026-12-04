@@ -1,5 +1,50 @@
 # Making Dembélé's field explicit
 
+<!-- D183 current status -->
+
+**Current status (2026-12-04, D183). Start here if you are new to the repository.**
+
+The goal is an explicit polynomial for Dembélé's nonsolvable Galois
+extension of **Q** ramified only at 2. That goal is not reached. What
+exists:
+
+- **Proved, with no Shimura or Hecke input:** an explicit genus-64 curve
+  Y over **Q**, a cubic cover of an explicit genus-16 canonical curve C,
+  has good reduction at every odd prime; so **Q**(Jac(Y)[2]) is
+  unramified outside 2. Proof:
+  [good-reduction-proof-d181.md](dembele/certificates/good-reduction-proof-d181.md).
+  It has been through one machine referee
+  ([report and Lean files](dembele/certificates/lemma-review-d181/)) and
+  no human reader other than the owner.
+- **Not proved:** that C is the Shimura curve quotient, that Y carries
+  Dembélé's representation, that the field is nonsolvable. There is
+  numerical evidence for the first two (recognition of C from 2-adic data
+  on the Shimura curve; three point counts of Y matching Hecke
+  eigenvalues).
+- **Not obtained:** the degree-257 polynomial (blocked by coefficient
+  height, D177).
+
+Two pages on what is claimed and what is asked of a reader:
+[reader-summary-d183.md](dembele/certificates/reader-summary-d183.md).
+
+Where things are:
+
+| Path | Content |
+| --- | --- |
+| `dembele/certificates/` | reports; the three linked above are the current ones |
+| `dembele/pivot/` | scripts of the current track (Magma, run remotely) and `results/` with exact models and logs |
+| `dembele/pivot/exact_lists.m`, `results/C_model_good_at_odd_primes.m` | the 91 quadrics of C in two integral models |
+| `dembele/pivot/results/canonical_cubic_exact.m`, `cubic_contents.m` | the cubic defining Y over C |
+| `HANDOFF.md`, `DECISIONS.md`, `REFERENCES.md` | working log, decision log (newest first), sources and how each is used |
+| `writeup/` | the earlier, separate 2-group Belyi investigation |
+
+Most of this repository, including everything below this block, is the
+log of earlier approaches (analytic and 2-adic computation on the Shimura
+curve, labels D43 to D157). It is kept for provenance and is not needed
+to read the result above. Nearly all text and code was written by an AI
+system (Claude) under the owner's direction; treat any statement not
+marked as proved as unverified.
+
 <!-- D157 higher pilot timing checkpoint -->
 
 **Current checkpoint: D157 — the approved column-2 P3200-to-P6400 pilot
