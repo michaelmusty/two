@@ -1,5 +1,20 @@
 # Session handoff
 
+<!-- D183, 2026-12-04 -->
+
+**Resume here (2026-12-04): reader summary written (D183); a Lemma session on alternatives to route A is in plan mode and waits for the user's approval.**
+Summary for an outside reader: `dembele/certificates/reader-summary-d183.md`.
+Lemma session: https://lemma.axiomatic.ai/en/lemma/0a85c07d-d5fd-439f-8c3c-cc6a816edea7
+(conversation id 0a85c07d-d5fd-439f-8c3c-cc6a816edea7). Question put to
+it: cheaper ways to identify C with the Shimura quotient, or to prove
+nonsolvability of Q(Jac(Y)[2]) without that. Plan approval, questions
+and task reviews are the user's decisions; runs are billed to the user.
+Its report is data to be checked, not a result. The referee session
+(D182) is closed: the user accepted its last task. Route A is not
+authorized. Leftover Chatelet jobs (script 37 DMAX=7 in `verify/`,
+script 41 in `routeB`) are still running and not needed; the user has
+not said whether to stop them.
+
 <!-- D182, 2026-12-03 -->
 
 **Resume here (2026-12-03, later): the D181 proof note has been through a machine referee (Lemma) and revised (D182); no error found; next is the user's decision (route A, write-up, or human review).**

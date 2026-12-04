@@ -1,5 +1,22 @@
 # Decision log
 
+<!-- D183 -->
+
+**D183 (2026-12-04): cover summary for an outside reader; Lemma asked for a survey of alternatives to route A.**
+The user accepted Lemma's last referee task (approved in the session) and
+was undecided between route A, a write-up and outside review. Chosen:
+(1) a two-page summary for an outside reader,
+`dembele/certificates/reader-summary-d183.md` (what is proved, what is
+evidence only, what is asked of the reader); (2) before spending a month
+on route A, a research survey by Lemma of cheaper ways to identify C with
+the Shimura quotient or to prove nonsolvability without the
+identification (Faltings-Serre comparison, certified endomorphisms,
+characterization by CM points or reduction at 2, group-theoretic
+shortcuts). Alternative not taken: start route A now (19.7-26.5 active
+days, 26 GiB short on disk, margin 0.169 in the criterion). Outcome:
+session started in plan mode, nothing run until the user approves the
+plan. Route A stays unauthorized.
+
 <!-- D182 -->
 
 **D182 (2026-12-03): machine referee report on the D181 proof (Lemma, Axiomatic); all its points repaired in the note; one new check (script 49).**
