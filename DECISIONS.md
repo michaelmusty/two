@@ -1,5 +1,35 @@
 # Decision log
 
+<!-- D185 -->
+
+**D185 (2026-12-14): group-side description of C, X, Y, Z put on record for an outside reader; no new mathematics, no computation; the choice between route A and a write-up is still open.**
+S. Schiavone asked whether the curves come from triangle groups and
+which subgroups they are. Answer, from `dembele/certificates/genus64-cover.md`
+(D43): they are not triangle groups (the trace field has degree 8;
+arithmetic triangle groups have degree at most 5, Takeuchi), so there is
+no Belyi map and the base has moduli. C is the positive normalizer of a
+maximal order, signature (16; 2^17, 3^9, 32). The S3 cover is defined by
+the local quotient B_p^* / (F_p^* (1+P)) = F_4^* semidirect C_2 at the
+prime above 2; its kernel gives Z, signature (136; 16^3); Y is the
+preimage of a reflection subgroup, signature (64; 2^17, 16, 32). In an
+earlier draft I had left out the congruence description of Z as an
+unverified inference; it is in the D43 certificate, so it is stated now.
+New here: the signature of X (norm-one group, index 2), (40; 3^18, 16).
+It is not in the certificates; I derived it by Riemann-Hurwitz from the
+double cover branched at the 17 points of order 2 and the point of
+order 32, and it matches the area (2 * 1455/32 = 78 + 12 + 15/16).
+Nobody else has checked it. The reply to the reader was drafted for the
+user to send; I do not know whether it was sent.
+Housekeeping: the two leftover Chatelet jobs (script 37 DMAX=7 in
+`verify/`, script 41 in `routeB`) are no longer running (process list,
+2026-12-14 15:38 UTC). I did not stop them and did not look into how
+they ended; their outputs were not needed. Chatelet now runs Magma
+V2.30-1 (it was V2.29-10); no project script has been rerun under it.
+Open, unchanged: route A or a write-up (user's decision; route A is not
+authorized); a review of the last task may be waiting in the Lemma
+survey session; the sources behind the survey's sections 2 and 3 are
+unread; the Lean files of D182 are not recompiled locally.
+
 <!-- D184 -->
 
 **D184 (2026-12-04): Lemma survey of alternatives to route A finished; nothing cheaper found; route A stays the only proof route. An outside reader's suggestion (moduli interpretation, Viehweg-Zuo) was assessed and does not apply.**

@@ -63,9 +63,11 @@ referee report (Lemma; no error found, about thirty small repairs,
 script 49; `dembele/certificates/lemma-review-d181/`); D183 adds a
 summary for an outside reader (`dembele/certificates/reader-summary-d183.md`)
 and a Lemma survey of alternatives to route A, which finds nothing
-cheaper (D184, `dembele/certificates/lemma-survey-d183/`); see the top of
-HANDOFF. Local Magma is not
-licensed on host `otto`; use Chatelet. The D157 replay cannot pass on
+cheaper (D184, `dembele/certificates/lemma-survey-d183/`); D185 records
+the group-side description of C, X, Y, Z for an outside reader (no new
+mathematics; the choice between route A and a write-up is open); see the
+top of HANDOFF. Local Magma is not
+licensed on host `otto`; use Chatelet (V2.30-1 since December 2026). The D157 replay cannot pass on
 `otto` and is not required.
 
 <!-- D157 higher pilot timing checkpoint -->

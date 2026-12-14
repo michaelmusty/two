@@ -1,5 +1,24 @@
 # Session handoff
 
+<!-- D185, 2026-12-14 -->
+
+**Resume here (2026-12-14): nothing is running; no mathematical change since D184; the open item is the user's decision between route A and a write-up.**
+Since D184: an outside reader (S. Schiavone) asked about triangle groups
+and subgroups; the answer is recorded in D185 (not triangle groups;
+signatures of C, X, Y, Z; Z is the principal congruence cover at the
+prime above 2, from `dembele/certificates/genus64-cover.md`). The
+signature of X, (40; 3^18, 16), is my own Riemann-Hurwitz computation
+and is not in a certificate. Replies to the reader were drafted for the
+user to send; whether they were sent, and whether he has read the proof
+note, is not known here. The two leftover Chatelet jobs have ended (not
+stopped by me). Chatelet now runs Magma V2.30-1; nothing was rerun under
+it. Still open: route A (D155; 19.7 to 26.5 active days, 26 GiB short
+on disk, margin 0.169; not authorized) or a write-up; a possible review
+of the last task in the Lemma survey session
+(https://lemma.axiomatic.ai/en/lemma/0a85c07d-d5fd-439f-8c3c-cc6a816edea7);
+the survey's sections 2 and 3 rest on unread sources; the D182 Lean
+files are not recompiled locally.
+
 <!-- D184, 2026-12-04 -->
 
 **Resume here (2026-12-04, later): the Lemma survey of alternatives to route A is finished (D184): nothing cheaper; next is the user's decision between route A and a write-up.**

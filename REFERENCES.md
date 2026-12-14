@@ -13,6 +13,15 @@ the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
 
+**D185 sources (2026-12-14), the group-side description.**
+K. Takeuchi, *Arithmetic triangle groups*, J. Math. Soc. Japan 29
+(1977): used for the statement that arithmetic triangle groups have
+trace field of degree at most 5, so the groups here are not triangle
+groups; cited from memory, not opened. J. Rickards, fundamental domains
+for Shimura curves (already listed under D43): the 277-side domain and
+presentation quoted in the reply. S. Schiavone: asked the question
+(personal communication to the user).
+
 **D184 sources (2026-12-04), the survey of alternatives to route A.**
 Lemma (Axiomatic), session 0a85c07d: desk survey
 (`dembele/certificates/lemma-survey-d183/`); role: machine survey, its
