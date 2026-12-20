@@ -1,0 +1,71 @@
+{
+  "checked_utc": "2026-12-16T01:12:57Z",
+  "mirror_utc": "2026-12-16T01:12:02Z",
+  "source": "f52738b4d6e042ae2589cc0dd223a15f9478d5fdba38e33b7deddef20ed94770",
+  "mirror_sha256": "1e3a3272aae1e0da7e8ea82ae00fb324256835a80f6753bfb4c190d6f5c0db0a",
+  "free_bytes": 64712814592,
+  "records": 10,
+  "pilots": 2,
+  "warmup_covered": 8,
+  "new_value_bytes": 197596,
+  "offline_tree_bytes": 229483927,
+  "remaining_first_ranges": [
+    [
+      0,
+      3,
+      5
+    ],
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      2,
+      4
+    ],
+    [
+      4,
+      2,
+      4
+    ],
+    [
+      5,
+      2,
+      4
+    ],
+    [
+      6,
+      2,
+      4
+    ],
+    [
+      7,
+      2,
+      4
+    ]
+  ],
+  "mean_lift_cpu_s": 1156.33,
+  "projected_raw_bytes": 95167174,
+  "projected_gzip_bytes": 45762705,
+  "gzip_sample_records": 10,
+  "matrix_pair_bytes": 39916212,
+  "planning_allowances_mib": {
+    "mirror_and_metadata": 110,
+    "archive": 100,
+    "both_matrix_precisions": 60,
+    "crt_and_matrix_text": 180,
+    "polynomial_and_receipts": 300,
+    "additional_full_restore": 450,
+    "other_scratch": 300
+  },
+  "planned_bytes": 1572864000,
+  "minimum_free_bytes_for_analysis": 4294967296,
+  "mirror_interval_s": 300
+}

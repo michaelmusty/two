@@ -1,5 +1,6 @@
 # Certificates bind exact bytes, including source and small metadata files.
 * -text
+writeup/explicit-field/draft.pdf binary
 # Large research artifacts are fetched with git lfs pull.
 dembele/data/computed/**/*.bin filter=lfs diff=lfs merge=lfs -text
 dembele/data/computed/**/*.npz filter=lfs diff=lfs merge=lfs -text

@@ -1,5 +1,24 @@
 # References and attributions
 
+**D218 (2026-12-20).** The [manuscript bibliography](writeup/explicit-field/verification.md#references)
+links the original sources. Use [Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2)
+for the primitive group containing a 255-cycle. For the ramification
+conventions and Herbrand's theorem see [Sharifi, Chapter 6, Section 6.5](https://www.math.ucla.edu/~sharifi/notes/algnum-ch06.html).
+For determinant evaluation on Jacobians see [Couveignes and Ezome, Sections 2.5–2.6](https://arxiv.org/pdf/1409.0481#page=7).
+The specific [normalized values](dembele/certificates/theta-proposal-d186.md),
+[quadratic functions](dembele/certificates/quadratic-d190.md) and
+[pair construction](dembele/certificates/character-d195.md) are
+documented separately. The new [noncube at 31](writeup/explicit-field/check_cube.py)
+uses the original [D196 identity](dembele/certificates/group-d196.md).
+
+**D217 (2026-12-20).** For the [paper opening](writeup/explicit-field/opening.md)
+see [Dembélé, Conjecture 1 and Theorem 2](https://arxiv.org/pdf/0811.4379#page=2)
+and [Serre's supplement, p. 8](https://arxiv.org/pdf/0811.4379#page=8).
+[Roberts, Nonsolvable polynomials with field discriminant $5^A$, section 1](https://static1.squarespace.com/static/577da80de3df288b496f8cf7/t/578021f52994ca7ad2dac6d5/1468015094483/RobertsNonsolvable5.pdf#page=1)
+discusses the problem of giving equations and the explicit degree-25
+case at 5. See also [Dembélé, Greenberg and Voight, p. 2](https://jvoight.github.io/articles/nonsolvable-dgv-033010.pdf#page=2).
+The minimality argument at 31 uses only the D193 coefficient data.
+
 <!-- D158 methodology pivot -->
 
 **Current direction: D158 — methodology pivot (2026-11-13).** The user
@@ -12,6 +31,362 @@ and runs on Chatelet without the 180-second/2 GiB/three-worker limits or
 the frozen-replay requirement; logs are kept, and DECISIONS, HANDOFF and
 REFERENCES are updated as work proceeds. All earlier frozen artifacts stay
 untouched. Blocks below this one are historical.
+
+**D216 (2026-12-20).** The [one-point criterion](dembele/certificates/point-d216.md)
+uses the exceptional fibre 43 from D209 and the
+[ramified expansion](dembele/pivot/theta/point216.py).
+For the effective bounds use [Milne, Jacobian Varieties, Corollary 6.3](https://www.jmilne.org/math/xnotes/JVs.pdf#page=20)
+on divisorial correspondences with rational base points and
+[Brosnan, Riemann–Roch for surfaces, Theorem 3.4](https://www.math.umd.edu/~pbrosnan/notes/Surfaces/sect0017.html).
+
+**D215 (2026-12-20).** The [lifting test](dembele/certificates/lift-d215.md)
+uses the D209 determinant, the D211 trace action and a direct
+formal group argument for divisibility at the residue prime.
+The [matrix calculation](dembele/pivot/theta/lift215.py) uses
+both [D211 octics](dembele/pivot/results/theta_d211/octics.json).
+
+**D214 (2026-12-20).** See [Milne, Abelian Varieties, sections 9,
+12–14 and 23](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=51)
+for the isogeny, positivity and reduction results. The
+[endomorphism argument](dembele/certificates/endomorphisms-d214.md)
+uses the splitting lemma in D210 and the crystalline character
+argument of D209 with equal multiplicities of the two weights.
+The [finite checks](dembele/pivot/theta/endo214.py) use the
+reduced Frobenius polynomials of D213.
+
+**D213 (2026-12-20).** For the local expansion of Cartier,
+adjointness and the Frobenius congruence see
+[Achter and Howe, Hasse–Witt and Cartier–Manin matrices, sections 2.2–2.4](https://www.math.colostate.edu/~achter/math/hwcm0618.pdf#page=6).
+The [calculation](dembele/pivot/theta/cartier213.py) uses the
+D181 model read by D209. The [proof](dembele/certificates/cartier-d213.md)
+gives the trace coordinates and residue bound. The [independent
+branch checks](dembele/pivot/theta/test_213.py) lift actual cubic
+roots and compare direct extraction on all 270 inputs.
+
+**D212 (2026-12-20).** For the Tate pairing via the Kummer map
+and its equality with divisor evaluation use
+[Peter Bruin, The Tate pairing for Abelian varieties over finite fields, sections 3–4](https://pub.math.leidenuniv.nl/~bruinpj/tate-pairing.pdf#page=5).
+The [pairing and norm argument](dembele/certificates/tate-d212.md)
+uses [script 12](dembele/pivot/12_enumerate_Vb_modp.m) for the
+sections, [D186](dembele/certificates/weil-y-d186.md) for
+the divisor evaluation matrices and the
+[673 data](dembele/pivot/results/hecke673_polys.m) for the
+independent first-order prediction. No high-precision recognition
+is used in measuring the axes.
+
+**D211 (2026-12-20).** The [sextic computation](dembele/certificates/sextic-d211.md)
+uses PARI subfield discovery via SageMath on the D205 inputs,
+followed by exact [relative octics](dembele/pivot/results/theta_d211/octics.json).
+The integral primary decomposition uses D51, D206 and D209.
+
+**D210 (2026-12-20).** The [endomorphism descent](dembele/certificates/geometric-d210.md)
+uses [Beauville's classification summary](https://arxiv.org/pdf/0909.3942#page=1)
+for finite subgroups of $\mathrm{PGL}_2(\mathbf C)$ and
+[Jones, Theorem 2.1](https://arxiv.org/pdf/math/0605649#page=5)
+excluding fields of degrees 9 through 15 unramified away from 2.
+The conjugation actions here have degrees 10 and 12. The
+[calculation at 97 and test of Frobenius powers](dembele/pivot/theta/geometric210.py)
+use the D181 cubic and the D39 level survey respectively.
+
+**D209 (2026-12-20).** The [conditional isogeny argument](dembele/certificates/prym-d209.md)
+uses [Faltings's theorems as stated by Milne, 19.2 and 19.3](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=74),
+[Brinon and Conrad on crystalline Tate modules](https://math.uchicago.edu/~drinfeld/p-adic_periods/Brinon%2BBrian_Conrad.pdf#page=84)
+and [their Proposition 8.3.5](https://math.uchicago.edu/~drinfeld/p-adic_periods/Brinon%2BBrian_Conrad.pdf#page=120)
+after induction from an unramified local field. For modularity
+and the level use [Skinner and Wiles, Theorem A](https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf#page=71)
+and [Skinner, equations (1) and (2)](https://ems.press/content/serial-article-files/26055#page=2).
+The [Shimura realization and integral comparison](dembele/certificates/target-realization.md)
+use Carayol and local Jacquet–Langlands as in D51 and the
+[residual constituents in Dembélé's paper](https://arxiv.org/pdf/0811.4379#page=3).
+The [point calculation](dembele/pivot/theta/prym209.py) takes
+base coordinates from D80 and recomputes fibres from D181.
+
+**D207–208 (2026-12-20).** The [branch field](dembele/certificates/branch-field-d207.md)
+uses the [D70 nonic](dembele/data/computed/cm_frame_nonic_polynomial.txt),
+PARI's `polredbest` for discovery and the D205 class number.
+The [torsion calculation](dembele/certificates/branch-module-d208.md)
+uses [finite pushforward](https://stacks.math.columbia.edu/tag/03QN)
+and [étale cohomology of curves](https://stacks.math.columbia.edu/tag/03RN).
+The modular comparison uses [Raynaud's Theorem 3.3.3](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29)
+and the D203 lattice argument. The coefficient symmetry is from
+[D206, section 1](dembele/certificates/eisenstein-d206.md#1-full-coefficient-inertia-and-descent).
+
+**D206 (2026-12-20).** The [Eisenstein comparison](dembele/certificates/eisenstein-d206.md)
+uses the weight and level form of Serre modularity over $\mathbf Q$
+by [Khare and Wintenberger with Kisin's input](https://www.math.ucla.edu/~shekhar/papers/results.pdf#page=2),
+the [finite flat weight-two condition](https://www.math.ucla.edu/~shekhar/papers/proofs.pdf#page=23)
+and Raynaud as in D203. The Fourier expansion comparison uses
+[Stein, Theorem 9.18, Sturm's theorem](https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf#page=182)
+on $\Gamma_1(32)$. The [calculation](dembele/pivot/results/theta_d206/congruence.json)
+uses SageMath's cusp spaces and a separate PARI calculation with
+Conrey label 5. The bound is for these classical forms only.
+
+**D205 (2026-12-20).** The [criterion at 3](dembele/certificates/switch-d205.md)
+uses the [sign lattice of D51](dembele/certificates/target-realization.md#2-the-integral-all-hecke-congruence)
+and [the local newvector theorem](https://math.ou.edu/~rschmidt/papers/gl2.pdf#page=8).
+For existence use [EGPZ v2, Definition 2.1.2 and Theorem 4.2.1](https://arxiv.org/pdf/2606.25485v2#page=5)
+and the fixed-type local quotients of [Bellovin and Gee, section 3.3](https://arxiv.org/pdf/1708.04885#page=31).
+Potential modularity, local-global compatibility and the companions
+use the D200–201 references below. At 3 use
+[Skinner and Wiles, Theorem A, printed p. 74](https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf#page=71)
+for an ordinary reducible residue and [Allen, Khare and Thorne,
+Theorems 1.1 and 2.3](https://arxiv.org/pdf/2104.14732#page=2)
+for irreducible residues with traces in the nine-element field.
+Washington, *Introduction to Cyclotomic Fields*, Theorem 4.17,
+gives the relative class number formula, also displayed in
+[Kriz and Li, equation (24)](https://web.math.princeton.edu/~dkriz/Eisenstein.pdf#page=17).
+The geometric sufficient condition uses [Faber, Theorems A and B](https://arxiv.org/pdf/1112.1999#page=3).
+The [record](dembele/pivot/results/theta_d205/three.json)
+uses the level survey and [the Hecke polynomial at 673](dembele/pivot/results/hecke673_polys.m).
+
+**D204 (2026-12-20).** For the [degree criterion](dembele/certificates/trace-field-d204.md)
+use [Blasius on the Ramanujan bound](https://arxiv.org/abs/math/0511007),
+the D201 and D203 inputs below, [Dotto and Thorne, Corollary 1.2.2](https://arxiv.org/pdf/2610.41764#page=3)
+for ordinary reducible residues at unramified primes at least five,
+and [Allen, Khare and Thorne, Theorem 2.3](https://arxiv.org/pdf/2104.14732#page=5)
+for lifting in the irreducible case. The descent to $\mathbf Q(\sqrt2)$
+is conditional on the relevant Serre modularity assertion. See
+[Dembélé, Dieulefait, Freitas and Pacetti, v3, Theorem 1.1 and Lemma 2.1](https://hexagonmath.org/pdf/2611.00071v3#page=3)
+and [the different argument in v4](https://hexagonmath.org/pdf/2611.00071v4#page=2).
+The [arithmetic](dembele/pivot/results/theta_d204/small.json)
+includes power-basis checks, generators of small primes and witnesses
+at the other dyadic prime in each cubic.
+
+**Review of D193–D199 (2026-12-20, separate session).** The
+[review](dembele/certificates/review-d193-d199.md) read
+[G. A. Jones, Theorem 1.2](https://arxiv.org/pdf/1209.5169) in the
+source to confirm the statement used in D193 and D198, and
+[Dembélé's paper with Serre's supplement](https://arxiv.org/pdf/0811.4379)
+for Theorem 2, Proposition 4, the Hecke polynomial at 31 and the
+exponent $1518251/262144$. The Herbrand function of a non-Galois
+extension and the formula for the different in terms of upper
+numbering are the standard ones in Serre, *Corps locaux*, chapter IV,
+used from memory. Software: SageMath 10.6, PARI/GP 2.17.1
+(resultants, `factormod`, `bnrinit`, `polsturm`, `isprime`), GMP via
+gmpy2, and FLINT through the released worker of D196.
+
+**D203 (2026-12-20).** [Raynaud, Theorem 3.3.3 and Corollary 3.4.4](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=31)
+give uniqueness of finite flat models in the small ramification
+range and the tame inertia digit bound. Use [local reciprocity](https://math.ucla.edu/~sharifi/notes/algnum-ch09.html)
+on the unit $1+\beta$ squared and [global class field theory](https://www.math.ucla.edu/~sharifi/notes/algnum-ch07.html)
+to identify the possible characters. The [lattice argument](dembele/certificates/descent-d203.md#2-what-reducibility-would-give)
+is the two-character case of Ribet's lemma. [Stickelberger's theorem](https://sites.lsa.umich.edu/kartikp/wp-content/uploads/sites/1326/2024/07/L9.pdf#page=2)
+annihilates the cyclotomic class group. The [calculation](dembele/pivot/results/theta_d203/check89.json)
+projects the integral element to the inverse cyclotomic quotient.
+
+**D202 (2026-12-20).** The [fixed-embedding calculation](dembele/certificates/oriented-traces-d202.md)
+uses the integral [D194 residues](dembele/pivot/results/theta_d194/quartics.json),
+the [D198 label theorem](dembele/certificates/labels-d198.md)
+and the numbering of the primes in [Magma script 12](dembele/magma/12_constituent_orbit_job.m).
+The [Hecke table](dembele/data/computed/constituents.json) provides
+the independent comparison after the four traces have been recovered.
+
+**D201 (2026-12-20).** For [global identification](dembele/certificates/modularity-d201.md)
+use [Barnet-Lamb, Gee, Geraghty and Taylor, Lemma 2.2.2](https://arxiv.org/pdf/1010.2561#page=35)
+for solvable descent and base change. [Thorne, Proposition 6.7](https://www.dpmms.cam.ac.uk/~jat58/p_equals_2.pdf#page=27)
+and Theorem 6.1 give potential modularity at 2. The Brauer induction
+argument is from [Snowden, proof of Proposition 9.2.1 and Remark 9.2.2](https://arxiv.org/pdf/0905.4266#page=27)
+after obtaining potential modularity separately. For descent at 89
+use [Khare and Wintenberger, Serre's modularity conjecture I](https://www.math.ucla.edu/~shekhar/papers/results.pdf)
+and [Barnet-Lamb, Gee and Geraghty, Theorem 6.1.11](https://arxiv.org/pdf/1006.0466#page=46).
+The [degree-16 factor](dembele/pivot/results/theta_d201/prime89.json)
+comes from the raw level-one polynomial in [the level survey](dembele/data/computed/levelraise_p2k_charpolys.m).
+The [real quadratic preprint of Dembélé, Dieulefait, Freitas and Pacetti](https://hexagonmath.org/pdf/2611.00071v4#page=2)
+concerns representations over a quadratic base. The polynomial's
+projective mod-2 representation fails the descent test in D201.
+
+**D200 (2026-12-20).** The [proof of dyadic equality](dembele/certificates/dyadic-equality-d200.md)
+uses [Emerton, Gee, Pan and Zhu, v2, Definition 2.1.2 and Theorem 4.2.1](https://arxiv.org/pdf/2606.25485v2#page=8)
+for existence on a prescribed component and [Thorne, Theorem 6.1](https://www.dpmms.cam.ac.uk/~jat58/p_equals_2.pdf#page=24)
+for automorphy lifting. Both give the cyclotomic character weight
+$-1$. Use the dual in applying them. [Skinner, Theorem 1](https://ems.press/content/serial-article-files/26055#page=2)
+retains monodromy in local-global compatibility. [Bellovin and Gee,
+Theorem 3.3.8](https://arxiv.org/pdf/1708.04885#page=33) gives
+regularity, dimension and the inclusion of crystalline components
+in the semistable space.
+
+The local ingredients are [Kim, Theorems 2.3 and 4.1](https://arxiv.org/pdf/1007.1904#page=5)
+for the height-one classification at 2, [the Bloch–Kato exponential sequence](https://www.math.u-bordeaux.fr/~dbenoua/Documents/p-adic-Hodge-final.pdf#page=118)
+for finite local cohomology and [Lubin–Tate characters with labelled weights](https://arxiv.org/pdf/1304.7649#page=25).
+The connected group argument was motivated by the ramified quadratic
+case in [Dembélé, Dieulefait, Freitas and Pacetti, v3, Theorem 11.13](https://hexagonmath.org/pdf/2611.00071v3#page=43).
+D200 proves the conductor bound directly for ramification index eight.
+[Dembélé, Theorem 2 and Proposition 4](https://arxiv.org/pdf/0811.4379#page=3)
+give simplicity and ordinarity. The second check uses the
+[saved norm-two Brandt matrix](dembele/data/computed/stable_graph_brandt.json)
+and the rational characteristic polynomial at 31.
+
+**D199 (2026-12-20).** [Dembélé, Theorem 2, Corollary 3 and Proposition 4](https://arxiv.org/pdf/0811.4379#page=4)
+give the two simple factors and ordinary local action.
+[Milne, Algebraic Number Theory, Theorem 8.31](https://jmilne.org/math/CourseNotes/ANT.pdf#page=149)
+supplies the density theorem for the [comparison in the distinct-field case](dembele/certificates/identification-d199.md).
+[Serre's conductor filtration](https://arxiv.org/pdf/0811.4379#page=7)
+and the cyclotomic action in D197 give a test for equality of the
+completions at 2. The finite flat construction uses
+[Kummer theory](https://stacks.math.columbia.edu/tag/03PK) and
+[descent of affine schemes](https://stacks.math.columbia.edu/tag/0245).
+
+**D197–198 (2026-12-20).** [Serre's supplement to Dembélé, pp. 7–8](https://arxiv.org/pdf/0811.4379#page=7)
+describes the nontrivial cubic character space and the upper bound
+for its discriminant. [D197](dembele/certificates/local-d197.md)
+uses the order-eight cyclotomic action and the explicit polynomial's
+last break to establish equality in the projective case.
+[D198](dembele/certificates/labels-d198.md) uses Jones's classification
+again for the stabilizer of the determinant colors and compares
+[44 traces](dembele/pivot/results/theta_d198/traces.json) with the D159 survey.
+
+**D195–196 (2026-12-20).** The [cubic construction](dembele/certificates/character-d195.md)
+uses D190's quadratic basis and the D191 matrices. The
+[bounded calculation](dembele/certificates/group-d196.md) uses the
+[explicit input audit](dembele/pivot/results/theta_d196/audit.json)
+and [G. A. Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2)
+through the dichotomy of D193. The order-three character is evaluated
+on determinants of projective representatives.
+
+**D194 (2026-12-20).** [Dembélé, Theorem 2 and Table 1](https://arxiv.org/pdf/0811.4379#page=3)
+give the two Hilbert constituents and Frobenius data at 31 and 97.
+The earlier [orbit computation](dembele/data/computed/constituents.json)
+and [Magma survey](dembele/pivot/results/frobenius_order_scan_raw.txt)
+supply the independent orders and trace minimal polynomials.
+[D194](dembele/certificates/cross-ratios-d194.md) uses the
+[D188 labels](dembele/certificates/grouping-d188.md) to predict
+[15 quartic sums](dembele/pivot/results/theta_d194/quartics.json)
+and tests them at [28 prime ideals](dembele/pivot/results/theta_d194/matches.json).
+The [subline calculation](dembele/pivot/theta/sublines194.py) checks
+the geometry on the same labels. Its [results](dembele/pivot/results/theta_d194/sublines.json)
+support the [degree-17 factor test](dembele/certificates/cross-ratios-d194.md#6-a-degree-4112-factor-test).
+
+**D193 (2026-12-20).** The [proof](dembele/certificates/field-d193.md)
+uses [G. A. Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2)
+for the two-fixed-point cycle, [global reciprocity](https://jmilne.org/math/CourseNotes/CFTc.pdf#page=167)
+for the possible abelian quotient and
+[J. W. Jones, §§1.1–1.2](https://hobbes.la.asu.edu/papers/simple2.pdf)
+for ramification slopes. [Dembélé, Proposition 4 and Serre's supplement](https://arxiv.org/pdf/0811.4379#page=5)
+give the comparison bounds. D193 independently checks the
+[Sylvester determinants](dembele/pivot/results/theta_d193/discriminant.json)
+using [resultants and inversion](dembele/pivot/results/theta_d193/independent.json),
+and the [dyadic integral basis](dembele/pivot/results/theta_d193/dyadic.json)
+using an [Eisenstein polynomial](dembele/pivot/results/theta_d193/eisenstein.json).
+
+**D191–192 results (2026-12-20).** The [final controller state](dembele/pivot/results/theta_d192/complete.json)
+and [batch manifest](dembele/pivot/results/theta_d191/batches.json)
+record coverage and checksums. The [recognition report](dembele/pivot/results/theta_d191/recognition.json)
+binds the matrices to the lift archive. The
+[exact polynomial](dembele/pivot/results/theta_d191/polynomial257.json)
+agrees with the [local product](dembele/pivot/results/theta_d191/local257.json).
+The [witness at 31](dembele/pivot/results/theta_d191/irreducibility.json)
+and [both reductions](dembele/pivot/results/theta_d191/reductions.json)
+can be checked directly by the [PARI factorization](dembele/certificates/production-d191.md#nonsolvability-of-the-saved-polynomial).
+
+**D192 sources (2026-12-16).** The [new scheduler](dembele/pivot/theta/campaign192.py)
+uses the unchanged [D191 code](dembele/pivot/theta/campaign191.py)
+for launching and validating work, with its original [release hashes](dembele/pivot/results/theta_d191/release.sha256).
+The [handover](dembele/pivot/results/theta_d192/handover192.json)
+records the eight inherited processes and their file hashes. The
+[first 12-worker sample](dembele/pivot/results/theta_d192/twelve.json)
+records the start of the observation window. The [promotion decision](dembele/pivot/results/theta_d192/promote192_3948078.json)
+gives the measured rate and resource checks. The [16-worker sample](dembele/pivot/results/theta_d192/sixteen.json)
+lists all active ranges, PIDs and completion receipts of seven
+inherited batches. The [tests](dembele/pivot/theta/test_192.py)
+exercise disjoint scheduling, the observation criteria, and simulated
+transitions under sufficient and constrained memory.
+
+**D191 sources (2026-12-15).** The [input manifest](dembele/pivot/results/theta_d191/inputs.json)
+links the original 16 torsion files, the 852-digit model, D187 archive
+and byte-identical D190 evaluation code. The [launch record](dembele/pivot/results/theta_d191/launch.json)
+comes from the Chatelet controller log. [D191](dembele/certificates/production-d191.md)
+combines the [D188 norm products](dembele/pivot/theta/polynomial188.py)
+with the [D190 Walsh transforms](dembele/pivot/theta/moments190.py)
+and [bounded recognition](dembele/pivot/theta/bounds190.py).
+The [split-prime calculation](dembele/pivot/theta/pencil191.c) uses
+FLINT through SageMath's installation. Its [two controls](dembele/pivot/theta/controls191.py)
+use the [D186 Harbater matrices](dembele/pivot/results/harbater_moments_d186.json)
+and a constructed quadratic example of dimension 257. The [modular
+verifier](dembele/pivot/theta/verify191.py) tests the reductions directly.
+The [storage check](dembele/pivot/theta/storage191.py) used the
+[first eight complete production lines](dembele/pivot/results/theta_d191/mirror-001.json)
+and both pilots for its [offline restore and space estimates](dembele/pivot/results/theta_d191/storage-001.json).
+
+**D190 sources (2026-12-15).** The [pairing measurements](dembele/pivot/results/weil_pairing673_d186.txt)
+and [D188 scalar action](dembele/certificates/grouping-d188.md) supply
+the input to the [quadratic construction](dembele/certificates/quadratic-d190.md).
+The note derives the incidence formula, line transforms and global
+trace identity. The [residue test](dembele/pivot/theta/quadratic190.py)
+checks the binary form on a basis. The [global Fourier sum](dembele/pivot/theta/fourier190.py)
+and [line sums](dembele/pivot/theta/moments190.py) use different
+enumerations of the D187 data. The [quadratic traces](dembele/pivot/results/theta_d190/traces.json)
+use the root 283 and scale D of D188. [Script 56](dembele/pivot/theta/56_Y_precision.m)
+implements the truncated residual idea recorded in D170 and a
+variable-precision inverse for the [512-digit pilot](dembele/pivot/results/theta_d190/a512.json).
+The [entry inventory and precision checks](dembele/pivot/results/theta_d190/bounds.json)
+separate the measured low-degree entries from the constructed
+boundary tests. The [cost calculation](dembele/pivot/theta/cost190.py)
+uses that single 512-digit timing and the [D187 batch measurements](dembele/pivot/results/theta_d187/batches.json).
+
+**D189 sources (2026-12-15).** The [original D187 batch](dembele/pivot/theta/55_Y_batch.m)
+is instrumented by the [D189 builder](dembele/pivot/theta/pilot189.py).
+The [launch manifest](dembele/pivot/results/theta_d189/inputs.json)
+covers the script 16 model at 852 digits used in D170–171, the
+script 12 records, libraries and pilot files. The [comparison](dembele/pivot/results/theta_d189/reduction.json)
+and [backup hash](dembele/pivot/results/theta_d189/backup.sha256) record
+the new model input. The [trace matrices](dembele/pivot/theta/trace_basis189.py)
+use the [D186 functions](dembele/certificates/weil-y-d186.md) and
+the [D187 archive](dembele/certificates/trace-d187.md). The two matrix
+methods compare against the D188 product of local norm factors.
+[Details and timings](dembele/certificates/precision-d189.md).
+
+**D188 sources (2026-12-15).** The [step 4 notes, §§2–3](dembele/pivot/step4_design_notes.md)
+give the expected scalar action and quadratic subfield hypothesis.
+The [Weil-pairing test](dembele/certificates/weil-y-d186.md) supplies
+the candidate pairs. The [D187 archive](dembele/pivot/results/theta_d187/values.jsonl.gz),
+[point and line moments](dembele/pivot/results/theta_d187/moments.json)
+and [first-trace trials](dembele/pivot/results/theta_d187/first_trace.json)
+supply the numerical input. The [D188 note](dembele/certificates/grouping-d188.md)
+derives the bounded test, order-17 check and local polynomial.
+[Integer arithmetic](dembele/pivot/theta/verify188.py) checks the
+[Sage reconstructions](dembele/pivot/theta/recognition188.py).
+[Scalar correlations](dembele/pivot/theta/correlations188.py) and
+[the norm calculation](dembele/pivot/theta/polynomial188.py) use
+different ways of enumerating the lines. A [residue check](dembele/pivot/theta/test_188.py)
+starts from the original D186 logs. The [output](dembele/pivot/results/theta_d188/local257.json)
+is local to 673. The global interpretation remains conditional.
+
+**D187 sources (2026-12-14).** The [genus-64 calculation](dembele/certificates/weil-y-d186.md)
+supplies the determinant identities, all residue checks, the benchmark
+value and the candidate masks. The [batch builder](dembele/pivot/theta/build_batch.py)
+combines scripts 17, 54 and 55. The remote inputs come from scripts 07,
+12 and 16. The hashes of the 16 original files are in
+[the enumeration log](dembele/pivot/results/enumeration673_log.txt).
+The reconstruction uses the real cyclotomic power bases of
+[script 18](dembele/pivot/18_power_sums_padic.m), also testing the
+quartic subfield, and the [D186 trace denominator](dembele/certificates/normalized-weil-d186.md)
+as an optional weight. No assumption that this denominator clears
+the Y values enters the unweighted search. The implementation uses
+SageMath's integer LLL and exact Gram–Schmidt routines.
+The [input manifest](dembele/pivot/results/theta_d187/inputs.json),
+[release digests](dembele/pivot/results/theta_d187/release.sha256)
+and [pilot records](dembele/pivot/results/theta_d187/pilots.json)
+bind the D187 run to these inputs. The archive uses Magma V2.30-1 on
+Chatelet. The [D187 note](dembele/certificates/trace-d187.md) gives the
+test protocol and timing measurements.
+The [backup manifest](dembele/pivot/results/theta_d187/backup.sha256)
+identifies the local recovery copies. [backup187.py](dembele/pivot/theta/backup187.py)
+uses the same input hashes and original per-record residue checks.
+
+**D186 sources (2026-12-14).** Jean-Marc Couveignes and Tony Ezome,
+[*Computing functions on Jacobians and their quotients*](https://arxiv.org/pdf/1409.0481),
+§§2.5–2.6, for evaluation determinants of eta functions. The normalized
+quotient, pencil calculations, line functions and moment experiments are
+worked out in the [proposal](dembele/certificates/theta-proposal-d186.md),
+[control note](dembele/certificates/normalized-weil-d186.md) and
+[genus-64 note](dembele/certificates/weil-y-d186.md).
+The comparison polynomial is Elkies's degree-17 polynomial as recorded
+in the [CM input audit](dembele/certificates/cm-arithmetic-input-audit.md)
+and script 391. The moment calculation is independent of that polynomial.
+Local inputs include the D174 records from script 24, the archived
+script-07, -12 and -16 data on Chatelet and the exact curve and marks.
+The scalar action test uses the working assumptions of
+[the step 4 notes, §2](dembele/pivot/step4_design_notes.md).
 
 **D185 sources (2026-12-14), the group-side description.**
 K. Takeuchi, *Arithmetic triangle groups*, J. Math. Soc. Japan 29

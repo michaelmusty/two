@@ -1,0 +1,29 @@
+INPUT 34ebedf1a6ea771a8df7b25bcf2d515b0c89129521698b135abaa6450eada3a9
+exact_lists.m: OK
+ymodel_in.m: OK
+ly_in.m: OK
+../../pivot_tors/vb_0.txt: OK
+../../pivot_tors/vb_15.txt: OK
+Loading "exact_lists.m"
+Loading "ymodel_in.m"
+Loading "ly_in.m"
+S51|20P rank 5, expected 5
+S51|22P rank 7, expected 7
+S51|64P rank 49, expected 49
+S51|88P rank 73, expected 73
+S51|pullback 88P rank 201, expected 201
+S51|K-B3 rank 7, expected 7
+S51|2K-Z rank 28, expected 28
+S51|64P+K-B3 rank 70, expected 70
+S51|64P+K rank 79, expected 79
+S51|88P-L0 rank 27, expected 27
+S51|88P-L0+B3 rank 36, expected 36
+S51|pullback L0 rank 75, expected 75
+S51|L0-B3 rank 22, expected 22
+S51|D+M rank 66, expected 66
+S51|untwisted ranks 132 198 [0.370 s]
+PAIR|xx|[ 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0 ]
+PAIR|yy|[ 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1 ]
+PAIR|xy|[ 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1 ]
+S53|changes of representatives passed [20.600 s]
+DONE|53_Y_PAIRING

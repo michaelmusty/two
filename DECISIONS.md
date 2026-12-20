@@ -1,5 +1,523 @@
 # Decision log
 
+**D218 (2026-12-20). Use 31 throughout the polynomial paper.**
+The [working draft](writeup/explicit-field/draft.pdf) now covers both
+theorems, discovery and verification. In the projective case the
+odd orders at 31 force complete splitting in the cyclic quotient.
+The normal compositum with the real cyclotomic field has a unique
+quadratic subfield and is cyclic. Frobenius at 3 fixes the degree.
+This shortens [Section 3](writeup/explicit-field/group.md#33-the-field-fixed-by-the-linear-group).
+For [Section 4](writeup/explicit-field/group.md#41-a-criterion-for-excluding-the-alternating-group),
+keep the full D196 identity. Three distinct roots supply a cube root
+of $b(\alpha)$ and $b(\alpha)\equiv14$ at the simple root 1 modulo
+31 gives a cyclic cubic quotient of the stabilizer. For the signature
+use Newton's inequality at index six and the group. Keep D193–D199
+and the original archive intact, including the earlier witnesses.
+The [review list](writeup/explicit-field/README.md#changes-to-review)
+separates these changes from the earlier independent checks.
+Global identification stays paused.
+
+**D217 (2026-12-20). Plan the polynomial paper.**
+The user paused global identification. The [working outline](writeup/explicit-field/README.md)
+leads with the explicit solution of Gross's problem at 2, gives
+the group and discriminants as a second theorem, and separates
+the discovery narrative from the proof. The [opening](writeup/explicit-field/opening.md)
+uses the two primes over 31 for the permutation arguments. A
+255th power of Frobenius and a conjugate give disjoint 257-cycles.
+Their product subgroup needs at least 514 letters in a faithful
+action. Keep this minimality statement specific to the splitting
+field. Any smaller-coefficient equation can be added after verifying
+the change of generator.
+
+**D216 (2026-12-20). Test a correspondence at one point.**
+At the simple ramification above point 43 of D209, evaluation is
+cyclic for Cartier. Choose a [regular differential](dembele/pivot/results/theta_d216/point.json)
+annihilating the evaluation vectors of the full subalgebra fixed
+by $31^{16}$-power Frobenius. It has vanishing order 17 there and
+its Cartier image has value 1. A characteristic-zero correspondence
+with nonzero value on reduction forces maximal degree. Conversely
+the predicted degree would supply an effective correspondence of
+bidegree $(182,182)$ over a field of degree at most three over $F$,
+or $(420,420)$ over $F$, by [the surface calculation](dembele/certificates/point-d216.md).
+Finding one remains open.
+
+**D215 (2026-12-20). Specify the action required of a lift.**
+The degree-48 hypothesis is equivalent, using D209 and D214, to
+[lifting Frobenius plus Verschiebung at 31](dembele/certificates/lift-d215.md).
+The denominator at 31 cancels by a formal group argument over
+the torsion coordinate algebra. Compute the [predicted matrices](dembele/pivot/results/theta_d215/target.json)
+of the rational sextic and two traces from the D211 octics. These
+are tests in the special fibre. They do not exhibit a lift.
+
+**D214 (2026-12-20). Prove geometric simplicity before assuming an action.**
+The 48 unit roots at 31 stay distinct under every positive power.
+The two cycles permit at most a $16+32$ decomposition. Both factors
+would descend to the rationals and fail the degree-six cycle test
+at 97. Apply D210 to the entire commutative algebra, now a field.
+The determinant argument of D209 in higher rank and a
+[finite check](dembele/pivot/results/theta_d214/field.json)
+exclude CM for every even degree dividing 48. The
+[proof draft](dembele/certificates/endomorphisms-d214.md) does not
+assume the predicted Hecke polynomial. The exact degree is open.
+
+**D213 (2026-12-20). Compute Cartier by two trace coordinates.**
+Embed regular trace-free differentials in a stable 270-dimensional
+space. Poles account only for zero eigenvalues or roots of unity
+of order at most 1350 on the quotient. The remaining factors fill
+all 48 dimensions at 31 and 97, giving [ordinary reduction and the
+two polynomials](dembele/certificates/cartier-d213.md) directly
+from D181. At 31 all 49 coefficients agree with the reduction of
+the new Hecke polynomial. This is a congruence only.
+
+**D212 (2026-12-20). Recover the axes by Tate pairing.**
+Ordinary Frobenius on 2-torsion alone leaves the 136 choices
+in D186. Its action one power of two deeper distinguishes them.
+The [new calculation](dembele/certificates/tate-d212.md) uses
+the square classes of the two divisor evaluations already present
+in the Weil pairing calculation. On the two generators and their
+shifts this gives a nondegenerate Tate matrix. Its comparison to
+the Weil matrix produces eigenlines of slopes 132 and 203. This
+is independent of the D188 fits. The eigenvalues agree with
+the two predicted by the 673 Hecke polynomial modulo eight.
+The [separate norm calculation](dembele/pivot/results/theta_d212/norm.log)
+puts the generators in the norm kernel. Under D209 this identifies
+the scalar lines used in D190. Exact recognition remains open.
+
+**D211 (2026-12-20). Identify the predicted rational sextic.**
+At 31 and 673 the two degree-48 Hecke polynomials each have the
+same unique sextic subfield up to isomorphism. The [relative
+traces](dembele/certificates/sextic-d211.md) are explicit there.
+Under D209 they act integrally at two, and the fourth power of
+the trace at 31 selects the two Dembélé summands together on
+$B[2]$. Realizing these operators on the explicit quotient is open.
+
+**D210 (2026-12-20). Use two split primes for descent.**
+The [second count](dembele/pivot/results/theta_d210/descent.json)
+gives 90 points on $C$ and 140 on $Y$ at 97. The traces $-18$
+at 31 and $-50$ at 97 force every $G_F$-stable field of geometric
+endomorphisms of $B$ to descend to $F$. At 31 alone the nonreal
+degree-16 field fixed by 31 in $\mathbf Q(\zeta_{64})$ survives.
+[D210](dembele/certificates/geometric-d210.md) also shows that the
+D209 hypothesis is equivalent to geometric simplicity together
+with a degree-48 field of geometric endomorphisms. The converse
+uses a calculation modulo 29 on the predicted Hecke polynomial,
+after assuming the D209 hypothesis. A degree-six endomorphism
+field over $\mathbf Q$ is a necessary consequence.
+
+**D209 (2026-12-20). Reduce the geometric test to endomorphisms
+and an intersection.** Work with the quotient $B=J_Y/\pi^*J_C$
+so that the D208 class supplies rational 3-torsion. The
+[counts](dembele/pivot/results/theta_d209/counts.json) give trace
+$-18$ and strictly negative second power trace at 31. These
+eliminate determinant twists under the single assumption of a
+degree-48 field in $\operatorname{End}^0_F B$. In
+[D209](dembele/certificates/prym-d209.md), ordinary modularity at
+3 and the list of Hecke traces then identify the level-$v^2$
+isogeny factor. A nontrivial intersection of $L$ with $F(B[2])$
+would identify the splitting field via the two nonzero residual
+systems at 31. Both steps remain conditional.
+
+**D208 (2026-12-20). Compare nonsplit reductions at 3.**
+Degree-zero combinations of the nine totally ramified points
+inject the augmentation module into $B[3]$. They give a rational
+class of order three and two nonsplit extensions over
+$\mathbf F_9$. [D208](dembele/certificates/branch-module-d208.md)
+uses the D206 congruence and coefficient inertia to identify the
+modular extension with one of these up to coefficient cubing.
+This compares actual extension classes. The shared solvable
+field gives no identification at 2 by itself.
+
+**D207 (2026-12-20). Reduce the branch polynomial first.**
+[D207](dembele/certificates/branch-field-d207.md) uses two exact
+changes of generator to replace the original nonic by a small
+one and exhibit all nine roots in a degree-72 field. Its
+compositum with $F$ is the Hilbert class field of $F(\sqrt{-3})$.
+This bypasses the large discriminant in the original coordinates.
+The proof only needs the saved identities and class number.
+
+**D206 (2026-12-20). Determine the reduction at the distinguished
+prime above 3.** The degree-48 Hecke orbit has full relative inertia
+of order eight at the prime isolated in D205. Thus a hypothetical
+irreducible mod-3 representation descends to the rationals. After a
+twist its possible weight-two levels are 1, 2, 8, 16 and 32. Only 32
+survives the trace test at 31. In that space a simple eigenvalue
+selects an Eisenstein system, as verified independently with Sage
+and PARI through the Sturm bound of 128. This excludes irreducibility.
+[D206](dembele/certificates/eisenstein-d206.md) turns the resulting
+congruence into an alternative criterion for the explicit field.
+Reducibility for one such companion proves equality. Failure at every
+place above 3 of a single such lift would disprove it. Neither has
+been established for the polynomial's lifts.
+
+**D205 (2026-12-20). Use a different local type to test equality at 3.**
+The level-one degree-16 polynomial is irreducible modulo 3. The
+level-$v^2$ degree-48 orbit instead has a prime with residue field
+$\mathbf F_9$. This suggested changing the lift at the unique dyadic
+place. [D205](dembele/certificates/switch-d205.md) gives an equivalence
+using tame inertial type of order three. One such lift whose traces
+reduce into $\mathbf F_9$ would suffice. The sign inclusion from D51
+connects this type to Dembélé's original system in both directions.
+Potential modularity and a sign change with auxiliary level give
+local existence for the polynomial. The separate globalization uses
+EGPZ v2. For a given lift the auxiliary field $F(\zeta_3)$ has
+class number nine, excluding loss of irreducibility over that field.
+The reducible branch is ordinary and covered by Skinner–Wiles.
+Two Hecke polynomials give independent checks of the small residue
+degree on the modular side. No Frobenius polynomial of the explicit
+curve or coefficient field of the polynomial's lifts was inferred
+from this. The global equality is still open.
+
+**D204 (2026-12-20). Seek descent without specifying the prime.**
+For the ordinary lifts in D201, take the trace field of the induction
+to $\mathbf Q$. Its degree counts the number of conjugate systems
+up to a factor of eight. [D204](dembele/certificates/trace-field-d204.md)
+shows how a bound of three on the degree gives an odd place of full
+relative inertia. The dyadic trace, the Weil bounds, class numbers
+and explicit units leave four quadratic and eight cubic polynomials
+up to sign. Unit products also settle the possible reducible
+constituents for every odd characteristic at once. Descent to
+$\mathbf Q(\sqrt2)$ still uses an extra Serre modularity hypothesis
+that is unnecessary for descent to $\mathbf Q$. The bound itself
+remains unproved. Keep the test at 89 as a separate option.
+
+**Review of D193–D199 (2026-12-20, separate session). Check the
+polynomial by different methods.** The user asked a second session
+to review the candidate polynomial. This entry has no D-number, since
+the first session was still numbering its own entries. Choice: redo
+each claim with a different method and different software, and
+reproduce with the released code only what cannot reasonably be
+redone (the 815 packets of D196). Alternatives were replaying the
+offline archive, which tests the files and not the method, and a
+Lemma referee run, which could not have run the computations.
+Outcome in the [review note](dembele/certificates/review-d193-d199.md):
+no error found. Nonsolvability, ramification only at 2 and the root
+field discriminant $2^{2913}$ are confirmed independently. The cubic
+identity passes independent code at random primes and all 815 packets
+pass again on the Mac. The exact root discriminant is confirmed by a
+second calculation. Nineteen of the 44 trace comparisons were
+re-derived with separate code. D200–D203 were not reviewed.
+Identification with Dembélé's field stays open. Scripts are in
+`dembele/pivot/review`. Nothing was committed, because D186–D203
+were themselves uncommitted at the time.
+
+**D203 (2026-12-20). Reduce the 89-adic criterion to symmetry.**
+Use [the unit and class-group argument](dembele/certificates/descent-d203.md)
+to prove irreducibility directly for every companion in D201, and
+rule out quadratic twists by the inertia digits. This removes the
+separate trace test at 31. The global task is to prove the residual
+symmetry at some prime above 89. A proper ideal of trace differences
+would suffice. The finite field comparisons do not establish that
+ideal is proper.
+
+**D202 (2026-12-20). Fix a single coefficient embedding.**
+Recover the 43 individual quartic sums over the real cyclotomic
+field from their four conjugate values at 673. Use the integral
+height bound to reject inverse fourth powering. Compare actual traces
+at the four orbit representatives over 31 and 97 before reading
+the Hecke masks. The [fixed-embedding test](dembele/certificates/oriented-traces-d202.md)
+passes for all 16 entries. Keep it as finite evidence.
+
+**D201 (2026-12-20). Pursue residual descent at 89.**
+A [weak modularity witness](dembele/certificates/modularity-d201.md)
+would suffice, with no prescribed weight or level. Fourth powering
+obstructs projective descent to the real quadratic field modulo 2.
+The modular coefficient field has a unique degree-one prime over 89.
+Reduction there removes the coefficient action. The next question is
+whether a companion of a lift of the polynomial's representation
+satisfies the same residual conditions. Its existence as a companion
+alone does not give those conditions.
+
+**D200 (2026-12-20). Force conductor 16 using modular lifts.**
+The [local proof draft](dembele/certificates/dyadic-equality-d200.md)
+identifies the seven-dimensional conductor-14 subspace with the
+classes admitting a nonordinary crystalline lift. Prescribe the
+component using EGPZ v2 and use Thorne and the level-one spectrum
+to exclude it on the modular side. This sharpens D199 to local
+equality, subject to mathematical review. Keep these dependencies
+separate from the direct proof about the explicit polynomial.
+
+**D199 (2026-12-20). Keep the global identification separate.**
+Use the [local inclusion and intersection argument](dembele/certificates/identification-d199.md)
+to describe the consequences of distinct fields. The cyclotomic
+action shows that a single character of conductor 16 would suffice
+to establish equality at 2. Even with the finite flat model, global
+modularity remains open. The conditional density of matching traces measures an
+asymptotic set of split primes. It gives no confidence level for a
+specific finite sample.
+
+**D198 (2026-12-20). Recover the labeling from all pair ratios.**
+Use nonzero cubic values modulo 673 and the normalizer of the
+projective group. Compute [trace minimal polynomials](dembele/certificates/labels-d198.md)
+from a single orbit at each place. Repair singular Gram matrices
+at 47 and 223 by a change of basis over the local field.
+
+**D197 (2026-12-20). Use the cyclotomic action at 2.** The real-root
+count uses exact Bernstein subdivision. In the projective case,
+use the [action on unit square classes](dembele/certificates/local-d197.md)
+to propagate one conductor-16 character through eight successive
+levels and calculate the exact splitting field root discriminant.
+
+**D196 (2026-12-20). Verify a polynomial identity modulo both
+copies of the degree-257 polynomial.** Clear denominators by an
+adjugate and bound the remainder in both variables. Check each of
+52,160 primes at four embeddings using a nondegenerate coefficient
+pairing. Bind each packet to the [release](dembele/pivot/results/theta_d196/release.json).
+Use the existing limit of 16 workers on Chatelet after the two-packet
+cross-platform check. The [815 verified packets](dembele/pivot/results/theta_d196/verified.json)
+are saved on the Mac and Chatelet. The nontrivial ratio at 673 now
+excludes the alternating group over the quadratic field.
+
+**D195 (2026-12-20). Replace the proposed large resolvent with
+a cubic relation on pairs.** Color determinants by a character of
+order three fixed by fourth powering. Recover the [pair matrix](dembele/certificates/character-d195.md)
+at 576 digits using the exact pencil and lifted cube roots. The
+bounded verification takes these explicit matrices as inputs and
+requires no assumptions about the geometric search.
+
+**D194 (2026-12-20). Test the proposed projective structure by
+cross-ratios.** Freeze the 15 fourth-power orbit sums computed from
+the labels at 673. Compare their predicted residues at all survey
+places with a 255- or 257-cycle. Each comparison selected a unique
+speed out of 32, giving the correct Hecke trace minimal polynomial.
+Use the [exceptional class](dembele/certificates/cross-ratios-d194.md#4-a-sufficient-exact-test-against-the-alternating-group)
+as an exact proof target. The [subline test](dembele/certificates/cross-ratios-d194.md#6-a-degree-4112-factor-test)
+gives an equivalent group criterion using a degree-17 factor.
+Check the cost of proving divisibility before computing the full
+degree-4112 polynomial. Keep recognition and modular comparisons
+separate from the proof.
+
+**D193 (2026-12-20). Verify ramification from the polynomial itself.**
+After rescaling to an integral generator, use a square discriminant
+and the gcd with the next principal subresultant to exclude all odd
+inertia. Verify the full determinant coordinates twice. Take the norm
+to produce the [degree-514 polynomial](dembele/pivot/results/theta_d193/polynomial514.json)
+over Q. Compute the root field discriminant locally at 2 and check
+it with an Eisenstein generator. The [proof](dembele/certificates/field-d193.md)
+also reduces the group question to two alternatives.
+
+**D191–192 outcome (2026-12-20). Move to verification of the
+[degree-257 polynomial](dembele/pivot/results/theta_d191/polynomial257.json).**
+The 512-digit run met the full recognition criterion. All 66,306
+entries agreed at both training precisions and through digit 512.
+The [two squarefree reductions](dembele/pivot/results/theta_d191/reductions.json)
+prove irreducibility and nonsolvability for this polynomial over
+Q(sqrt 2). Keep its identification with the torsion construction,
+the full Galois group and ramification open. The
+[verification note](dembele/certificates/production-d191.md)
+gives the scope of the proof.
+
+<!-- D192 -->
+
+**D192 (2026-12-16). Increase concurrency from eight to twelve, then
+to sixteen after monitoring.** Eight workers produced about 26 checked
+records per hour and peaked at 3.8 GiB each. Use an additional scheduler
+file with the same D191 evaluation code, input hashes and output tree.
+Reserve every index assigned to a live job before adding four workers.
+The [handover](dembele/pivot/results/theta_d192/handover192.json)
+preserved all eight processes and their existing records. A two-hour
+rolling window must sustain the earlier throughput and leave 12 GiB
+available after projected worker growth to 16. Check load, swap activity
+and memory exhaustion in the same window. Stagger starts and check
+the available memory again before each one. See [D192 operations](dembele/pivot/theta/README.md#d192).
+
+The [two-hour test](dembele/pivot/results/theta_d192/promote192_3948078.json)
+passed with 33.86 checked points per hour and at least 38.72 GiB
+projected free at full concurrency. All sampled loads were below 14.
+The scheduler raised the target to 16 at 18:11:40 UTC and reached
+[16 active processes](dembele/pivot/results/theta_d192/sixteen.json)
+41 seconds later. Measure the resulting throughput separately.
+
+<!-- D191 -->
+
+**D191 (2026-12-15). Launch the 512-digit run and prepare exact
+extraction.** Reuse two checked pilot labels and run the identical
+D190 Magma program with 64-digit Newton blocks. Start eight batches
+of four new records on Chatelet. Check every coordinate against D187,
+measure memory and throughput, then automatically proceed with batches
+of at most 16. Preserve complete rows across interruptions and mirror
+them incrementally to the Mac. See [the launch](dembele/pivot/results/theta_d191/launch.json)
+and [the recovery procedure](dembele/pivot/theta/README.md#d191).
+
+Shorten the Mac mirror interval from 20 minutes to five to reduce
+exposure to loss of Chatelet storage. Record the byte count and
+SHA-256 of each transferred prefix, including open batches. Retain
+the last checked inventory during interrupted transfers. The
+[offline test](dembele/pivot/results/theta_d191/storage-001.json)
+restored ten records with network calls disabled and found ample
+space for the results and a second full working tree.
+
+Compare the full 512-digit local norm product against the polynomial
+from the trace matrices. Try the D188 scale and a bounded extension
+by powers of two, training at 480 digits and repeating at 496. Require
+all 66,306 entries to pass before computing the determinant over
+the quadratic field. Use split-prime CRT with an explicit coefficient
+bound. The [D191 note](dembele/certificates/production-d191.md)
+records the calculation and the conditional group argument. The
+[213-digit replay](dembele/pivot/results/theta_d191/replay213.json)
+and [exact controls](dembele/pivot/results/theta_d191/controls.json)
+passed. This decision leaves the precision sufficiency and global
+field identification open.
+
+<!-- D190 -->
+
+**D190 (2026-12-15). Use the Weil pairing to replace cubic basis
+functions by quadratic ones.** For a nonzero scalar a, take y outside
+L, z in ay+L and weight each product of normalized values by the Weil
+pairing of bz with y. Sum over field automorphisms of (a,b). With a
+of mask 156, varying b gives 255 independent columns alongside the
+constant and the line sum. See [the construction](dembele/certificates/quadratic-d190.md).
+The matrix entries now have degree at most five. All 256 traces agree
+with a second calculation using a Fourier transform of the full binary
+module. All 36 distinct sums pass the D188 reconstruction test, with
+at most 808 bits at the common scale. Both matrix methods reproduce
+the D188 polynomial modulo 673^213. None of these checks proves the
+global identification.
+
+Use 512 digits for a fourth control. The estimate now gives about 431
+training digits before margin. Test increasing precision in base-ring
+inversion and truncation of the linear Newton residuals to the digits
+needed in each step. Keep full-precision verification. The degree-three
+through degree-five heights are still unknown.
+
+The [512-digit control](dembele/pivot/results/theta_d190/a512.json)
+passed against both higher lifts through all 512 digits. It used
+999.14 CPU seconds after setup and peaked at 3.52 GiB. Prefer 512
+digits for the next full pass. Measure throughput first with eight
+workers and keep the early records. Two distinct pilot values are
+reusable, leaving 3,853. [Cost estimates](dembele/pivot/results/theta_d190/cost.json)
+are based on one control and the slowdown observed in D187.
+The pilot did not start a full campaign.
+
+<!-- D189 -->
+
+**D189 (2026-12-15). Benchmark lifts and test the full local matrix method.**
+The user asked to proceed with the small higher-precision pilot.
+Check the [archived 852-digit model](dembele/pivot/results/theta_d189/reduction.json)
+against all 51,451 lifted entries in the 213-digit input. Test labels
+(1,0) and (0,244) at 672 digits and (1,0) with a different pencil
+at 852. Freeze the original D187 computation. Preserve the only new
+model file off-host and test a clean restore of both pilot packages.
+The [D189 note](dembele/certificates/precision-d189.md) records the inputs
+and the cubic basis test. Its matrices alone reproduce the D188
+polynomial at 2 and 213 digits. No production run in this decision.
+
+All three D189 runs finished on 15 December. The 672-digit controls
+took 1,768.49 and 1,765.12 CPU seconds after setup. The 852-digit
+control took 2,558.02 seconds. All 51 coordinates matched D187 through
+213 digits. The changed pencil at 852 agreed with the 672-digit
+calculation for (1,0) to their full common precision.
+
+<!-- D188 -->
+
+**D188 (2026-12-15). Use slopes 132 and 203 as the working partition.
+Save its degree-257 polynomial modulo 673^213.**
+
+Preserve the original negative higher-moment search. Test for
+cancellation in the first trace using only the sum of point squares.
+In Q(sqrt 2) at root 283 the first-trace denominator d needs a factor
+256 before squaring. With D = 256d and numerator coordinates below
+2^820 in absolute value, only (132,203) of 136 pairs passes for the line
+square at scale D^2. A sum over eight order-17 scalar offsets selects
+the same pair among all 136. Direct rounding in the quadratic ideal
+independently checks completeness inside this box. All 35 doubling
+orbits and all 69 orbits under multiplication by four reconstruct.
+See [the analysis and bounds](dembele/certificates/grouping-d188.md).
+
+Keep [the local polynomial](dembele/pivot/results/theta_d188/local257.json)
+as a target for higher lifts. Its first three Newton sums agree at all
+213 digits. The second coefficient after the leading term has candidate
+denominator 2D^2, so do not assume that D clears the roots. Neither
+the point nor line cubes reconstructed in this search. The next cost
+measurement should be a small higher-precision pilot with reduction
+checks against D187. No new production run. This does not settle the
+global field, the assumed Hecke action or nonsolvability.
+
+<!-- D187 -->
+
+**D187 (2026-12-14). Proceed with normalized genus-64 values at 213 digits.**
+The user asked to continue D186. Keep the previous 673-adic model.
+Use the first trace to measure heights without assuming a line grouping,
+then compare the second and third line moments across all 136 pairs.
+Save every value so further tests can reuse the expensive lifts.
+Script 55 reuses the script 17 Newton solve and script 54 setup, chooses
+the rank-66 minor modulo 673, and forms only its columns at high
+precision. It verifies both kernel relations and all coordinates on the
+348 points. It pivots on units and can change the twisted pencil.
+The first batch deliberately moves the pencil for the D186 control.
+
+All four pilot records passed, including 213 digits of the control.
+The observed per-record times were 267.40, 260.01, 271.75 and 260.72
+CPU seconds after setup, averaging 264.97 against D186's single
+363-second measurement. Peak 1.91 GiB. Chosen configuration on
+Chatelet is 20 concurrent workers, up to 16 records per batch and
+staggered starts. At 17:45:08 UTC on 14 December the controller
+started the remaining 3,851 records, with 604800 CPU seconds inherited
+as the limit per process. The postprocessing uses 180 and 197 training
+digits, checking at 213. See [the protocol](dembele/certificates/trace-d187.md).
+
+Keep 20 workers after the first wave. The 20 completed production
+batches covered 318 records in 511.8 wall seconds per record per
+worker including setup. The largest recorded peak was 2,000,904 KiB.
+At 20:40 UTC on 14 December the host had 56 GiB available, 406
+distinct records passed the audit including active batches, and the
+controller log had no failures. Use the measured parallel rate for
+estimates instead of the four pilot timings.
+
+On 15 December the user asked about an outage. Add off-host recovery
+copies of the remote-only model, all 16 torsion input files and validated
+record prefixes. At 19:04:09 UTC the local snapshot contained 3,703
+records. A clean restore checked every source and input digest. The
+controller would reuse 3,703 records and schedule the remaining 152
+in 21 ranges. Keep the original run active and take the final archive
+from its controller.
+
+Completed on 15 December around 20:42 UTC. The Mac restarted during
+the run. Chatelet completed 3,855 records in 243 successful batches
+(522.10 CPU-hours including pilots). Fetch the final archive and use
+it in place of the partial backup. Local replay checked all moments
+and reproduced the original recognition files. The first trace
+reconstructed over Q(sqrt 2) with 395/380 bits. The original tests
+for higher moments gave no matches, prompting D188.
+
+<!-- D186 -->
+
+**D186 (2026-12-14). Reopen the torsion approach after a successful
+degree-17 control and genus-64 tests.**
+
+The obstruction in D176–177 concerns poles and denominators that vary
+from point to point. For $2T=0$ take $U_T(D)=f_T(D)/f_T(D+T)$ with
+$\operatorname{div} f_T=2(t_T^*\Theta-\Theta)$. Translation inverts
+$U_T$, eliminating the vertical ambiguity at good reduction. A fixed
+evaluation class therefore gives a common denominator bound there.
+Use low-degree trace matrices of functions on the lines and compute the
+characteristic polynomial in exact arithmetic. See
+[the proposal](dembele/certificates/theta-proposal-d186.md).
+
+On the [D174 control](dembele/certificates/normalized-weil-d186.md)
+the union trace has 138/133 bits and denominator
+$(7\cdot701\cdot1783867)^4$. The base class meets theta at each
+of these primes. Of 17 alignments, only shift 6 passes the second
+moment test. All 306 entries in the two scaled matrices reconstruct
+from 220 digits at 31 and pass 36 more. Largest entry 956 bits,
+largest polynomial coefficient 2294 bits. The output degree-17
+polynomial is irreducible modulo 31 and the isomorphism with Elkies's
+degree-17 control is exact. Its interpretation as the field of the
+computed torsion orbit remains numerical.
+
+On [Y](dembele/certificates/weil-y-d186.md), all 65,535 nonzero
+points give distinct nonzero values modulo 673. The measured Weil
+pairing has rank 16. Under the Hecke assumptions there are 136
+candidate pairs of isotropic Frobenius-stable lines. Every grouping
+has 257 distinct line sums and rank 257 using functions of degree
+at most three. The pairs of second and third moments are distinct,
+but identifying the global grouping needs more information. One
+value agrees across precisions 1, 2, 5, 32, 213. At 213 digits the
+incremental cost was 363 CPU seconds for this one record. A full pass
+is a substantial separate computation. The immediate target would be
+recognition of the first trace. Its height over the coefficient field
+is unknown. No degree-257 polynomial, Galois identification or new
+nonsolvability proof is claimed.
+
 <!-- D185 -->
 
 **D185 (2026-12-14): group-side description of C, X, Y, Z put on record for an outside reader; no new mathematics, no computation; the choice between route A and a write-up is still open.**

@@ -1,0 +1,138 @@
+{
+  "hecke": {
+    "sha256": {
+      "levelraise_p2k_charpolys.m": "0c1adf7af27a39868a25618f2d901b4fdd4b55dbc62c4051c458bf0497529979",
+      "stable_graph_brandt.json": "7f229aa1118aea8c4660fc14010691b641d3faf8c8b8b34db92faa89cb13af56",
+      "constituents.json": "8c88edd7b7b340005aecf600cb50f3092b6713070e2d3f1dec47a9cfa20b7abd"
+    },
+    "degree_multiplicity_31": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        16,
+        1
+      ],
+      [
+        32,
+        1
+      ]
+    ],
+    "degree_multiplicity_2": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "forced_pairs": [
+      {
+        "degree31": 32,
+        "factor2": "z^8 - 16*z^6 - 2*z^5 + 80*z^4 + 16*z^3 - 128*z^2 - 16*z + 48",
+        "multiplicity2": 4
+      },
+      {
+        "degree31": 16,
+        "factor2": "z^2 - z - 1",
+        "multiplicity2": 8
+      }
+    ],
+    "traces_at_31": [
+      [
+        2,
+        165,
+        16,
+        72,
+        94,
+        24,
+        77,
+        245
+      ],
+      [
+        2,
+        208,
+        16,
+        183,
+        139,
+        43,
+        153,
+        77
+      ]
+    ]
+  },
+  "conductor_filtration": [
+    {
+      "conductor_bound": 16,
+      "binary_dimension": 16,
+      "eigen_dimension": 8
+    },
+    {
+      "conductor_bound": 14,
+      "binary_dimension": 14,
+      "eigen_dimension": 7
+    },
+    {
+      "conductor_bound": 12,
+      "binary_dimension": 12,
+      "eigen_dimension": 6
+    },
+    {
+      "conductor_bound": 10,
+      "binary_dimension": 10,
+      "eigen_dimension": 5
+    },
+    {
+      "conductor_bound": 8,
+      "binary_dimension": 8,
+      "eigen_dimension": 4
+    },
+    {
+      "conductor_bound": 6,
+      "binary_dimension": 6,
+      "eigen_dimension": 3
+    },
+    {
+      "conductor_bound": 4,
+      "binary_dimension": 4,
+      "eigen_dimension": 2
+    },
+    {
+      "conductor_bound": 2,
+      "binary_dimension": 2,
+      "eigen_dimension": 1
+    },
+    {
+      "conductor_bound": 0,
+      "binary_dimension": 0,
+      "eigen_dimension": 0
+    }
+  ]
+}

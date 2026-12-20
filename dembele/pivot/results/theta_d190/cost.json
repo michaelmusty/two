@@ -1,0 +1,39 @@
+{
+  "precision": 512,
+  "existing_labels": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      244
+    ]
+  ],
+  "remaining": 3853,
+  "batches_of_at_most_16": 241,
+  "single_record_seconds": 999.14,
+  "setup_seconds": 89.38,
+  "cpu_hours": 1075.34,
+  "d187_slowdown": 1.8198,
+  "cases": [
+    {
+      "workers": 8,
+      "peak_sum_gib": 28.14,
+      "days_at_pilot_rate": 5.6,
+      "days_with_d187_slowdown": 10.19
+    },
+    {
+      "workers": 10,
+      "peak_sum_gib": 35.17,
+      "days_at_pilot_rate": 4.48,
+      "days_with_d187_slowdown": 8.15
+    },
+    {
+      "workers": 12,
+      "peak_sum_gib": 42.2,
+      "days_at_pilot_rate": 3.73,
+      "days_with_d187_slowdown": 6.79
+    }
+  ]
+}

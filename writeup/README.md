@@ -1,5 +1,8 @@
 # Write-up: branched covers and nonsolvable fields ramified only at 2
 
+For the explicit degree-514 polynomial, see the separate
+[working paper](explicit-field/draft.pdf) and [source and verification guide](explicit-field/README.md).
+
 Consolidated results of the investigation into Musty (2019) Q1.2.5 / Q6.2.1, and its
 sequel.
 

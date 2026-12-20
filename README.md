@@ -1,12 +1,103 @@
 # Making Dembélé's field explicit
 
-<!-- D183 current status -->
+<!-- D218 current status -->
 
-**Current status (2026-12-04, D183). Start here if you are new to the repository.**
+**Current work.** The [working paper](writeup/explicit-field/draft.pdf)
+gives both proofs, the discovery calculation and a guide to verification.
+See the [sources and review list](writeup/explicit-field/README.md).
+The identification with Dembélé's field is open and paused.
 
-The goal is an explicit polynomial for Dembélé's nonsolvable Galois
-extension of **Q** ramified only at 2. That goal is not reached. What
-exists:
+**20 December 2026. The polynomial, its full Galois group and its discriminants are proved computationally.**
+
+The [monic integer polynomial of degree 514](dembele/pivot/results/theta_d193/polynomial514.json)
+is irreducible. Its splitting field $L$ is ramified at exactly one
+finite prime, 2. We obtain
+$$
+ \operatorname{Gal}(L/\mathbf Q)\simeq
+ \mathrm{SL}_2(\mathbf F_{256})^2\rtimes C_8,\qquad
+ \operatorname{rd}(L)=2^{1518251/262144}=55.394388728\ldots .
+$$
+A generator interchanges the factors and its square acts by fourth
+powering on both. The degree-514 **root field** has signature
+$(2,256)$ and absolute discriminant $2^{2913}$.
+
+Start with [ramification](dembele/certificates/field-d193.md),
+then read the [group proof](dembele/certificates/group-d196.md) and
+[local calculation](dembele/certificates/local-d197.md). They use
+the [degree-257 factor over the quadratic field](dembele/pivot/results/theta_d191/polynomial257.json)
+and explicit integer data. They require no geometric or modularity
+assumptions. See the [offline verification instructions](dembele/pivot/theta/README.md#d195-through-d198).
+
+**Global identification remains open.** A [proof draft for equality
+of the completions at 2](dembele/certificates/dyadic-equality-d200.md)
+would give the same exact root discriminant for Dembélé's field. It
+uses the December 2026 preprint of Emerton, Gee, Pan and Zhu and
+needs independent review. The [trace minimal polynomials](dembele/certificates/labels-d198.md)
+agree at all 44 places over 22 rational primes in the survey. At the
+16 primes over 31 and 97 the [traces themselves](dembele/certificates/oriented-traces-d202.md)
+agree using a single coefficient embedding.
+
+The [global argument](dembele/certificates/modularity-d201.md)
+reduces equality to weak residual modularity, even after solvable
+totally real base change. It also gives a criterion using a compatible
+89-adic representation. The [remaining condition at 89](dembele/certificates/descent-d203.md)
+is to prove that conjugation by a generator of the real cyclotomic
+Galois group preserves the residual representation for some such
+companion of the polynomial's representation.
+
+An [alternative test at 3](dembele/certificates/switch-d205.md)
+uses lifts with tame inertial type of order three at 2. Equality
+would follow if one such lift has a prime of residue degree at most
+two over 3 in its trace field. The degree-48 modular orbit passes
+this test and satisfies an [Eisenstein congruence](dembele/certificates/eisenstein-d206.md)
+at that prime. Every good trace reduces to $1+\mathrm N\mathfrak q$.
+We have yet to establish either condition for a lift of the explicit
+representation. A separate [bound on the degree of trace sums](dembele/certificates/trace-field-d204.md)
+would give another route to descent, with an extra modularity
+hypothesis in the real quadratic case.
+
+**New geometric evidence.** The nine totally ramified points of
+the explicit cubic generate the [Hilbert class field](dembele/certificates/branch-field-d207.md)
+of $F(\sqrt{-3})$ after adjoining $F=\mathbf Q(\zeta_{32})^+$.
+Their divisor classes give [actual nonsplit mod-3 representations](dembele/certificates/branch-module-d208.md)
+on $B=J_Y/\pi^*J_C$. Up to coefficient embedding these agree with
+the indicated modular reduction under the D206 argument. The common
+field here is solvable.
+
+The [counts at 31](dembele/certificates/prym-d209.md) and
+[97](dembele/certificates/geometric-d210.md) give traces $-18$
+and $-50$ on $B$. The new proof drafts reduce one route to global
+identification to two open steps. Exhibit a degree-48 field of
+endomorphisms of $B$ over $F$, and prove $F(B[2])\cap L\ne F$.
+The first would identify the full modular isogeny factor. The
+second would connect the polynomial to its torsion. See the
+[arithmetic checks](dembele/pivot/theta/README.md#d207-through-d210).
+
+The [Tate pairing at 673](dembele/certificates/tate-d212.md)
+independently singles out the two axes used to construct the
+polynomial, with slopes **132 and 203**. Under the first open
+step this forces the original partition into 257 lines. We
+also have a [specific sextic polynomial](dembele/certificates/sextic-d211.md)
+for the predicted rational endomorphisms. The equality of a
+geometric line sum with a recovered algebraic root remains open.
+
+**The geometry now gives a stronger result.** The new
+[proof draft](dembele/certificates/endomorphisms-d214.md)
+shows that $B$ is geometrically simple and its geometric
+endomorphism algebra is a totally real field of degree dividing
+48, entirely defined over $F$. This uses [Cartier on the explicit
+cubic](dembele/certificates/cartier-d213.md) at 31 and 97. The
+degree remains unknown. At 31 every coefficient of the polynomial
+on the 48 regular trace-free forms matches the predicted Hecke
+polynomial modulo 31.
+
+To establish degree 48 it would suffice to [lift Frobenius plus
+Verschiebung](dembele/certificates/lift-d215.md) or to find any
+characteristic-zero correspondence on $Y$ passing a
+[one-point test](dembele/certificates/point-d216.md) on reduction.
+Neither has been constructed. See the [local replay](dembele/pivot/theta/README.md#d213-through-d216).
+
+### How the polynomial was found
 
 - **Proved, with no Shimura or Hecke input:** an explicit genus-64 curve
   Y over **Q**, a cubic cover of an explicit genus-16 canonical curve C,
@@ -16,23 +107,57 @@ exists:
   It has been through one machine referee
   ([report and Lean files](dembele/certificates/lemma-review-d181/)) and
   no human reader other than the owner.
-- **Not proved:** that C is the Shimura curve quotient, that Y carries
-  Dembélé's representation, that the field is nonsolvable. There is
+- It remains open whether C is the Shimura curve quotient, whether Y carries
+  Dembélé's representation and whether the Jacobian's 2-torsion field
+  is nonsolvable. There is
   numerical evidence for the first two (recognition of C from 2-adic data
   on the Shimura curve; three point counts of Y matching Hecke
   eigenvalues).
-- **Not obtained:** the degree-257 polynomial (blocked by coefficient
-  height, D177).
+- **Control calculation.** Normalized Weil values and low moments
+  recover a degree-17 polynomial from the genus-16 control. An exact
+  isomorphism identifies the output with the known degree-17 subfield
+  of the Harbater splitting field.
+  [Control calculation](dembele/certificates/normalized-weil-d186.md) ·
+  [Genus-64 tests](dembele/certificates/weil-y-d186.md) ·
+  [Reproduction instructions](dembele/pivot/theta/README.md)
+- **Genus-64 calculation.** The [213-digit run](dembele/certificates/trace-d187.md)
+  finished and all 3,855 orbit representatives passed verification.
+  Two quadratic tests select one candidate grouping, slopes 132 and
+  203, among the 136 allowed by the Weil pairing under the Hecke
+  assumptions. The [D188 calculation](dembele/certificates/grouping-d188.md)
+  gives a [degree-257 polynomial modulo 673^213](dembele/pivot/results/theta_d188/local257.json)
+  and candidates over Q(sqrt 2) for its first two coefficients after 1.
+- **Lower precision target.** The [D190 quadratic functions](dembele/certificates/quadratic-d190.md)
+  use the Weil pairing on points outside a line. They give a basis of
+  rank 257 and reduce the largest required moment degree from seven
+  to five. The new matrices and the [D189 cubic basis](dembele/certificates/precision-d189.md)
+  both reproduce the local polynomial through all 213 digits.
+  Four pilot runs on two points passed at 512, 672 and 852 digits.
+- **Exact reconstruction.** The [512-digit run](dembele/certificates/production-d191.md)
+  finished. [All 66,306 matrix entries](dembele/pivot/results/theta_d191/recognition.json)
+  reconstructed. All 258 coefficients agree with the direct product
+  modulo 673^512. The [reductions above 31 and 673](dembele/pivot/results/theta_d191/reductions.json)
+  prove irreducibility and nonsolvability for the saved polynomial.
+- **Ramification.** Over the quadratic coefficient field the
+  [discriminant and first subresultant](dembele/pivot/results/theta_d193/discriminant.json)
+  exclude all odd inertia. A [second calculation](dembele/pivot/results/theta_d193/independent.json)
+  checked both determinants using a disjoint set of primes.
 
-Two pages on what is claimed and what is asked of a reader:
-[reader-summary-d183.md](dembele/certificates/reader-summary-d183.md).
+- **Group.** The [cubic construction](dembele/certificates/character-d195.md)
+  uses a character of order three on pairs of projective points.
+  The [complete computation](dembele/pivot/results/theta_d196/verified.json)
+  proves a polynomial identity that excludes the alternating group.
+
+The earlier [two-page summary](dembele/certificates/reader-summary-d183.md)
+concerns the good reduction of the curve.
 
 Where things are:
 
 | Path | Content |
 | --- | --- |
-| `dembele/certificates/` | reports; the three linked above are the current ones |
-| `dembele/pivot/` | scripts of the current track (Magma, run remotely) and `results/` with exact models and logs |
+| `dembele/certificates/` | proof notes, reports and numerical experiments |
+| `dembele/pivot/theta/` | verification scripts in SageMath, Python and C |
+| `dembele/pivot/` | geometric and Hecke calculations in Magma, plus `results/` with exact models and logs |
 | `dembele/pivot/exact_lists.m`, `results/C_model_good_at_odd_primes.m` | the 91 quadrics of C in two integral models |
 | `dembele/pivot/results/canonical_cubic_exact.m`, `cubic_contents.m` | the cubic defining Y over C |
 | `HANDOFF.md`, `DECISIONS.md`, `REFERENCES.md` | working log, decision log (newest first), sources and how each is used |
