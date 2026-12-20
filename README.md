@@ -11,14 +11,20 @@ The identification with Dembélé's field is open and paused.
 
 The [monic integer polynomial of degree 514](dembele/pivot/results/theta_d193/polynomial514.json)
 is irreducible. Its splitting field $L$ is ramified at exactly one
-finite prime, 2. We obtain
+finite prime, 2. Its Galois group is
+
 $$
- \operatorname{Gal}(L/\mathbf Q)\simeq
- \mathrm{SL}_2(\mathbf F_{256})^2\rtimes C_8,\qquad
- \operatorname{rd}(L)=2^{1518251/262144}=55.394388728\ldots .
+\operatorname{Gal}(L/\mathbf{Q}) \simeq \mathrm{SL}_{2}(\mathbf{F}_{256})^{2} \rtimes C_{8}.
 $$
-A generator interchanges the factors and its square acts by fourth
-powering on both. The degree-514 **root field** has signature
+
+A generator of $C_8$ interchanges the factors and its square acts by
+fourth powering on both. The root discriminant of $L$ is
+
+$$
+\operatorname{rd}(L) = 2^{1518251/262144} = 55.394388728\ldots .
+$$
+
+The degree-514 **root field** has signature
 $(2,256)$ and absolute discriminant $2^{2913}$.
 
 Start with [ramification](dembele/certificates/field-d193.md),
