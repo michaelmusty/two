@@ -14,14 +14,14 @@ is irreducible. Its splitting field $L$ is ramified at exactly one
 finite prime, 2. Its Galois group is
 
 $$
-\operatorname{Gal}(L/\mathbf{Q}) \simeq \mathrm{SL}_{2}(\mathbf{F}_{256})^{2} \rtimes C_{8}.
+\mathrm{Gal}(L/\mathbf{Q}) \simeq \mathrm{SL}_{2}(\mathbf{F}_{256})^{2} \rtimes C_{8}.
 $$
 
 A generator of $C_8$ interchanges the factors and its square acts by
 fourth powering on both. The root discriminant of $L$ is
 
 $$
-\operatorname{rd}(L) = 2^{1518251/262144} = 55.394388728\ldots .
+\mathrm{rd}(L) = 2^{1518251/262144} = 55.394388728\ldots .
 $$
 
 The degree-514 **root field** has signature
@@ -1177,7 +1177,7 @@ of running sessions below are historical.
 
 This repository is a computational research project whose main goal is to construct an
 explicit defining polynomial for the nonsolvable Galois extension of
-\(\mathbf Q\), ramified only at \(2\), whose existence was proved by
+$\mathbf Q$, ramified only at $2$, whose existence was proved by
 [Lassina Dembélé](https://arxiv.org/abs/0811.4379).
 
 The earlier work in this repository investigated whether the same goal could be reached
@@ -1983,64 +1983,64 @@ and the [function construction](dembele/certificates/cm-pointed-maps.md).
 
 Let
 
-\[
+$$
 F=\mathbf Q(\zeta_{32})^+
   =\mathbf Q(\beta),\qquad
 \beta^8-8\beta^6+20\beta^4-16\beta^2+2=0.
-\]
+$$
 
 Dembélé computed two eight-dimensional irreducible constituents of the space
-\(S_2(1,\mathbf F_2)\) of mod-\(2\) Hilbert cusp forms over \(F\). Their Hecke eigensystems
+$S_2(1,\mathbf F_2)$ of mod-2 Hilbert cusp forms over $F$. Their Hecke eigensystems
 give surjective representations
 
-\[
+$$
 \bar\rho_f,\bar\rho_{f'}:
-\operatorname{Gal}(\overline F/F)\longrightarrow
-\operatorname{SL}_2(\mathbf F_{2^8}).
-\]
+\mathrm{Gal}(\overline F/F)\longrightarrow
+\mathrm{SL}_2(\mathbf F_{2^8}).
+$$
 
-If \(E\) and \(E'\) are the fixed fields of their kernels, then \(E\) and \(E'\) are
-linearly disjoint over \(F\), and
+If $E$ and $E'$ are the fixed fields of their kernels, then $E$ and $E'$ are
+linearly disjoint over $F$, and
 
-\[
+$$
 K=EE'
-\]
+$$
 
-is Galois over \(\mathbf Q\), ramified only at \(2\), and fits into
+is Galois over $\mathbf Q$, ramified only at $2$, and fits into
 
-\[
+$$
 1\longrightarrow
-\operatorname{SL}_2(\mathbf F_{256})^2
-\longrightarrow \operatorname{Gal}(K/\mathbf Q)
+\mathrm{SL}_2(\mathbf F_{256})^2
+\longrightarrow \mathrm{Gal}(K/\mathbf Q)
 \longrightarrow C_8
 \longrightarrow 1.
-\]
+$$
 
 In particular,
 
-\[
+$$
 [K:\mathbf Q]
 =2^{19}(3\cdot5\cdot17\cdot257)^2
-=2\,251\,731\,094\,732\,800.
-\]
+=2{,}251{,}731{,}094{,}732{,}800.
+$$
 
 The desired output is not a power basis for this enormous Galois field. It is a manageable
-polynomial over \(\mathbf Q\) whose splitting field is \(K\), together with reproducible
-certificates of its Galois group and ramification. A natural first target is a degree-\(257\)
-polynomial over \(F\): the projective-line action of
-\(\operatorname{SL}_2(\mathbf F_{256})\) has degree \(257\), so such a polynomial can have
-splitting field \(E/F\). Its Galois conjugates can then be combined and descended to
-\(\mathbf Q\).
+polynomial over $\mathbf Q$ whose splitting field is $K$, together with reproducible
+certificates of its Galois group and ramification. A natural first target is a degree-257
+polynomial over $F$: the projective-line action of
+$`\mathrm{SL}_{2}(\mathbf{F}_{256})`$ has degree $257$, so such a polynomial can have
+splitting field $E/F$. Its Galois conjugates can then be combined and descended to
+$\mathbf Q$.
 
 ## Research program
 
 ### 1. Reproduce Dembélé's computation
 
-- Construct \(F\), its ring of integers, and the action of
-  \(\operatorname{Gal}(F/\mathbf Q)\).
-- Recompute \(S_2(1,\mathbf F_2)\) and its Hecke algebra.
-- Recover the two eight-dimensional eigensystems \(f,f'\).
-- Match Dembélé's traces and Frobenius orders at the primes above \(31\) and \(97\).
+- Construct $F$, its ring of integers, and the action of
+  $\mathrm{Gal}(F/\mathbf Q)$.
+- Recompute $S_2(1,\mathbf F_2)$ and its Hecke algebra.
+- Recover the two eight-dimensional eigensystems $f,f'$.
+- Match Dembélé's traces and Frobenius orders at the primes above $31$ and $97$.
 - Record exact, machine-readable Hecke data rather than only the published table.
 
 This phase is complete, using quaternionic modular forms in Magma.
@@ -2049,7 +2049,7 @@ The Magma package
 [`edgarcosta/hilbertmodularforms`](https://github.com/edgarcosta/hilbertmodularforms)
 is now pinned and validated for this computation. Its integral raw Brandt matrices
 reproduce the 58-dimensional raw module, the 57-dimensional cuspidal module, both published
-mod-\(2\) characteristic polynomials, and every trace and Frobenius order in Dembélé's
+mod-2 characteristic polynomials, and every trace and Frobenius order in Dembélé's
 table.
 
 ### 2. Determine which constructive route is available
@@ -2057,10 +2057,10 @@ table.
 The method of
 [van Bommel–Costa–Elkies–Keller–Schiavone–Voight](https://arxiv.org/abs/2411.07857)
 turns a characteristic-zero Hilbert newform into a period matrix and then an explicit
-isogeny polynomial. The lift decision has now been resolved positively: the two mod-\(2\)
+isogeny polynomial. The lift decision has now been resolved positively: the two mod-2
 systems are reductions of the unique 16-dimensional characteristic-zero component at the
-two unramified residue-degree-8 primes above \(2\) in its Hecke field. The integral Hecke
-generator is already \(2\)-maximal, and its defining polynomial modulo \(2\) factors as
+two unramified residue-degree-8 primes above $2$ in its Hecke field. The integral Hecke
+generator is already $2$-maximal, and its defining polynomial modulo $2$ factors as
 exactly Dembélé's two degree-8 polynomials. See
 `dembele/certificates/lift-report.md`.
 
@@ -2083,10 +2083,10 @@ polynomial over F, and certification of its required normal closure.
 
 ### 3. Construct and descend the field
 
-- Construct a polynomial over \(F\) whose splitting field is \(E\).
-- Apply the \(C_8=\operatorname{Gal}(F/\mathbf Q)\) action explicitly.
-- Recover \(E'\) as the appropriate conjugate and form \(K=EE'\).
-- Descend to a polynomial over \(\mathbf Q\), initially without optimizing its degree or
+- Construct a polynomial over $F$ whose splitting field is $E$.
+- Apply the $C_8=\mathrm{Gal}(F/\mathbf Q)$ action explicitly.
+- Recover $E'$ as the appropriate conjugate and form $K=EE'$.
+- Descend to a polynomial over $\mathbf Q$, initially without optimizing its degree or
   coefficient size.
 - Search afterward for smaller subfields, better invariants, and reduced polynomials.
 
@@ -2094,11 +2094,11 @@ polynomial over F, and certification of its required normal closure.
 
 An explicit candidate is complete only after exact verification:
 
-- its splitting field is unramified away from \(2\);
+- its splitting field is unramified away from $2$;
 - its residual Frobenius traces agree with the two published eigensystems;
-- each geometric image is \(\operatorname{SL}_2(\mathbf F_{256})\);
-- the two fields are linearly disjoint over \(F\);
-- the normal closure over \(\mathbf Q\) has the required extension by \(C_8\).
+- each geometric image is $`\mathrm{SL}_{2}(\mathbf{F}_{256})`$;
+- the two fields are linearly disjoint over $F$;
+- the normal closure over $\mathbf Q$ has the required extension by $C_8$.
 
 Numerical period calculations may be used to discover the polynomial, but the final
 identification must use exact arithmetic.
@@ -2113,7 +2113,7 @@ identification must use exact arithmetic.
   nonsolvable fields.
 - `writeup/` — results and remaining gap from the 2-group Belyi-map investigation.
 - `belyi/`, `belyi_jl/` — Sage and Julia/Hecke experiments for constructing Belyi curves.
-- `torsion_module.sage`, `torsion_fast.sage`, `torsion_shard.sage` — mod-\(2\) Jacobian
+- `torsion_module.sage`, `torsion_fast.sage`, `torsion_shard.sage` — mod-2 Jacobian
   module and centralizer computations.
 - `aristotle_solvable/` — Lean formalization of the algebraic solvability lemma.
 - `HANDOFF.md`, `CLAUDE.md` — current resumption instructions and environment notes.
@@ -2126,7 +2126,7 @@ that the original Belyi-map investigation remains reproducible.
 ## References
 
 1. L. Dembélé,
-   [*A non-solvable Galois extension of \(\mathbf Q\) ramified at 2 only*](https://arxiv.org/abs/0811.4379),
+   [*A non-solvable Galois extension of ℚ ramified at 2 only*](https://arxiv.org/abs/0811.4379),
    C. R. Math. Acad. Sci. Paris **347** (2009), 111–116.
 2. J.-P. Serre,
    [*Un complément à la Note de Lassina Dembélé*](https://doi.org/10.1016/j.crma.2008.12.006),
