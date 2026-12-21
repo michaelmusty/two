@@ -86,9 +86,9 @@ Measured on Chatelet with the system PARI/GP 2.15.5 (`n01_literal_plain.gp`, `n0
 
 ## The route taken
 
-The other session's exact matrices $B=\operatorname{Tr}_{E/K}(l_il_j)$ and
-$C=\operatorname{Tr}_{E/K}(\tfrac\theta4 l_il_j)$ (D196, `theta_d196/cache/input.bin`) describe the lattice
-$\Lambda=\bigoplus\mathbf Z[\pi]\,l_i$ with $l=(1,\theta/4,(s/4)^2h_b)$, and $\Lambda$ is very close to
+The other session's exact matrices $B=\operatorname{Tr} _{E/K}(l_il_j)$ and
+$C=\operatorname{Tr} _{E/K}(\tfrac\theta4 l_il_j)$ (D196, `theta_d196/cache/input.bin`) describe the lattice
+$\Lambda=\bigoplus\mathbf Z[\pi] l_i$ with $l=(1,\theta/4,(s/4)^2h_b)$, and $\Lambda$ is very close to
 $\mathcal O$:
 
 1. **Odd part** (`m04_exact.gp`, `m05_structure.gp`). Exactly, $N(\det B)=2^{9312}n^2$ with $n$ odd of
@@ -97,7 +97,7 @@ $\mathcal O$:
    norm exactly $n$ with $\mathbf Z[\pi]/\mathfrak a\cong\mathbf Z/n$. Hence $\Lambda+\mathbf Z[\pi]\theta^2$
    equals $\mathcal O$ at every odd prime, and an element $\xi=\sum y_il_i^*$ of the dual of $\Lambda$
    ($y_i=y_{0,i}+y_{1,i}\pi$) lies in the dual of $\mathcal O$ away from 2 exactly when
-   $$\sum_i w_i\,(y_{0,i}+r\,y_{1,i})\equiv0\pmod n,\qquad r^2\equiv2 .$$
+   $$\sum_i w_i (y_{0,i}+r y_{1,i})\equiv0\pmod n,\qquad r^2\equiv2 .$$
    One congruence modulo a 407,981-bit number replaces the unusable index $2^{26.3\cdot10^6}$. Exact tests:
    `k01_check_congruence.gp`, `k02_check_known_elements.gp`.
 2. **The prime 2** (`t01_dyadic_basis.py`, `t02_dyadic_lattice.gp`). The other session's routine
@@ -126,13 +126,13 @@ $\mathcal O$:
    vectors have length $2^{18.5}$ to $2^{19.3}$; the element 1 has length $\sqrt{514}=2^{4.5}$. `h07b_table.gp`
    lists the sizes of the numerical characteristic polynomials: 3,478 to 3,718 bits for the 514 basis elements.
 6. **Exact polynomial** (`x01_modp.gp`, `h08_exact.gp`). For the chosen element $\alpha$ the characteristic
-   polynomial $g$ over $K$ and the polynomial $\Psi$ with $\Psi(\alpha)=\theta\,g'(\alpha)$ are computed
+   polynomial $g$ over $K$ and the polynomial $\Psi$ with $\Psi(\alpha)=\theta g'(\alpha)$ are computed
    modulo 62-bit primes from $B$, $C$, $f$ and the exact lattice basis, and combined by the Chinese remainder
    theorem (69 primes, 76 s for the LLL element). Stability under four extra primes is required, and agreement
    with the values computed from the complex embeddings to a relative $2^{-256}$ of the size of the terms
    (observed: $2^{-1946}$). The coefficients exceed the working precision, so nothing is rounded.
 7. **Proof of isomorphism** (`h09_verify.gp`, `h11_verify_gmp.py`). With $F$ the homogenization of $f$,
-   $$F(\Psi,g')=\sum_k f_k\Psi^k g'^{\,257-k}=0\quad\text{in }\mathbf Z[\pi][X]/(g)$$
+   $$F(\Psi,g')=\sum_k f_k\Psi^k (g')^{257-k}=0\quad\text{in }\mathbf Z[\pi][X]/(g)$$
    is computed exactly. As $\gcd(g,g')=1$, $t=\Psi/g'$ is a root of $f$ in $K[X]/(g)$, so
    $K[T]/(f)\to K[X]/(g)$, $T\mapsto t$, is an injective homomorphism between $K$-algebras of dimension 257,
    hence an isomorphism. This statement uses only $f$, $g$ and $\Psi$; none of the steps 1–6 has to be trusted.
@@ -235,7 +235,7 @@ dimension and hardly on the number of new vectors, so one jump (400 → 514) is 
 | `d12_synthetic_lattice.gp` | synthetic reduced lattice of dimension 514, for testing `h14_bkz_windows.py` |
 | `d13_twopart_pretest.gp` | the 2-adic step at full size on an unreduced basis (index $2^{4613}$ confirmed) |
 | `toy_gen.gp`, `toy_run.sh` | end-to-end test on a degree-5 example |
-| `results/` | `lll/`, `bkz40/`, `bkz60/`: for each element `reduced_poly.gp` ($g$ and $\Psi$ for PARI; `RJ`, `RT` identify the element), `reduced_poly.json` ($g$), `reduced_norm_poly.json` ($N(g)$), `reduced_map.json` ($g$ and $\Psi$), `summary.txt` and the logs of steps 6 and 7 (`accept_check.log`: the acceptance test of `../height`); `SHA256SUMS`: checksums of the equation files; `logs/`: logs of the other steps and of the literal attempts |
+| `results/` | `lll/`, `bkz40/`, `bkz60/`: for each element `reduced_poly.gp` ($g$ and $\Psi$ for PARI; `RJ`, `RT` identify the element), `reduced_poly.json` ($g$), `reduced_norm_poly.json` (the norm of $g$), `reduced_map.json` ($g$ and $\Psi$), `summary.txt` and the logs of steps 6 and 7 (`accept_check.log`: the acceptance test of `../height`); `SHA256SUMS`: checksums of the equation files; `logs/`: logs of the other steps and of the literal attempts |
 
 The large intermediate files (`knap1.gp`, `geom.bin`, checkpoints, `dual_basis.bin`, `primal.bin`) stay on
 Chatelet in `two_remote_magma/reduce_poly`; they are not needed to check the result. `fAB.gp` ($f=A+\pi B$,

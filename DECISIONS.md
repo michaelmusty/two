@@ -9,7 +9,7 @@ in powers of $\theta$ would take hundreds of gigabytes, the odd part
 of the index is a 407,981-bit number of unknown factorization, and the
 last step of `polredabs` enumerates short vectors in dimension 514.
 Choice: work in the coordinates of the D196 basis, where the maximal
-order differs from $\bigoplus\mathbf Z[\pi]\,l_i$ by one congruence
+order differs from $\bigoplus\mathbf Z[\pi] l_i$ by one congruence
 modulo that number and by conditions at 2. Reduce the dual lattice in
 stages with PARI's `qflll`, then the basis of the maximal order, then
 improve it by block reduction in windows. Compute the new polynomial
