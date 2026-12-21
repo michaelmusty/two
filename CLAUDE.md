@@ -143,6 +143,9 @@ Global identification remains open. See HANDOFF and the
 [offline replay](dembele/pivot/theta/README.md#d195-through-d198).
 A separate session [reviewed D193–D199](dembele/certificates/review-d193-d199.md)
 with independent code in `dembele/pivot/review` and found no error.
+It also [reduced the polynomial](dembele/pivot/reduce/README.md):
+`polredabs` is not feasible, but verified equations with coefficients
+up to sixty times shorter are in `dembele/pivot/reduce/results`.
 Local Magma is not
 licensed on host `otto`; use Chatelet (V2.30-1 since December 2026). The D157 replay cannot pass on
 `otto` and is not required.

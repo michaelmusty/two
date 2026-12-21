@@ -1,5 +1,37 @@
 # Decision log
 
+**Polynomial reduction (2026-12-21, separate session). Reduce the maximal order through the D196 trace matrices and prove each change of generator exactly.**
+The user asked whether the polynomial can be simplified and whether
+`polredabs` is feasible. Literal calls are not. On Chatelet
+`polredbest(H)` and `polredabs(H)` gave nothing in an hour each and
+`nfbasis([H,[2]])` nothing in four hours. A basis of the maximal order
+in powers of $\theta$ would take hundreds of gigabytes, the odd part
+of the index is a 407,981-bit number of unknown factorization, and the
+last step of `polredabs` enumerates short vectors in dimension 514.
+Choice: work in the coordinates of the D196 basis, where the maximal
+order differs from $\bigoplus\mathbf Z[\pi]\,l_i$ by one congruence
+modulo that number and by conditions at 2. Reduce the dual lattice in
+stages with PARI's `qflll`, then the basis of the maximal order, then
+improve it by block reduction in windows. Compute the new polynomial
+$g$ and the map $\Psi$ exactly by the Chinese remainder theorem, and
+accept an equation only after $F(\Psi,g')\equiv0\bmod g$ has been
+computed over $\mathbf Z[\pi]$ by two independent programs.
+Alternatives were the literal PARI calls (measured), affine changes of
+$\theta$ (the parallel search's bound excludes them), and reducing the
+514-dimensional lattice with its one 408,913-bit row directly (stack
+overflow at 48 GB). Outcome in the [reduction note](dembele/pivot/reduce/README.md):
+the largest coefficient of $g$ has 3,478 bits after LLL, 2,008 after
+block size 40 and 1,722 after block size 60, against 102,736 for $f$;
+the norms have 6,935, 4,007 and 3,439 bits, against 205,394 for $H$.
+Both proofs passed for all three equations, and so did the acceptance
+test of the parallel search. The canonical `polredabs` equation stays
+out of reach; the Gaussian heuristic puts it at a few hundred bits.
+PARI 2.17.4's `qflll` let its stack grow to 64 GB on this input,
+because `gc_needed` never collects in the lower half of the stack.
+A one-line change in a separate build removed the problem. On
+21 December the user approved committing this work together with the
+parallel search's files and ledger entries as they stood then.
+
 **Parallel polynomial search (2026-12-20). Keep the D193 equation for now.**
 The [affine bound](dembele/pivot/height/affine.md) requires at least
 204,748 bits in the largest coefficient of any primitive integral

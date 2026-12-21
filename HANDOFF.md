@@ -1,5 +1,48 @@
 # Session handoff
 
+<!-- Polynomial reduction, 2026-12-21 (separate session) -->
+
+**Smaller equation for the root field, with a proved change of generator.**
+A second session answered the question whether `polredabs` is feasible.
+See the [reduction note](dembele/pivot/reduce/README.md). The entries
+below this one remain the current state of the paper and of the
+parallel search.
+
+* `polredabs` and `polredbest` on $H$ are not feasible (measured on
+  Chatelet). An LLL-reduced basis of the maximal order was obtained
+  through the D196 trace matrices and then improved by block reduction.
+* Verified results are in `dembele/pivot/reduce/results`. The largest
+  coefficient of $g$ has 3,478 bits in `lll`, 2,008 in `bkz40` and
+  1,722 in `bkz60`; that of $N(g)$ has 6,935, 4,007 and 3,439. The
+  original has 102,736 and 205,394. Each directory holds $g$, $N(g)$,
+  the map $\Psi$ and the logs of three proofs of
+  $F(\Psi,g')\equiv0\bmod g$: two exact computations and the
+  acceptance test `check.gp` of the parallel search.
+  `reduced_map.json` has the keys and layout of that search's
+  proposals.
+* Nothing of this session is running on Chatelet or on `otto`. A larger
+  block size is possible. The note estimates 5% shorter coefficients
+  and ten times the time for each step of 10.
+* For the parallel search: `reduce_poly/bkz60/primal.bin` has the
+  format of `primal.bin` and shorter vectors, $2^{11.7}$ to $2^{12.4}$
+  against $2^{18.5}$ to $2^{19.3}$. `primal.bin` itself must stay as it
+  is, because the later bases are stored relative to it.
+* The failure marker `chain.rc` of the first chain stopped both waiting
+  searches at 00:18 UTC. It was set aside at 02:05 UTC. The searches
+  were started again at about 03:05 UTC, not by this session, and have
+  since verified equations of 6,935 bits (maximal order) and 7,338 bits
+  (dual) from the LLL bases.
+* PARI on Chatelet: `reduce_poly/sw/pari-inst` is the unmodified 2.17.4
+  that the parallel search uses. `sw/pari-gc-inst` has the one-line
+  change that keeps `qflll` from growing its stack; run it with
+  `GPRC=gprc_gc`.
+* Committed and pushed on 21 December at the user's request, in two
+  commits. The first holds the parallel search's files
+  (`dembele/pivot/height`, `dembele/pivot/results/height`) and its
+  ledger entries as they stood at about 11:50 UTC. The second holds
+  this session's `dembele/pivot/reduce` and the entries with this
+  label.
+
 <!-- Parallel polynomial search, 2026-12-20 -->
 
 **Parallel work on Chatelet, 20 December.** See the

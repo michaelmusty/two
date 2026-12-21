@@ -1,0 +1,6 @@
+chain: using lll_final.bin
+chain: odd part available 00:18:20
+chain: h06 failed
+chain h12: stopped by hand (replaced by h13_chain.sh with the patched build)
+note, 21 Dec 02:05 UTC: the chain is running again as h13_chain.sh (log: chain13.log; final stage 400 -> 514: h15.log). chain.rc of the failed first chain was renamed to chain.rc.h12_failed; a new chain.rc is written when h13_chain.sh ends.
+note, 21 Dec 03:50 UTC: h13 stopped in the last part of h07 (a table of sizes; rounding of numbers larger than the precision). dual_basis.bin and primal.bin = [T, Xr] are complete and passed their checks. The chain continues as h13b_chain.sh (log chain13b.log); chain.rc was renamed to chain.rc.h13_table_step.

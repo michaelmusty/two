@@ -1,5 +1,24 @@
 # References and attributions
 
+**Polynomial reduction (2026-12-21, separate session).** The
+[reduction](dembele/pivot/reduce/README.md) uses PARI/GP 2.17.4's
+[`qflll`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Vectors__matrices__linear_algebra_and_sets.html#se:qflll),
+whose documentation names the FLATTER algorithm of Heninger and Ryan.
+The paper is Ryan and Heninger, *Fast practical lattice reduction
+through iterated compression*, [ePrint 2023/237](https://eprint.iacr.org/2023/237),
+cited from memory because the page refused an automated fetch.
+PARI's [`polredbest` and `polredabs`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
+define the objective. Block reduction uses [fplll and fpylll](https://github.com/fplll/fpylll)
+inside our own windowing script; its method is BKZ 2.0 of Chen and
+Nguyen (ASIACRYPT 2011), also from memory. The Gaussian heuristic and
+root Hermite factors are standard. Inputs from the first session, read
+only: the [D196 trace matrices](dembele/certificates/group-d196.md),
+the dyadic basis routine `dembele/pivot/theta/dyadic193.py`, and for a
+third proof the [acceptance test](dembele/pivot/height/check.gp) of the
+parallel search. Software: PARI/GP 2.17.4 in two builds on Chatelet,
+one with a one-line change to `gc_needed`; Sage 10.3 with fpylll 0.6.0,
+fplll 5.4.5 and gmpy2 there; PARI/GP 2.17.1 and Sage 10.6 on `otto`.
+
 **Parallel polynomial search (2026-12-20).** See PARI's
 [polredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
 and [rnfpolredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#rnfpolredabs)
