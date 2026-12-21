@@ -1,5 +1,29 @@
 # Session handoff
 
+**21 December 2026 · Choosing evaluation points on Y.**
+The [survey](dembele/pivot/height/survey.md) screened 57 divisors
+on the base curve. We took the five smallest determinants, the
+earlier A and B controls and all seven Serre duals to the cover.
+A still has the smallest product of predicted factors above 3.
+C is second at 3.91 times A. The best new choice, the dual of F,
+is already 214.21 times A. These ratios compare possible denominator
+factors before cancellation. They do not determine $T_2$.
+
+All 42 reconstructed spaces match at all 324 sample primes.
+The [direct tests](dembele/pivot/results/height/survey/direct.txt)
+give a single rank drop in the predicted column at each of 16
+primes and full rank for all 14 choices at 31 and 673. See the
+[replay](dembele/pivot/height/survey.md#replay-on-châtelet).
+On Châtelet the samples and logs are in `survey` under the
+`control17` directory below. The checks are complete.
+
+Next investigate what cancellation at 2 and 3 could be tested for
+AA and AC before doing a full lift. The
+[degree-17 example](dembele/pivot/height/functions17.md#minimum-for-all-six-products-together)
+gives a concrete combination to study. The ninth-pass record
+and the paper's D193 equation are unchanged. The canonical
+degree-514 polynomial remains open.
+
 **21 December 2026 · Cover contributions to the denominators.**
 The [trace-free calculation](dembele/pivot/height/cover.md) on Y
 recovered 2459, 14423 and 5620469 for A. The [integer indices](dembele/pivot/results/height/cover/indices.json)
@@ -11,15 +35,6 @@ about 15.27 times the AA scale away from 2 and 3. The rank tests
 give no proof of the pole orders or of how much cancels in a sum.
 The [short check](dembele/pivot/height/cover_summary.py) uses
 only the stored data and Python 3.
-
-Next compare more base points using both parts of the denominator
-test before committing to a genus-64 lift. For a new point, reuse
-the common spaces of dimensions 36, 56 and 45 and test the new
-index divided by the common index. Computing the base determinant
-first can narrow the list cheaply. The powers at 2 and 3 and the
-complex size remain open even for C. The original D193
-equation, the ninth-pass record and the status of `polredabs` are
-unchanged.
 
 On Châtelet the [replay](dembele/pivot/height/cover.md#replay-on-châtelet)
 used `two_remote_magma/paper_reduce/relative514.5mVh1D/control17`.

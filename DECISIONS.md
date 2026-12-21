@@ -1,5 +1,17 @@
 # Decision log
 
+**2026-12-21. Keep A and C for tests of cancellation.**
+In the [survey of evaluation points](dembele/pivot/height/survey.md),
+F comes close to C on the base curve. Even the better of F and
+its dual on Y has a combined product above 3 over 200 times A's.
+The [direct rank checks](dembele/pivot/height/survey.md#direct-checks-at-18-primes)
+support the predicted prime divisors of the indices. They also
+show why the calculation must retain vanishing multiplicities
+when the divisors meet. Defer a full lift of the new choices.
+First look for cancellation in AA and AC, including the effects
+of translation and division at 2 and 3. The comparison leaves
+the actual denominators and complex lengths open.
+
 **2026-12-21. Check both the base curve and the cubic cover before lifting.**
 The [cover test](dembele/pivot/height/cover.md) predicts a large
 prime for C that the base determinant cannot see. Two direct

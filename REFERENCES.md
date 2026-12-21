@@ -1,5 +1,17 @@
 # References and attributions
 
+**Evaluation points and their Serre duals (2026-12-21).**
+The [survey](dembele/pivot/height/survey.md) extends the
+[base-curve jet calculation](dembele/pivot/height/functions17.md#screening-base-points-with-jets)
+and reuses the [three spaces on the cover](dembele/pivot/height/cover.md#the-three-common-spaces).
+Serre duality on the base curve pairs $D$ with $K-D$.
+Their pullbacks with the same ramification correction on Y
+can have different cover indices. The
+[57 determinants](dembele/pivot/results/height/survey/base.txt),
+[14 indices](dembele/pivot/results/height/survey/indices.json)
+and [independent rank calculations](dembele/pivot/results/height/survey/direct.txt)
+are project computations.
+
 **Cubic-cover denominator test (2026-12-21).**
 The [trace-free equations](dembele/pivot/height/cover.md#the-trace-free-equations)
 use the [D76 rational half](dembele/certificates/cm-frame-rational-double-cover.md)

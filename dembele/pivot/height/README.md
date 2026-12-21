@@ -55,6 +55,14 @@ directly. Including 7 from both calculations makes the
 about 15 times that for AA away from 2 and 3. This estimate assumes
 the predicted pole orders and leaves cancellation open.
 
+The [survey of evaluation points](survey.md) screened 57 divisors
+on the base and compared 14 choices on the cover. A and C still
+give the two smallest products of predicted factors above 3.
+The next choice gives 214 times A's product. Independent
+[rank checks at 18 primes](survey.md#direct-checks-at-18-primes)
+support the predictions. The heights of the new generators
+remain unknown.
+
 The ninth-pass equation also gives a [short proof at 2](centered.md#a-short-discriminant-check-at-2).
 Its coefficients modulo 64 suffice to recover the two different
 exponents 3 and 2910, hence the discriminant exponent 2913.
