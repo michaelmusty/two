@@ -201,6 +201,14 @@ for the completion of $E^\iota$ at the chosen place.
 
 ### 5.5. The compositum and the exact root discriminant
 
+We follow the conductor count in
+[Serre's supplement, pp. 7–8](https://arxiv.org/pdf/0811.4379#page=7).
+In Serre's notation the largest possible contribution occurs when
+$c_1=16$ and $m=8$. For the field of our polynomial we can decide
+both issues. The last break computed above gives the largest
+conductor, and the action of a cyclotomic automorphism will force
+all eight steps of the filtration.
+
 Write $L_0$ for the completion of $L$. Over $N$ it is the compositum
 of the two elementary abelian extensions just obtained. Its quadratic
 character space $X\subset N^\times/N^{\times2}$, under Kummer theory,

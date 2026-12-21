@@ -12,17 +12,30 @@ Two factorizations above 31 suffice to prove nonsolvability and
 minimality. A discriminant and a first subresultant exclude inertia
 at every odd prime. To determine the full group we combine a cubic
 identity on pairs of roots with a single noncube modulo 31.
+We explain how Dembélé's Hilbert modular forms led us to search
+on a Jacobian of genus 64, and how we recovered the equation
+from low-degree moments of functions on its 2-torsion.
 
 ## 1. Introduction
 
-Gross asked whether, for each prime $p$, there exists a finite
+[Benedict Gross](https://doi.org/10.1155/S1073792898000531)
+asked whether, for each prime $p$, there exists a finite
 nonsolvable Galois extension of $\mathbf Q$ unramified at all finite
-primes different from $p$. [Dembélé](https://arxiv.org/pdf/0811.4379#page=2)
-settled the case $p=2$ using Hilbert modular forms over the maximal
-real subfield of $\mathbf Q(\zeta_{32})$. Can one exhibit an integer
-polynomial for which the required properties can be verified directly
-from the coefficients? For $p=5$, [Roberts](https://static1.squarespace.com/static/577da80de3df288b496f8cf7/t/578021f52994ca7ad2dac6d5/1468015094483/RobertsNonsolvable5.pdf#page=1)
-gave such a polynomial of degree 25. We give one for $p=2$.
+primes different from $p$. [Lassina Dembélé](https://arxiv.org/pdf/0811.4379#page=2)
+settled the case $p=2$. He credits Gross with the suggestion to
+keep the representations two-dimensional and enlarge the base field.
+Over $F=\mathbf Q(\zeta_{32})^+$ he found two systems of Hecke
+eigenvalues modulo 2. Each gives an extension of $F$ with group
+$\mathrm{SL}_2(\mathbf F_{256})$. Their compositum is Galois over
+$\mathbf Q$ and answers Gross's question.
+
+Can one give a polynomial whose coefficients alone allow one to
+verify the required properties? For $p=5$,
+[Dembélé, Greenberg and Voight](https://arxiv.org/pdf/0906.4374#page=2)
+constructed an extension by Hilbert modular forms, and
+[David Roberts](https://static1.squarespace.com/static/577da80de3df288b496f8cf7/t/578021f52994ca7ad2dac6d5/1468015094483/RobertsNonsolvable5.pdf#page=1)
+gave an explicit polynomial of degree 25. We give an equation for
+$p=2$.
 
 **Theorem A.** Let $H$ be the [polynomial supplied with this article](../../dembele/pivot/results/theta_d193/polynomial514.json).
 It is monic and irreducible of degree 514 over $\mathbf Q$. Its
@@ -43,27 +56,41 @@ $$
 A generator of $C_8$ interchanges the two factors and its square
 acts on both by raising matrix entries to the fourth power.
 
-The group in Theorem B agrees with the group of Dembélé's extension.
-The root discriminant of $L$ attains the numerical upper bound
-[Serre obtained for that extension](https://arxiv.org/pdf/0811.4379#page=8).
-Whether the two extensions coincide remains open.
+Theorem A gives an explicit example for Gross's conjecture at 2.
+The group in Theorem B agrees with that of Dembélé's extension.
+[Jean-Pierre Serre](https://arxiv.org/pdf/0811.4379#page=8) bounded
+the latter's root discriminant by studying the conductors of
+quadratic characters over a local field. For our extension the
+upper bound is attained. Whether the two extensions coincide
+remains open.
 
-The degree has a geometric explanation. A two-dimensional vector
-space over $\mathbf F_{256}$ has 257 lines. Guided by the projective
-action in Dembélé's construction, we grouped 2-torsion points on
-the Jacobian of a genus-64 curve according to a candidate system
-of such lines. Computing functions on these lines at 673-adic
-precision suggested a polynomial of degree 257 over
-$\mathbf Q(\sqrt2)$. Taking its norm after rescaling gave $H$.
-The proof starts with the resulting integers. In particular it
-requires no assumption that the chosen lines are preserved by
-the global Galois action.
+**How the degree arose.** Dembélé's [Theorem 2](https://arxiv.org/pdf/0811.4379#page=3)
+supplies a field smaller than $F$ over which each of the two
+extensions is Galois, namely $K=\mathbf Q(\sqrt2)$. Over $K$ one
+can hope to see a single projective line of size $256+1$. Passing
+to $\mathbf Q$ brings in the other line, giving $2\cdot257$ roots.
+The proof of minimality below recovers the need for both blocks
+from a single rational prime.
 
-The short proof of Theorem A illustrates why a polynomial with very
-large coefficients can nevertheless give a manageable certificate.
-One need only control the multiplicities of roots in residue fields
-at odd primes. The key is to do this simultaneously for all odd
-primes, without factoring the discriminant.
+The calculation of [van Bommel, Costa, Elkies, Keller, Schiavone
+and Voight](https://arxiv.org/pdf/2411.07857#page=25) provides
+a particularly close precedent. In their Remark 4.3.13, Nicolas
+Mascot's computation replaces 255 nonzero torsion points by 17
+sums over scalar orbits. We needed to pass from 65,535 points to
+257 sums. Two difficulties intervened. Frobenius alone did not
+tell us which points belonged together, and even after grouping
+them we could not afford the precision suggested by the largest
+coefficients. Section 6 explains the use of the Weil pairing to
+address the first difficulty and of quadratic functions to address
+the second.
+
+The reader interested only in Gross's question can go directly
+from Section 2 to the verification guide in Section 7. The proof
+starts with integers and makes no assumption about a modular
+interpretation of the curve or a Galois action on the computed
+points. The key to checking ramification is to control root
+multiplicities simultaneously at all odd primes, without factoring
+the discriminant.
 
 ## 2. Proof of Theorem A
 

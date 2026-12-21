@@ -1,25 +1,25 @@
 # A degree-514 polynomial with nonsolvable splitting field ramified only at 2
 
-20 December 2026 · [Working draft, 16 pages](draft.pdf) ·
+20 December 2026 · [Working draft, 19 pages](draft.pdf) ·
 [Integer polynomial](../../dembele/pivot/results/theta_d193/polynomial514.json) ·
 [Earlier independent review](../../dembele/certificates/review-d193-d199.md)
 
 The paper answers three questions. What can one verify directly about
 this example of Gross's conjecture at 2? What are the Galois group
 and discriminants? How did the computation on a genus-64 curve lead
-to an equation? The first proof ends on page 3. The discussion of
-the search is separate from both proofs.
+to an equation? The proof of Theorem A and its computational lemma
+occupy pages 2–4. Both proofs are independent of the search.
 
 ## Manuscript
 
 | Pages | Source | Argument |
 |---:|---|---|
-| 1–3 | [Sections 1–2](opening.md) | Theorem A. Two reductions at 31 establish irreducibility, nonsolvability and minimal degree for this splitting field. The square discriminant and the first subresultant exclude odd inertia. |
-| 3–5 | [Section 3](group.md#3-two-possibilities-for-the-permutation-group) | Jones's theorem gives a dichotomy. Splitting at 31 and Frobenius at 3 determine the cyclic quotient in the projective case. |
+| 1–4 | [Sections 1–2](opening.md) | Gross's question, Dembélé's construction and Theorem A. Two reductions at 31 establish irreducibility, nonsolvability and minimal degree for this splitting field. The square discriminant and the first subresultant exclude odd inertia. |
+| 4–5 | [Section 3](group.md#3-two-possibilities-for-the-permutation-group) | Jones's theorem gives a dichotomy. Splitting at 31 and Frobenius at 3 determine the cyclic quotient in the projective case. |
 | 5–8 | [Section 4](group.md#4-a-certificate-on-pairs-of-roots) | The cubic identity and one noncube modulo 31 give a cyclic cubic quotient of a point stabilizer. This excludes the alternating group. Pass from the two conjugate factors to the group over $\mathbf Q$. |
 | 8–12 | [Section 5](local.md) | Newton's inequality and the group give the signature. A local equation, conjugate distances and quadratic characters yield both discriminants and finish Theorem B. |
-| 12–15 | [Section 6](discovery.md) | The 673-adic search, normalized Weil values, quadratic functions on lines, recognition and the cubic character. |
-| 16 | [Section 7 and references](verification.md) | Input formats, commands and scope of verification. |
+| 12–17 | [Section 6](discovery.md) | How earlier computations shaped the choice of curve, the 673-adic search, the functions on torsion and the recovery of the polynomial and certificate. |
+| 18–19 | [Section 7 and references](verification.md) | Input formats, commands, scope of verification and sources. |
 
 For Theorem A, read Sections 1–2 and 7. The group calculation uses
 the classification of finite simple groups through
@@ -28,6 +28,22 @@ The local root-field discriminant calculation in Section 5.2 needs
 only the degree-257 factor. The signature proof and the splitting-field
 calculation use the group. Equality with Dembélé's extension is open
 and paused. Neither theorem depends on it.
+
+## Following the discovery
+
+* [Choosing a Jacobian](discovery.md#61-which-jacobian) connects
+  Dembélé's two papers with the [sources for the marked curve](../../dembele/certificates/curve-construction-sources-2026-09-18.md).
+* [Working at 673](discovery.md#62-why-work-at-673) explains why
+  [Zhang's account of the realization of $M_{23}$](../../dembele/certificates/methodology-pivot-d158.md)
+  led us to test the final equation independently of the model.
+* [Testing the functions](discovery.md#63-a-common-denominator-and-a-test-in-genus-16)
+  describes the two uses of Elkies's equation and the
+  [degree-17 test](../../dembele/certificates/normalized-weil-d186.md).
+* [Grouping the points](discovery.md#64-choosing-a-scalar-action)
+  starts with Mascot's scalar sums and leads to our
+  [choice of lines](../../dembele/certificates/grouping-d188.md),
+  [quadratic functions](../../dembele/certificates/quadratic-d190.md)
+  and [matrix reconstruction](../../dembele/certificates/production-d191.md).
 
 ## Changes to review
 

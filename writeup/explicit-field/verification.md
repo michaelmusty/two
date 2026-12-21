@@ -56,16 +56,76 @@ no torsion data from Section 6.
 
 ## References
 
+* R. van Bommel, E. Costa, N. D. Elkies, T. Keller, S. Schiavone and J. Voight.
+  [The constructive inverse Galois problem via Hilbert modular forms: realizing the transitive group 17T7](https://arxiv.org/abs/2411.07857).
+  In particular [Remark 4.3.13, with computations by N. Mascot](https://arxiv.org/pdf/2411.07857#page=25).
+* R. van Bommel, E. Costa, B. Poonen and P. Srinivasan.
+  [Curve equations from expansions of 1-forms at a nonrational point](https://arxiv.org/abs/2506.14026).
+  Theorem 3.1.
+* H. Carayol.
+  [Sur les représentations $\ell$-adiques associées aux formes modulaires de Hilbert](https://numdam.org/articles/10.24033/asens.1512/).
+  Theorem B and Sections 0.10 and 2.2.
 * J.-M. Couveignes and T. Ezome.
   [Computing functions on Jacobians and their quotients](https://arxiv.org/abs/1409.0481).
   Sections 2.5–2.6.
-* L. Dembélé, with a supplement by J.-P. Serre.
+* L. Dembélé.
   [A non-solvable Galois extension of $\mathbf Q$ ramified at 2 only](https://arxiv.org/abs/0811.4379).
-  Theorem 2 and [Serre's supplement](https://arxiv.org/pdf/0811.4379#page=8).
+  *C. R. Math. Acad. Sci. Paris* **347** (2009), 111–116.
+  Conjecture 1, Theorem 2, Table 1 and Corollary 3.
+* L. Dembélé.
+  [An intriguing hyperelliptic Shimura curve quotient of genus 16](https://arxiv.org/abs/1906.06772).
+  *Algebra & Number Theory* **14** (2020), 2713–2742.
+  Theorem 5.1, Lemma 5.2, Remark 6.2 and Theorem 6.4.
+* L. Dembélé, M. Greenberg and J. Voight.
+  [Nonsolvable number fields ramified only at 3 and 5](https://arxiv.org/abs/0906.4374).
+  Section 1 and Theorem 3.7.
+* N. D. Elkies.
+  [Answer to “Degree 17 number fields ramified only at 2”](https://mathoverflow.net/questions/172148/degree-17-number-fields-ramified-only-at-2).
+  Answer to J. Rouse, MathOverflow (2015).
+* B. H. Gross.
+  [Modular forms (mod $p$) and Galois representations](https://doi.org/10.1155/S1073792898000531).
+  *Int. Math. Res. Not.* (1998), 865–875.
+* D. Harbater.
+  [Galois groups with prescribed ramification](https://www2.math.upenn.edu/~harbater/amsppre.pdf).
+  *Contemp. Math.* **174** (1994), 35–60. Theorem 2.25.
+* X. Huang, B. Jackson, K.-H. Lee, B. Poonen, R. Pries and S. Zhang.
+  [The Mathieu group $M_{23}$ is a Galois group over $\mathbf Q$](https://arxiv.org/abs/2608.08538).
+  Section 3.
 * G. A. Jones.
   [Primitive permutation groups containing a cycle](https://arxiv.org/abs/1209.5169).
   *Bull. Aust. Math. Soc.* **89** (2014), 159–165. Theorem 1.2(3).
+* K. Khuri-Makdisi.
+  [Linear algebra algorithms for divisors on an algebraic curve](https://arxiv.org/abs/math/0105182)
+  and [Asymptotically fast group operations on Jacobians of general curves](https://arxiv.org/abs/math/0409209).
+  See representation B in the latter.
+* M. Klug, M. Musty, S. Schiavone and J. Voight.
+  [Numerical calculation of three-point branched covers of the projective line](https://arxiv.org/abs/1311.2081).
+* N. Mascot.
+  [Computing modular Galois representations](https://arxiv.org/abs/1211.1635),
+  Sections 3.6–3.7, and [Hensel-lifting torsion points on Jacobians and Galois representations](https://arxiv.org/abs/1808.03939).
+  See also [LiftTors](https://github.com/nmascot/LiftTors).
+* M. Musty, S. Schiavone, J. Sijsling and J. Voight.
+  [A database of Belyi maps](https://arxiv.org/abs/1805.07751).
+* C. Qiu.
+  [Hyperelliptic Shimura curves and $L$-functions of central vanishing order at least 3](https://arxiv.org/html/2509.06175v2#S8).
+  Version 2, Section 8.
+* J. Rickards.
+  [Improved computation of fundamental domains for arithmetic Fuchsian groups](https://arxiv.org/abs/2110.11503).
+  [PARI/GP implementation](https://github.com/JamesRickards-Canada/Fundamental-domains-for-Shimura-curves).
 * D. P. Roberts.
   [Nonsolvable polynomials with field discriminant $5^A$](https://static1.squarespace.com/static/577da80de3df288b496f8cf7/t/578021f52994ca7ad2dac6d5/1468015094483/RobertsNonsolvable5.pdf).
+* J.-P. Serre.
+  [Un complément à la Note de Lassina Dembélé](https://doi.org/10.1016/j.crma.2008.12.006).
+  [Text appended to Dembélé's preprint, pp. 7–8](https://arxiv.org/pdf/0811.4379#page=7).
 * R. Sharifi. [Algebraic Number Theory](https://www.math.ucla.edu/~sharifi/notes/algnum-ch06.html).
   Chapter 6, Ramification theory.
+* J. Sijsling and J. Voight.
+  [On explicit descent of marked curves and maps](https://jvoight.github.io/articles/birch-descent-021420.pdf).
+* J. Voight and J. Willis.
+  [Computing power series expansions of modular forms](https://arxiv.org/abs/1205.0045).
+* J. Weinstein.
+  [The local Jacquet–Langlands correspondence via Fourier analysis](https://numdam.org/articles/10.5802/jtnb.728/).
+  Section 2.2 and Theorems 6.1.1–6.2.1.
+* S. Zhang.
+  [Rigidity to Non-Rigidity: The Inverse Galois Problem for $M_{23}$ and Beyond](https://math.mit.edu/~drew/vantage/ZhangSlides.pdf).
+  VaNTAGe, 10 November 2026.

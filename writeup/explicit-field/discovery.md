@@ -1,27 +1,130 @@
 ## 6. Finding the polynomial
 
-Why look for a polynomial of degree 257 over $K$? The projective
-action in Section 3 suggests looking for a two-dimensional space
-over $\kappa=\mathbf F_{256}$. Such a space has 65,535 nonzero
-vectors, but only 257 lines. A function on the vectors gives a
-function on lines simply by summation. The difficulty is to find
-the lines and to recover an equation from the resulting sums.
+### 6.1. Which Jacobian?
 
-We describe the search at a single prime. The geometric interpretation
-of the computed points, the proposed scalar action and the expected
-fields of definition guided the search. Sections 2–5 verify the
-resulting integers independently of those predictions.
+The two Hecke systems in Dembélé's construction give a much more
+specific search problem than Gross's question alone. We wanted to
+see one system on a two-dimensional space over
+$\kappa=\mathbf F_{256}$, realized inside the 2-torsion of an
+explicit Jacobian. Then a scalar orbit would have 255 points and
+the 65,535 nonzero points would give 257 possible roots.
+We used the [Hilbert modular forms package](https://github.com/edgarcosta/hilbertmodularforms)
+to reproduce the level-one Hecke data, including the orders at
+31 and 97 in [Dembélé's Table 1](https://arxiv.org/pdf/0811.4379#page=3).
+These calculations supplied tests for the choice of curve and
+later for the choice of prime.
 
-### 6.1. A value at each nonzero point
+There is a tempting smaller Jacobian. In his [genus-16 paper](https://arxiv.org/pdf/1906.06772#page=14)
+Dembélé describes a Shimura curve of genus 40 and a quotient of
+genus 16. His Theorem 6.4 identifies the 2-torsion field of the
+quotient's Jacobian with the **solvable** Harbater field.
+[Harbater's uniqueness theorem](https://arxiv.org/pdf/1906.06772#page=2)
+singles out the extension with group
+$\mathbf F_{17}\rtimes\mathbf F_{17}^{\times}$ and this ramification.
+We would eventually use it to test the computation. To look for
+the nonsolvable systems we changed the level at the prime above 2.
 
-Our starting point was a [cubic cover](../../dembele/certificates/good-reduction-proof-d181.md)
-$\varpi:Y\to C$ of curves of genera 64 and 16 respectively. Over
-the canonical model of $C$ its equation has the form
-$2Z^3+3F_4 Z+F_7/\ell=0$, where the subscripts give degrees,
-$\ell$ is linear and $Z$ has weight two. The motivation for using
-this curve was good reduction at odd primes, which would make its
-2-torsion unramified there. For the search we needed only local
-calculations at 673.
+[Qiu's description of the genus-16 quotient](https://arxiv.org/html/2509.06175v2#S8)
+made the choice of level precise. It uses the full projective
+division group at the prime above 2. We kept the level elsewhere
+and looked for a subgroup at this prime. On the split side of the
+[local Jacquet–Langlands correspondence](https://numdam.org/articles/10.5802/jtnb.728/)
+as described by Weinstein, the sign of
+$\mathrm{GL}_2(\mathbf F_2)\simeq S_3$ becomes trivial modulo 2.
+On the division side the relevant finite quotient is
+$\mathbf F_4^\times\rtimes C_2\simeq S_3$. Its standard
+representation has a one-dimensional space fixed by a reflection.
+The reflection subgroup has index three, suggesting a cubic cover.
+[Carayol's realization of Hilbert modular representations](https://numdam.org/articles/10.24033/asens.1512/)
+explains why to look in the cohomology of the Shimura curve
+at this level. The resulting
+[level calculation](../../dembele/certificates/target-realization.md)
+suggested looking for our two systems on the Jacobian of a
+genus-64 curve above the genus-16 quotient.
+
+We used [Rickards's algorithm and implementation](https://arxiv.org/abs/2110.11503)
+for the fundamental domain and [Voight and Willis's method](https://arxiv.org/abs/1205.0045)
+for numerical expansions of differentials. The recovery of a
+canonical model from these expansions drew on the computations
+of [Klug, Musty, Schiavone and Voight](https://arxiv.org/abs/1311.2081).
+The [Belyi map database of Musty, Schiavone, Sijsling and Voight](https://arxiv.org/abs/1805.07751)
+and [Sijsling and Voight's work on marked descent](https://jvoight.github.io/articles/birch-descent-021420.pdf)
+suggested exploiting the markings to fix coordinates.
+
+Dembélé's Theorem 5.1
+gave a useful constraint on coordinates. There are seventeen
+elliptic points of order two, just enough to form a projective
+frame in the canonical $\mathbf P^{15}$. The recovery theorem of
+[van Bommel, Costa, Poonen and Srinivasan](https://arxiv.org/abs/2506.14026)
+starts with expansions of a basis defined over the ground field.
+Our numerical expansions left the choice of such a basis open.
+The seventeen points suggested how to make it.
+
+Let $D_{17}$ denote the proposed orbit of seventeen points and
+$A$ its predicted residue field, given by [Elkies's polynomial](https://mathoverflow.net/questions/172148/degree-17-number-fields-ramified-only-at-2).
+If $H^0(C,K_C-D_{17})=0$, Riemann–Roch gives a pencil with
+polar divisor $D_{17}$. For a nonconstant member $h$, the residues
+of $h\omega$ identify the space of regular differentials $\omega$
+with the trace-zero subspace of $A$. Indeed their sum is zero,
+and vanishing of all residues forces $\omega$ to vanish along
+$D_{17}$. Thus one can [match the two frames](../../dembele/certificates/curve-construction-sources-2026-09-18.md)
+without first computing $h$. In these coordinates we recognized
+91 quadrics defining a [smooth genus-16 curve](../../dembele/certificates/cm-frame-verification.md)
+$C$ over $\mathbf Q$. The check on the quadrics leaves the
+identification with the Shimura quotient open.
+
+The marked curve led to a [double cover](../../dembele/certificates/cm-frame-rational-double-cover.md)
+branched at $D_{17}+P_{32}$ and a
+[cubic cover](../../dembele/certificates/good-reduction-proof-d181.md)
+$\varpi:Y\to C$. The cubic has equation
+$2Z^3+3F_4Z+F_7/\ell=0$ over the canonical model, with subscripts
+giving degrees, $\ell$ linear and $Z$ of weight two. Good reduction
+at odd primes would make the 2-torsion unramified there. For the
+search we needed the equations at just one prime.
+
+### 6.2. Why work at 673?
+
+Why proceed before proving the modular interpretation?
+[Huang, Jackson, Lee, Poonen, Pries and Zhang](https://arxiv.org/pdf/2608.08538#page=7)
+used a numerical curve model in their realization of $M_{23}$,
+then verified the output exactly. [Zhang's account of the search](https://math.mit.edu/~drew/vantage/ZhangSlides.pdf)
+prompted us to change where we required a proof. A wrong choice
+of curve, torsion space or line partition could cost us the
+calculation, but the final test in Section 2 would still apply to
+any polynomial we found.
+
+[Mascot's method](https://arxiv.org/abs/1808.03939) suggests computing
+torsion over a finite field, lifting it and evaluating functions
+before reconstructing coefficients. The order of Frobenius determines
+the extension degree one must accommodate. At the primes in
+Dembélé's table we faced orders 255 or 257 above 31 and 51 or 257
+above 97. A [Hecke survey](../../dembele/pivot/results/frobenius_order_scan.md)
+found order 17 for both systems at a prime above 17. But the
+degree-17 marking used to choose our coordinates degenerated there.
+At a prime of norm 673 one system had order 17 and the markings
+were usable. We counted 670 and 692 points on the reductions of
+$C$ and $Y$, respectively, in agreement with the Hecke predictions.
+
+For the Jacobian calculations we used [Khuri-Makdisi's representation
+by evaluations](https://arxiv.org/abs/math/0409209). Divisors are
+handled through spaces of sections, with multiplication and division
+of spaces implemented by linear algebra. Early tests used Mascot's
+[LiftTors](https://github.com/nmascot/LiftTors). On the genus-64
+model we implemented the lifting separately by Newton iteration on
+relations among products of sections. For example the products
+$g=A^2$, $h=AB$, $g'=B^2$ of a pair of sections satisfy
+$gg'=h^2$. Normalizing the sections makes it possible to lift the
+products without tracking the individual points of a divisor.
+We lifted one representative per Frobenius orbit.
+
+### 6.3. A common denominator and a test in genus 16
+
+The choice of function proved decisive. Our first experiments with
+ratios of coordinates of sections, in the spirit of
+[Mascot's evaluation maps](https://arxiv.org/abs/1211.1635), gave
+sums we could not recognize even with 852 digits at 673. A pole at
+a different set of primes for each point can make a sum expensive
+to recover. We wanted a bound controlled instead by one fixed divisor.
 
 On $\operatorname{Pic}^{63}Y$ let $\Theta$ be the divisor of effective
 classes. For a point $T$ of order two on the Jacobian, let $t_T$
@@ -52,10 +155,24 @@ Here $K_C$ is canonical, $P_{32}$ is rational, $D_{17}$ has degree
 17 and $R$ is the reduced divisor of degree nine above a point
 $B_3$ with $\varpi^* B_3=3R$. Thus $\deg D_*=3(30+2-17)+18=63$.
 We evaluated $u_T=U_T(D_*)$ by [determinants of multiplication maps](../../dembele/certificates/weil-y-d186.md)
-on spaces of sections. For the general determinant method see
-[Couveignes and Ezome, Sections 2.5–2.6](https://arxiv.org/pdf/1409.0481#page=7).
+on spaces of sections. This adapts the determinant evaluation of
+eta functions in [Couveignes and Ezome, Sections 2.5–2.6](https://arxiv.org/pdf/1409.0481#page=7).
+The quotient at $D$ and $D+T$ is what gives us a normalization
+compatible with both Galois action and the denominator estimate.
 
-### 6.2. Choosing a scalar action
+Before committing to all the orbits on $Y$, we returned to $C$.
+We tested the quotient and the trace matrices of Section 6.5
+on a [degree-17 calculation at 31](../../dembele/certificates/normalized-weil-d186.md).
+We recovered 306 entries of two symmetric matrices from 220 digits
+and checked them at 256 digits. The largest matrix entry took 956
+bits, while the largest coefficient of the resulting polynomial
+took 2,294. An exact isomorphism identified its root field with
+the one given by Elkies. This second use of Elkies's equation was
+a test of the output. Its coefficients were withheld from the
+matrix reconstruction. This solvable example and the $17T7$
+example of Section 1 are different fields.
+
+### 6.4. Choosing a scalar action
 
 The local calculation supplied a 16-dimensional binary space on
 which Frobenius at 673 acts with order 17. Its 65,535 nonzero
@@ -67,6 +184,12 @@ $$
 $$
 We label a field element $\sum_{i=0}^7 b_i t^i$ by the integer
 $\sum_{i=0}^7 b_i2^i$.
+
+In Mascot's degree-17 computation in [Remark 4.3.13](https://arxiv.org/pdf/2411.07857#page=25),
+one could recover a generator of the scalars as a polynomial in
+Frobenius. Here the scalar field generated by the displayed
+Frobenius would fix **every** line. We expected two fixed lines
+and reciprocal eigenvalues. This discrepancy led to a finite search.
 
 We sought a new scalar action self-adjoint for the binary exponent
 $\beta$ of the Weil pairing, with reciprocal Frobenius eigenvalues.
@@ -98,7 +221,7 @@ axes with slopes 132 and 203 within the chosen bounds. They use
 overlapping data. We adopted these axes for the remaining search.
 For this choice $\sum_l a_l^2\equiv631\bmod673$.
 
-### 6.3. Why quadratic functions suffice
+### 6.5. Why quadratic functions suffice
 
 The high elementary symmetric functions of the $a_l$ are expensive
 to recognize because their heights can grow with the degree. Instead
@@ -176,7 +299,7 @@ scaling, all 258 coefficients of $P$ agreed with those of
 $\prod_l(X-a_l)$ modulo $673^{512}$. Agreement at this precision
 made the equation worth testing. Its proof begins in Section 2.
 
-### 6.4. Finding the certificate as well as the equation
+### 6.6. Finding the certificate as well as the equation
 
 Choose a representative $e_i$ of each line and a cubic character
 $\chi:\kappa^\times\to\langle\omega\rangle$ with $\chi(\gamma)=\omega$.
