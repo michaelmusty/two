@@ -1,9 +1,13 @@
 # Exploring the degree-514 polynomial
 
-Open [the map](../docs/index.html) in a browser from a local checkout.
-The entire application is in `docs/`. It works offline except for links
-to the literature. To preview it over HTTP, run this from the repository
-root and open [the preview](http://127.0.0.1:4173/).
+Open [ramified-at-2.html](ramified-at-2.html) in a browser. On GitHub,
+choose **Download raw file** first. This single file contains the map,
+the root diagrams and the searchable bibliography. Only the links to
+the original papers and software need an internet connection.
+
+Each download is a snapshot. Download it again to see later revisions.
+To preview the source files in `docs/` during development, run this from
+the repository root and open [the local preview](http://127.0.0.1:4173/).
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
@@ -44,8 +48,11 @@ or arrows. Keep the step IDs stable so existing links such as
 bibliography share the same references. The [drawing code](../docs/art.js)
 and [interface](../docs/app.js) run directly in the browser.
 
+After editing `docs/`, run `node writeup/check-explorer.cjs --write-preview`
+and commit `writeup/ramified-at-2.html` with the source changes.
 Run `node writeup/check-explorer.cjs` to check the graph, references,
-root counts and site files. No package installation is needed.
+root counts and agreement between the standalone copy and the site.
+No package installation is needed.
 
 ## GitHub Pages
 

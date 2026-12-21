@@ -55,3 +55,28 @@ for (const cycles of [false, true]) {
 }
 console.log(`Checked ${steps.length} steps, ${edges.length} directed edges and ${cited.size} sources.`);
 console.log("Both diagrams contain 514 roots. Pages contains only the site files.");
+
+// Inline the same assets as the site. Inline scripts ignore defer, so place
+// them after the document in their original order.
+const scripts = [];
+const icon = "data:image/svg+xml;base64," + Buffer.from(read("mark.svg")).toString("base64");
+const preview = html
+  .replaceAll("./mark.svg", icon)
+  .replace('<link rel="stylesheet" href="./style.css">', () => {
+    const css = read("style.css");
+    assert(!/<\/style|@import|url\(/i.test(css), "Review the stylesheet for offline use");
+    return `<style>\n${css}</style>`;
+  })
+  .replace(/^  <script src="\.\/([^"]+)" defer><\/script>\n/gm, (_, file) => {
+    const js = read(file);
+    assert(!/<\/script/i.test(js), "Cannot inline " + file);
+    scripts.push(`<script>\n${js}</script>`);
+    return "";
+  })
+  .replace("</body>", () => scripts.join("\n") + "\n</body>");
+assert(!/(?:href|src)="\.\//.test(preview), "A local asset still needs to be embedded");
+const output = path.join(__dirname, "ramified-at-2.html");
+if (process.argv.includes("--write-preview")) fs.writeFileSync(output, preview);
+assert(fs.existsSync(output) && fs.readFileSync(output, "utf8") === preview,
+  "Regenerate the offline copy with node writeup/check-explorer.cjs --write-preview");
+console.log("The standalone HTML matches the site.");

@@ -5,9 +5,14 @@
 **Current work.** The [working paper](writeup/explicit-field/draft.pdf)
 gives both proofs, the discovery calculation and a guide to verification.
 See the [sources and review list](writeup/explicit-field/README.md).
-The [interactive discovery map](writeup/explorer.md) connects the
-decisions behind the polynomial to the work that informed them.
 The identification with Dembélé's field is open and paused.
+
+**[Interactive discovery map](writeup/ramified-at-2.html)** ·
+[Reading guide](writeup/explorer.md)
+
+On GitHub, choose **Download raw file** on the map’s file page.
+Open the downloaded HTML file in a browser to explore the decisions
+and sources behind the polynomial. The map works offline.
 
 **20 December 2026. The polynomial, its full Galois group and its discriminants are proved computationally.**
 
