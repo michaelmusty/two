@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f2">
+  <title>The path to degree 514 · Ramified at 2</title>
+  <meta name="description" content="Follow the mathematical decisions behind an explicit polynomial for Gross’s conjecture at 2, from Dembélé’s construction to Serre’s discriminant bound.">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./research.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="header">
+    <div class="wrap top">
+      <a class="brand" href="#map"><img src="./mark.svg" alt="" width="39" height="39">Ramified at 2</a>
+      <nav aria-label="Main">
+        <a href="#map" data-page="map">Discovery map</a>
+        <a href="#result" data-page="result">The result</a>
+        <a href="#sources" data-page="sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <noscript>
+      <h1>The path to degree 514</h1>
+      <p>The polynomial gives an explicit example for Gross’s conjecture at 2. Whether its splitting field is Dembélé’s extension remains open. Enable JavaScript to explore the directed graph.</p>
+    </noscript>
+    <section id="page-map" aria-labelledby="map-title">
+      <div class="intro">
+        <div>
+          <h1 id="map-title">The path to <em>degree 514</em></h1>
+          <p>How Dembélé’s construction guided the search for an explicit polynomial for Gross’s conjecture at 2.</p>
+        </div>
+        <div class="engraving" aria-hidden="true"></div>
+      </div>
+      <div class="highlights" hidden>
+        <div><span id="match-label"></span> <a href="#sources">Edit search</a></div>
+        <a href="#map">Clear highlights ×</a>
+      </div>
+      <div class="workspace">
+        <div class="board">
+          <div class="toolbar">
+            <ul class="legend" aria-label="Stages">
+              <li class="context">Context</li><li class="search">Search</li>
+              <li class="proof">Proof</li><li class="open">Open</li>
+            </ul>
+            <div class="switch" role="group" aria-label="Display decisions">
+              <button type="button" data-view="graph" aria-pressed="true">Map</button>
+              <button type="button" data-view="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+          <p class="visually-hidden" id="help">Select a decision for its explanation and references. Use the arrow keys to move between decisions, or follow the previous and next links.</p>
+          <div class="plot" aria-label="Decisions" role="group" aria-describedby="help">
+            <svg class="paths" aria-hidden="true"></svg>
+            <div class="nodes"></div>
+          </div>
+          <div class="key">
+            <span><svg viewBox="0 0 33 12" aria-hidden="true"><path d="M1 6H30m-5-4 5 4-5 4"/></svg>Next decision</span>
+            <span><svg viewBox="0 0 33 12" aria-hidden="true"><path d="M1 6H28" stroke-dasharray="3 3"/><path d="m25 2 5 4-5 4"/></svg>Earlier influence</span>
+            <span class="hint">Select a step to explore</span>
+          </div>
+        </div>
+        <div id="reader" tabindex="-1" role="region" aria-label="Selected decision">
+          <div class="stepbar">
+            <button type="button" class="return">Back to map</button>
+            <span class="counter" aria-live="polite" aria-atomic="true"></span>
+            <div class="arrows">
+              <button type="button" id="prev" aria-label="Previous step"></button>
+              <button type="button" id="next" aria-label="Next step"></button>
+            </div>
+          </div>
+          <article id="detail"></article>
+        </div>
+      </div>
+    </section>
+    <section id="page-result" aria-labelledby="result-title" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="result-title">One prime, <em>514 roots</em></h1>
+          <p>The equation gives an explicit example for Gross’s conjecture at 2. Its proof starts with the coefficients.</p>
+        </div>
+        <div class="engraving" aria-hidden="true"></div>
+      </div>
+      <div class="result-grid">
+        <div class="experiment">
+          <h2>Two blocks of roots</h2>
+          <p>Write the degree-257 factor over ℚ(√2) as <i>f</i> = <i>A</i> + √2 <i>B</i>. Changing the sign of √2 gives its conjugate. Their product has integer coefficients.</p>
+          <div class="display">H(X) = A(X)² − 2B(X)²</div>
+          <div class="switch" role="group" aria-label="Group the roots">
+            <button type="button" data-mode="blocks" aria-pressed="true">Over ℚ(√2)</button>
+            <button type="button" data-mode="cycles" aria-pressed="false">Modulo 31</button>
+          </div>
+          <figure>
+            <svg id="orbits" viewBox="0 0 560 282" role="img" aria-labelledby="orbit-label"></svg>
+            <figcaption id="orbit-label" aria-live="polite"></figcaption>
+          </figure>
+          <a class="more-link" href="#map/cycles">Follow the proof at 31 →</a>
+        </div>
+        <div class="theorems">
+          <h2>What the equation proves</h2>
+          <h3>A nonsolvable extension</h3>
+          <p>The monic polynomial H is irreducible over ℚ. Its splitting field L is nonsolvable and ramified at just one finite prime, 2. Every polynomial over ℚ with this splitting field has degree at least 514.</p>
+          <a href="#map/ramification">See how odd primes are excluded →</a>
+          <h3>The full Galois group</h3>
+          <div class="math">Gal(L/ℚ) ≅ SL₂(𝔽₂₅₆)² ⋊ C₈</div>
+          <p>A generator of C₈ swaps the two factors. Its square raises the entries in both factors to the fourth power.</p>
+          <a href="#map/group">Explore the cubic certificate →</a>
+          <h3>Two different discriminants</h3>
+          <p>The field generated by one root has two real embeddings and 256 pairs of complex embeddings. Its absolute discriminant is 2<sup>2913</sup>. For the splitting field we obtain</p>
+          <div class="math">rd(L) = 2<sup>1518251/262144</sup> = 55.394388728…</div>
+          <a href="#map/discriminant">Follow the conductor count →</a>
+        </div>
+      </div>
+      <div class="comparison">
+        <h2>What remains open?</h2>
+        <p><a href="#map/dembele">Dembélé</a> established existence at 2. <a href="#map/serre">Serre</a> gave an upper bound for the root discriminant of that extension. Our splitting field has the same group and reaches that bound. <strong>Whether the two fields are equal remains open.</strong></p>
+      </div>
+    </section>
+    <section id="page-sources" aria-labelledby="sources-title" hidden>
+      <div class="intro">
+        <div>
+          <h1 id="sources-title">The work <em>behind the search</em></h1>
+          <p>Find a paper or a person, then follow the links back to the decisions their work informed.</p>
+        </div>
+        <div class="engraving" aria-hidden="true"></div>
+      </div>
+      <div class="lookup">
+        <label for="filter">Search sources</label>
+        <input id="filter" type="search" placeholder="Author, title or topic" autocomplete="off" maxlength="100">
+        <span id="count" role="status"></span>
+        <a id="trace" href="#map" hidden></a>
+      </div>
+      <div id="bibliography"></div>
+    </section>
+  </main>
+  <footer class="wrap">Ramified at 2 <span>·</span> A guide to the degree-514 polynomial</footer>
+</body>
+</html>
