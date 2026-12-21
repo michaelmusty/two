@@ -1,5 +1,33 @@
 # Session handoff
 
+**21 December 2026 · Weil functions at two base points.**
+The [degree-17 test](dembele/pivot/height/functions17.md) identified
+a way to remove a sign ambiguity before summing on a line. On the
+control, A is the original base point and C is $2K_C-Z-3B_3-P$.
+The mixed product AC improves the centered generator AA by a factor
+of about 12 in $T_2$. The [minimum in the span of all six products](dembele/pivot/height/functions17.md#minimum-for-all-six-products-together)
+is $(g_{AA}-g_{AC}-1)/8$ up to sign, a factor of 54.25 below AA.
+The $g$'s are individually scaled and centered. The
+[equation and coordinates](dembele/pivot/results/height/functions17/products.json)
+give an exact identity in the Elkies field. Its canonical root is
+still much shorter.
+
+For Y the [mixed formula](dembele/pivot/height/functions17.md#a-mixed-evaluation-on-the-genus-64-curve)
+passed the zero class and one nonzero representative at 673.
+Under the [hypothesis on the torsion action](dembele/pivot/height/functions17.md#hypotheses-and-conclusion),
+any signed line sum of individual roots has degree divisible by
+256 over the base. The mixed formula cancels the signs. The group
+theorem for D193 does not prove the torsion hypothesis.
+
+Next check the base point on Y for extra denominator primes, including
+the contribution from the cover, and measure the mixed formula over
+the residue field before any new high-precision lifts. A useful test
+is whether the 257 mixed line sums for slopes 132 and 203 separate
+the lines at 673. The [replay](dembele/pivot/height/functions17.md#reproduction-on-châtelet)
+uses the Châtelet archives. No new genus-64 production run has been
+started. The degree-514 record, the paper's equation and the open
+status of `polredabs` are unchanged.
+
 **21 December 2026 · Defining equations from quotients.**
 The [literature review and experiment](dembele/pivot/height/ratios.md)
 use an idea from Bhargava and Vemulapalli. Of 2,171,202 ordered ratios

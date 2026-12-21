@@ -1,5 +1,19 @@
 # Decision log
 
+**2026-12-21. Test products of Weil functions at two rational points.**
+The [single-root test](dembele/pivot/height/functions17.md#the-control-field)
+gave smaller denominators on the degree-17 control. On the proposed
+genus-64 module, the theta group gives a
+[conditional obstruction](dembele/pivot/height/functions17.md#hypotheses-and-conclusion)
+to choosing signs. Use a common pencil at two base points to make
+their product independent of those signs. Compare both integrality
+and complex size. The [jet test](dembele/pivot/height/functions17.md#screening-base-points-with-jets)
+predicted the large odd primes for point C, yet C alone gave a larger
+generator. The product AC did improve on AA. The
+[six-product proof](dembele/pivot/height/products17.py) allows every
+rational combination subject to integrality. These comparisons apply
+to the degree-17 field only. Retain D193 in the paper.
+
 **2026-12-21. Test integrality early when changing generators by division.**
 The [quotient calculation](dembele/pivot/height/ratios.md) found
 more than a million field generators below the absolute target for

@@ -1,5 +1,21 @@
 # References and attributions
 
+**Signs of Weil functions and mixed evaluations (2026-12-21).**
+[The Theta group of a line bundle, `8.5](https://www.math.ru.nl/personal/bmoonen/BookAV/ThetaGr.pdf#page=2)
+gives the commutator pairing. David Lubicz and Damien Robert,
+[Computing optimal pairings on abelian varieties with theta functions](https://www.math.u-bordeaux.fr/~damienrobert/pro/publications/slides/2011-09-Bordeaux.pdf#page=15),
+identify it with the polarized Weil pairing. The
+[sign argument](dembele/pivot/height/functions17.md#proof) applies
+these facts to the proposed binary module. Its Galois hypothesis is
+separate from the group of the polynomial. The
+[mixed determinant formula](dembele/pivot/height/functions17.md#a-mixed-evaluation-on-the-genus-64-curve)
+uses the [D186 derivation](dembele/certificates/normalized-weil-d186.md#avoiding-divisor-factorization)
+from Couveignes and Ezome. Our comparison in
+[Elkies's field](https://mathoverflow.net/questions/172148/degree-17-number-fields-ramified-only-at-2)
+uses [Sage's complex root isolation](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/complex_roots.html)
+to enclose lengths. The jet tests, exact degree-17 identities and
+one-orbit check at 673 are project calculations.
+
 **Small defining equations and integral generators (2026-12-21).**
 The [quotient experiment](dembele/pivot/height/ratios.md) adapts the
 norm polynomial in Manjul Bhargava and Sameera Vemulapalli,
