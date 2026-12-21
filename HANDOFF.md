@@ -1,5 +1,18 @@
 # Session handoff
 
+**21 December 2026 · All 257 lines at 673.**
+The [full calculation](dembele/pivot/height/mixed673.md) on Y is
+complete. AA, CC and AC each separate the lines. For coefficients
+$a,b,c$ on these unscaled sums in that order the only obstruction
+at this prime is $569a+14b+309c=0\bmod 673$. The
+[maps](dembele/pivot/results/height/mixed673/lines.json) use the
+scaled AA generator of D193 and give inverse substitutions in
+both residue algebras. The [archive and replay](dembele/pivot/height/mixed673.md#replay-on-châtelet)
+are in the repository. The original batches are on Châtelet in
+`two_remote_magma/paper_reduce/relative514.5mVh1D/control17/mixed673`.
+The next question is the denominator contribution of the cubic cover.
+No new high-precision lift has been started.
+
 **21 December 2026 · Weil functions at two base points.**
 The [degree-17 test](dembele/pivot/height/functions17.md) identified
 a way to remove a sign ambiguity before summing on a line. On the
@@ -19,14 +32,9 @@ any signed line sum of individual roots has degree divisible by
 256 over the base. The mixed formula cancels the signs. The group
 theorem for D193 does not prove the torsion hypothesis.
 
-Next check the base point on Y for extra denominator primes, including
-the contribution from the cover, and measure the mixed formula over
-the residue field before any new high-precision lifts. A useful test
-is whether the 257 mixed line sums for slopes 132 and 203 separate
-the lines at 673. The [replay](dembele/pivot/height/functions17.md#reproduction-on-châtelet)
-uses the Châtelet archives. No new genus-64 production run has been
-started. The degree-514 record, the paper's equation and the open
-status of `polredabs` are unchanged.
+The [control replay](dembele/pivot/height/functions17.md#reproduction-on-châtelet)
+uses the Châtelet archives. The degree-514 record, the paper's
+equation and the open status of `polredabs` are unchanged.
 
 **21 December 2026 · Defining equations from quotients.**
 The [literature review and experiment](dembele/pivot/height/ratios.md)

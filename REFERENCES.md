@@ -1,5 +1,14 @@
 # References and attributions
 
+**Mixed line sums on Y (2026-12-21).**
+The [residue calculation](dembele/pivot/height/mixed673.md) uses
+the [D186 evaluation](dembele/certificates/weil-y-d186.md),
+[D187 point values](dembele/certificates/trace-d187.md),
+[D188 partition](dembele/certificates/grouping-d188.md) and
+[D193 scale](dembele/certificates/field-d193.md#result).
+The two new columns, the pairwise rank test and the inverse polynomial
+substitutions at 673 are project calculations.
+
 **Signs of Weil functions and mixed evaluations (2026-12-21).**
 [The Theta group of a line bundle, `8.5](https://www.math.ru.nl/personal/bmoonen/BookAV/ThetaGr.pdf#page=2)
 gives the commutator pairing. David Lubicz and Damien Robert,

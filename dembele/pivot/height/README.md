@@ -42,9 +42,10 @@ locates a known canonical generator in the original torsion coordinates.
 The [two-point experiment](functions17.md) changes the function on
 torsion. In degree 17 a mixed product and a division by 8 give a
 54-fold improvement in $T_2$ over the centered D186 generator.
-The [first evaluation on Y](functions17.md#a-mixed-evaluation-on-the-genus-64-curve)
-checks the formula on one nonzero orbit at 673. Its height in degree
-514 is unknown.
+On Y, [AC and CC separate all 257 lines](mixed673.md) at 673.
+The calculation gives inverse changes of generator in the residue
+algebra and an exact test for which linear combinations separate
+the lines. Their heights in degree 514 are unknown.
 
 The ninth-pass equation also gives a [short proof at 2](centered.md#a-short-discriminant-check-at-2).
 Its coefficients modulo 64 suffice to recover the two different

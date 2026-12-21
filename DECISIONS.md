@@ -1,5 +1,15 @@
 # Decision log
 
+**2026-12-21. Retain both new line sums for denominator tests.**
+The [residue calculation](dembele/pivot/height/mixed673.md) checks
+every representative against the original AA data and uses the
+common-pencil formula for AC. For a proposed combination, reduce
+its coefficients at 673 after removing any common scalar and apply
+the [fixed-line test](dembele/pivot/height/mixed673.md#which-combinations-separate-the-lines).
+This gives a cheap sufficient separation test for any compatible lift.
+Failure only means that this prime does not distinguish the two
+fixed lines. The successful tests give no bound on the height.
+
 **2026-12-21. Test products of Weil functions at two rational points.**
 The [single-root test](dembele/pivot/height/functions17.md#the-control-field)
 gave smaller denominators on the degree-17 control. On the proposed

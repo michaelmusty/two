@@ -4,8 +4,9 @@
 base points cancels the sign ambiguity. On the degree-17 control we
 can divide a difference of two such products, after summing, scaling
 and translating, by 8. This [reduces the squared length](#minimum-for-all-six-products-together)
-by a factor of 54. A [first mixed evaluation on Y](#a-mixed-evaluation-on-the-genus-64-curve)
-passes at 673. The canonical equation in degree 514 remains open.
+by a factor of 54. The [mixed evaluation on Y](#a-mixed-evaluation-on-the-genus-64-curve)
+has since passed the [full line test at 673](mixed673.md).
+The canonical equation in degree 514 remains open.
 
 Taking single square roots cuts the coefficient length roughly in half
 on the control. Under the expected Galois action on the genus-64
