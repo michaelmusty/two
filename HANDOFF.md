@@ -1,5 +1,33 @@
 # Session handoff
 
+**21 December 2026 · Cover contributions to the denominators.**
+The [trace-free calculation](dembele/pivot/height/cover.md) on Y
+recovered 2459, 14423 and 5620469 for A. The [integer indices](dembele/pivot/results/height/cover/indices.json)
+predicted 7 and 415368206653591 for C above 3. Direct rank tests
+at both primes give 88 for C, 89 for A and 119 for both controls.
+At 29 the control fails. The [estimate for AC](dembele/pivot/height/cover.md#implication-for-the-mixed-sum)
+counts 7 twice, once on the base and once on the cover. It gives
+about 15.27 times the AA scale away from 2 and 3. The rank tests
+give no proof of the pole orders or of how much cancels in a sum.
+The [short check](dembele/pivot/height/cover_summary.py) uses
+only the stored data and Python 3.
+
+Next compare more base points using both parts of the denominator
+test before committing to a genus-64 lift. For a new point, reuse
+the common spaces of dimensions 36, 56 and 45 and test the new
+index divided by the common index. Computing the base determinant
+first can narrow the list cheaply. The powers at 2 and 3 and the
+complex size remain open even for C. The original D193
+equation, the ninth-pass record and the status of `polredabs` are
+unchanged.
+
+On Châtelet the [replay](dembele/pivot/height/cover.md#replay-on-châtelet)
+used `two_remote_magma/paper_reduce/relative514.5mVh1D/control17`.
+The ring is `ring-clean/ring4.m`. The original projections are
+under `cover`, with the compact samples and integer lifts under
+`project/ref`. The longer independent projections are in
+`project/replay`. No new high-precision 673-adic run is active.
+
 **21 December 2026 · All 257 lines at 673.**
 The [full calculation](dembele/pivot/height/mixed673.md) on Y is
 complete. AA, CC and AC each separate the lines. For coefficients
@@ -10,8 +38,6 @@ scaled AA generator of D193 and give inverse substitutions in
 both residue algebras. The [archive and replay](dembele/pivot/height/mixed673.md#replay-on-châtelet)
 are in the repository. The original batches are on Châtelet in
 `two_remote_magma/paper_reduce/relative514.5mVh1D/control17/mixed673`.
-The next question is the denominator contribution of the cubic cover.
-No new high-precision lift has been started.
 
 **21 December 2026 · Weil functions at two base points.**
 The [degree-17 test](dembele/pivot/height/functions17.md) identified

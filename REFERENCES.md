@@ -1,5 +1,17 @@
 # References and attributions
 
+**Cubic-cover denominator test (2026-12-21).**
+The [trace-free equations](dembele/pivot/height/cover.md#the-trace-free-equations)
+use the [D76 rational half](dembele/certificates/cm-frame-rational-double-cover.md)
+and the different and discriminant identity of [D181](dembele/certificates/good-reduction-proof-d181.md).
+The implementation reuses the [Veronese ratios](dembele/pivot/15_lift_X_padic.m),
+[integral multiplication tables](dembele/pivot/37_integral_ring.m)
+and [Newton expansion](dembele/pivot/41_sqrt_discriminant.m).
+The trace equations, the comparison of three indices and the
+[test at the new prime](dembele/pivot/results/height/cover/large.txt)
+are project calculations. The [D188 scale](dembele/certificates/grouping-d188.md#a-scale-from-point-sums)
+served as a control for A.
+
 **Mixed line sums on Y (2026-12-21).**
 The [residue calculation](dembele/pivot/height/mixed673.md) uses
 the [D186 evaluation](dembele/certificates/weil-y-d186.md),

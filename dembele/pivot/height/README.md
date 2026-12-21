@@ -47,6 +47,14 @@ The calculation gives inverse changes of generator in the residue
 algebra and an exact test for which linear combinations separate
 the lines. Their heights in degree 514 are unknown.
 
+The [cubic-cover calculation](cover.md) recovered the three large
+primes missed by the base-curve test for A. For C it predicted an
+additional prime, 415368206653591, then confirmed the rank drop
+directly. Including 7 from both calculations makes the
+[predicted scale for AC](cover.md#implication-for-the-mixed-sum)
+about 15 times that for AA away from 2 and 3. This estimate assumes
+the predicted pole orders and leaves cancellation open.
+
 The ninth-pass equation also gives a [short proof at 2](centered.md#a-short-discriminant-check-at-2).
 Its coefficients modulo 64 suffice to recover the two different
 exponents 3 and 2910, hence the discriminant exponent 2913.

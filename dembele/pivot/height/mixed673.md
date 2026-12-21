@@ -3,8 +3,10 @@
 21 December 2026. The mixed product AC [defined on Y](functions17.md#a-mixed-evaluation-on-the-genus-64-curve)
 separates **all 257 lines** for the [D188 slopes](../../certificates/grouping-d188.md)
 132 and 203. So does CC. The test works over the residue field at
-$\sqrt 2=283\bmod 673$. The denominators, complex sizes and global
-identification of the new functions in degree 514 remain open.
+$\sqrt 2=283\bmod 673$. The [cubic-cover test](cover.md) gives
+candidate denominator factors. The exact denominators, complex
+sizes and global identification of the new functions in degree
+514 remain open.
 
 ## Which combinations separate the lines?
 

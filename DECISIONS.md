@@ -1,5 +1,16 @@
 # Decision log
 
+**2026-12-21. Check both the base curve and the cubic cover before lifting.**
+The [cover test](dembele/pivot/height/cover.md) predicts a large
+prime for C that the base determinant cannot see. Two direct
+computations confirm the rank drop there. The common index also
+removes a defect at 29 that survives a canonical twist. Keep
+the cover behavior at 29 open. A smaller base determinant alone
+is insufficient reason to spend a full high-precision run on C.
+For future candidates, test the rank with the twist and account
+for repeated primes in both parts. Keep the indices as predictions
+until the local geometry and cancellation are settled.
+
 **2026-12-21. Retain both new line sums for denominator tests.**
 The [residue calculation](dembele/pivot/height/mixed673.md) checks
 every representative against the original AA data and uses the
