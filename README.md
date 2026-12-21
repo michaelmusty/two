@@ -7,12 +7,31 @@ gives both proofs, the discovery calculation and a guide to verification.
 See the [sources and review list](writeup/explicit-field/README.md).
 The identification with Dembélé's field is open and paused.
 
-**[Interactive discovery map](writeup/ramified-at-2.html)** ·
-[Reading guide](writeup/explorer.md)
+## Interactive discovery map
 
-On GitHub, choose **Download raw file** on the map’s file page.
-Open the downloaded HTML file in a browser to explore the decisions
-and sources behind the polynomial. The map works offline.
+1. Open [**ramified-at-2.html**](writeup/ramified-at-2.html) on GitHub.
+   If you see HTML source, that’s expected. Click **Download raw file**
+   (the down arrow above the code).
+2. Open the downloaded file in your browser. If you already have a local
+   checkout, open `writeup/ramified-at-2.html` directly.
+
+The whole map works offline in this one file. Only the links to papers
+and software need an internet connection.
+
+* **Discovery map** — Select **Why 514?** to see how Dembélé’s two
+  systems suggested the degree. Solid arrows guide you through the
+  decisions. Dashed arrows show earlier influences. Switch to **List**
+  for all 18 steps in order.
+* **Sources** — Search for `Mascot` and press **Enter** to highlight
+  the steps that drew on his work. Select a highlighted step to read
+  the explanation and find the original references.
+* **The result** — Select **Modulo 31** to see how the 514 roots split
+  into a 257-cycle, a 255-cycle and two fixed points.
+
+Each download is a snapshot. Download the file again for updates.
+The [reading guide](writeup/explorer.md) links each step to the project notes.
+
+## The degree-514 polynomial
 
 **20 December 2026. The polynomial, its full Galois group and its discriminants are proved computationally.**
 
