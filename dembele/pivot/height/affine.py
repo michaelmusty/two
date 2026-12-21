@@ -91,13 +91,14 @@ def obstruction(f):
 
 
 def translate(f,v,u):
-    # g(X) = u^N f(v + X/u); alpha = u(theta-v).
+    # u^n f(v + X/u), using n=257 for g and n=256 for the map numerator.
     a=list(f)
-    for k in range(N):
-        for j in range(N-1,k-1,-1):
+    n=len(a)-1
+    for k in range(n):
+        for j in range(n-1,k-1,-1):
             a[j]=add(a[j],mul(v,a[j+1]))
     w=(1,0)
-    for j in reversed(range(N)):
+    for j in reversed(range(n)):
         w=mul(w,u)
         a[j]=mul(w,a[j])
     return a

@@ -1,5 +1,58 @@
 # Decision log
 
+**2026-12-21. Test integrality early when changing generators by division.**
+The [quotient calculation](dembele/pivot/height/ratios.md) found
+more than a million field generators below the absolute target for
+$T_2$, all with nonintegral trace. No affine change over the quadratic
+subfield on those or the other tested quotients gives an integral
+improvement. A new quotient construction should explain its divisibility
+before a large search. Use the [degree-17 field](dembele/pivot/height/ratios.md#what-the-degree-17-example-shows)
+to evaluate a change of torsion function against a known canonical
+equation. Keep the paper's equation unchanged.
+
+**2026-12-21. Exclude pairs and triples in the search for the canonical polynomial.**
+The [two-column proof](dembele/pivot/height/pairs.md) allows arbitrary
+coefficients over $\mathbf Q(\sqrt2)$ and leaves the ninth-pass
+generator optimal up to sign on that union. For the first 152 tenth-pass
+columns and [any three more](dembele/pivot/height/triples.md), every
+integral generator in the resulting span with 1 has $T_2\ge3314$.
+The [global upper bound](dembele/pivot/height/polredabs-bound.md)
+is strictly below 3,190. Future work with this list must allow at
+least four additional columns independent modulo the span of 1 and
+those 152. Keep D193 in the paper. Use the
+[verified embeddings](dembele/pivot/height/pair-embeddings.md) for
+further comparisons on this list. They can be rebuilt from the
+same exact inputs as the integral basis proof.
+
+**2026-12-21. Exclude translated and rescaled singles and equal-weight pairs.**
+In the [relative calculation](dembele/pivot/height/relative514.md),
+two reductions of the quotient by the quadratic subfield found 960
+additional classes up to sign in total. Both reproduced the best
+ninth-pass generator. A [trace calculation](dembele/pivot/height/relative514.md#centered-traces)
+excludes every integral affine change over $\mathbf Q(\sqrt2)$
+of the 1,474 representatives and their sums and differences from the
+absolute minimum. Keep the existing polynomial choices. The next
+search should use combinations outside those families. The
+[integral basis verification](dembele/pivot/height/relative-order.md)
+also checks the determinant and trace identities needed to justify
+these coordinates independently of the search.
+
+**2026-12-21. Track the canonical objective and coefficient sizes separately.**
+The [calculation with three generators](dembele/pivot/height/centered.md)
+produces different winners for $T_2$ and maximum coefficient size.
+For a smaller maximum use the 3,410-bit equation. For an improvement
+in maximum, total and $T_2$ over the first BKZ-60 equation use $4-A$.
+Keep the [D193 polynomial](dembele/certificates/field-d193.md)
+in the working paper because its certificates refer to its particular
+coefficients. The minimum of $T_2$ on the span of $1,A,B,C$ over $K$
+exceeds ten million. The [global bound](dembele/pivot/height/polredabs-bound.md)
+is below 3,190. Further searches for the canonical generator can
+exclude this span.
+The ninth-pass equation is especially useful for the local argument.
+Its [coefficients modulo 64](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2)
+certify maximality at 2 and give the field discriminant exponent 2913
+directly. This leaves the proof at odd primes dependent on D193.
+
 **Polynomial reduction (2026-12-21, separate session). Reduce the maximal order through the D196 trace matrices and prove each change of generator exactly.**
 The user asked whether the polynomial can be simplified and whether
 `polredabs` is feasible. Literal calls are not. On Chatelet

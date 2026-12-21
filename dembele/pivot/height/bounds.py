@@ -15,7 +15,7 @@ D=1<<40
 SPAN=(1<<15)*D
 
 
-def verify_roots(f,sign,path):
+def verify_roots(f,sign,path,scale=S):
     centers=[tuple(map(int,row.split())) for row in Path(path).read_text().splitlines()]
     assert len(centers)==129 and centers[0][1]==0 and all(y>0 for x,y in centers[1:])
     allz=centers+[(x,-y) for x,y in centers[1:]]
@@ -23,12 +23,12 @@ def verify_roots(f,sign,path):
         assert abs(x)<(1<<134)-(1<<20)
         for a,b in allz[:i]:
             assert max(abs(x-a),abs(y-b))>1<<21
-    # P(z) = f(s*z)/s^257. A simple bound using P'/P proves
+    # P(z) = f(scale*z)/scale^257. A simple bound using P'/P proves
     # existence of a root in every disk of radius 2^-100.
     R=RealIntervalField(2048)
     C=ComplexIntervalField(2048)
     pi=sign*R(2).sqrt()
-    coeff=[(R(ZZ(a))+pi*R(ZZ(b)))/ZZ(S)**(N-i) for i,(a,b) in enumerate(f)]
+    coeff=[(R(ZZ(a))+pi*R(ZZ(b)))/ZZ(scale)**(N-i) for i,(a,b) in enumerate(f)]
     for x,y in centers:
         z=C(R(x)/(1<<120),R(y)/(1<<120))
         p=C(1)

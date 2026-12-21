@@ -1,10 +1,112 @@
 # Shorter equations for the degree-514 root field
 
-This is the parallel search on Chatelet, 20 December 2026. The
-[original equation](../../certificates/field-d193.md) remains in the
-paper. All measurements below are for the monic degree-514 polynomial
-over $\mathbf Q$. A coefficient contributes its absolute value's bit
-length, with zero contributing zero. The sum excludes formatting.
+## The search for the canonical polynomial
+
+The [three-generator calculation](centered.md) gives three choices of generator.
+Each linked file contains the absolute polynomial and a map to the
+original field. Coefficient lengths are in bits.
+
+| Choice | $T_2$ rounded | Largest coefficient | Total |
+|---|---:|---:|---:|
+| [Lowest $T_2$ found](../results/height/center60/pass9/centered.json) | 10,175,660 | 3,487 | 961,524 |
+| [Smallest maximum found](../results/height/center60/col5/height.json) | 31,399,728 | 3,410 | 1,007,705 |
+| [Improves all three measures over the first BKZ-60 equation](../results/height/center60/col1/budget.json) | 10,354,997 | 3,434 | 960,774 |
+
+We prove the minimum of $T_2$ on the span of these three generators
+and 1 over $K=\mathbf Q(\sqrt2)$. The [absolute bound](polredabs-bound.md)
+places the canonical generator outside that span. The paper continues
+to use the D193 polynomial.
+
+Two [reductions over the quadratic subfield](relative514.md)
+recovered the same best generator after centering. Together with
+pass ten they give 1,474 classes up to sign. The [pair calculation](pairs.md)
+proves that the ninth-pass generator up to sign minimizes $T_2$
+over all integral generators formed from any two of these columns
+with arbitrary coefficients and translations in $K$.
+
+Even allowing the first 152 columns of pass ten in addition to
+[any three listed columns](triples.md), every integral generator
+in those spans has $T_2\ge3314$. The absolute minimum is below 3,190.
+A minimizer therefore requires at least four independent columns
+beyond this fixed span. See the [basis proof](relative-order.md),
+[embedding check](pair-embeddings.md), [pair replay](pairs.md#replaying-the-checks)
+and [triple replay](triples.md#replay-on-châtelet).
+
+The [literature review and quotient test](ratios.md) compare small
+defining equations with the integral generators required by `polredabs`.
+Over a million ratios have $T_2<3190$, all with nonintegral trace.
+Rescaling and translating the tested ratios over $K$ gives no integral
+improvement. A [degree-17 comparison](ratios.md#what-the-degree-17-example-shows)
+locates a known canonical generator in the original torsion coordinates.
+
+The ninth-pass equation also gives a [short proof at 2](centered.md#a-short-discriminant-check-at-2).
+Its coefficients modulo 64 suffice to recover the two different
+exponents 3 and 2910, hence the discriminant exponent 2913.
+
+## Comparing the two searches
+
+The two sessions on Chatelet used the same degree-257 factor $f$ over
+$K=\mathbf Q(\sqrt2)$ of the [original degree-514 equation](../../certificates/field-d193.md).
+The [basis reduction](../reduce/README.md) supplied the LLL bases for
+the dual and primal searches. Those searches tried combinations of
+basis elements, units and translations. The other session continued
+with block reduction. [BKZ-60](../reduce/results/bkz60/reduced_norm_poly.json)
+gave the smallest verified equation by both absolute measures in
+those initial searches.
+
+| Generator and map | Largest component over $K$ | Largest coefficient over $\mathbf Q$ | Total bits over $\mathbf Q$ |
+|---|---:|---:|---:|
+| [Original](../../certificates/field-d193.md) | 102,736 | 205,394 | 53,010,829 |
+| [Scaled dual](../results/height/dual/verified-map.json) | 4,666 | 7,338 | 2,177,666 |
+| [Primal, scaled by a unit](../results/height/primal/verified-map.json) | 4,132 | 6,935 | 1,996,686 |
+| [LLL, unscaled](../reduce/results/lll/reduced_map.json) | 3,478 | 6,935 | 1,864,760 |
+| [BKZ-40](../reduce/results/bkz40/reduced_map.json) | 2,008 | 4,007 | 1,119,950 |
+| [BKZ-60](../reduce/results/bkz60/reduced_map.json) | 1,722 | 3,439 | 961,548 |
+
+All sizes are in bits, with zero contributing zero. Over $K$ we
+measure the two integer components of each coefficient separately.
+Over $\mathbf Q$ we measure the degree-514 norm, excluding formatting.
+
+**Why two rows have the same maximum.** The primal and LLL results
+both use column 408 of the same basis. Write $\alpha$ for that element
+and $g$ for its monic polynomial over $K$. The [primal search](../results/height/primal/search.log)
+chose $e\alpha$ with $e=(1+\sqrt2)^{-2}=3-2\sqrt2$.
+The polynomial and the numerator of the map sending the original
+generator to $\Psi/g'$ transform together.
+
+$$
+g_e(X)=e^{257}g(X/e),\qquad
+\Psi_e(X)=e^{256}\Psi(X/e).
+$$
+
+The derivative $g_e'$ has the same scaling as $\Psi_e$. All 258
+coefficients of $g_e$ and all 257 of $\Psi_e$ agree with the saved
+primal output. Since $e$ has norm one, the two absolute polynomials
+have the same constant term, which is their largest coefficient in
+absolute value. They agree only at degrees 0 and 514. The unscaled
+version saves 131,926 bits overall.
+
+Both [dual](../results/height/dual/search.log) and
+[primal](../results/height/primal/search.log) runs certified their
+changes of generator. Both subsequent `polredabs` trials timed out
+after 30 minutes. The [BKZ-60 map](../reduce/results/bkz60/reduced_map.json)
+passed the [PARI](../reduce/results/bkz60/h09.log),
+[Python/GMP](../reduce/results/bkz60/h11.log) and
+[bounded modular](../reduce/results/bkz60/accept_check.log) checks.
+This proves that BKZ-60 gives the D193 root field and hence the same
+splitting field. The [paper](../../../writeup/explicit-field/README.md)
+uses the original coefficients for its discriminant, subresultant and
+cubic certificate. The map transfers the conclusions to the new field
+presentation. Canonical reduction and identification with Dembélé's
+extension remain separate questions.
+
+Run `python3 -B dembele/pivot/height/reconcile.py` from the repository
+root with both result directories available. It checks the manifests,
+recomputes the five norms and sizes, compares the two maps above and
+checks the recorded certificate results. For a fresh proof of a map,
+see [Checking a result](../reduce/README.md#checking-a-result).
+
+## Affine changes of the original generator
 
 | Generator | Largest coefficient in bits | Total coefficient bits |
 |---|---:|---:|
@@ -37,13 +139,15 @@ computes the new norm and reverses the substitution. See the
 The direct [relative trial](relative.gp) with PARI 2.17.4 on the
 degree-257 equation [hit the 4 GB stack ceiling](../results/height/relative01.log).
 No canonical equation for our field has been obtained here.
+The [bound for the absolute reduced polynomial](polredabs-bound.md)
+gives $T_2<3190$ for every minimizer and at most 777 bits per coefficient.
 [PARI's polredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
 minimizes $T_2$ among primitive integral generators and applies tie
 breaks. [rnfpolredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#rnfpolredabs)
 also has a relative version of the output, canonical for a fixed base presentation.
 Flag 1 asks for a map in both calls.
 
-Two detached searches use the other reduction session's
+Both completed searches used the
 [staged lattice work](../reduce/README.md) as read-only input. Their
 remote directory is `two_remote_magma/paper_reduce`. Check progress
 from the repository root with

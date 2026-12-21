@@ -1,12 +1,144 @@
 # Session handoff
 
+**21 December 2026 · Defining equations from quotients.**
+The [literature review and experiment](dembele/pivot/height/ratios.md)
+use an idea from Bhargava and Vemulapalli. Of 2,171,202 ordered ratios
+of the 1,474 centered columns, 1,010,561 have $T_2<3190$. Every ratio
+has nonintegral absolute trace. Even allowing rescaling and translation
+over $\mathbf Q(\sqrt2)$, no integral generator from these families
+has $T_2<10175661$. The ninth-pass record and the open status of
+`polredabs` are unchanged.
+
+The [degree-17 comparison](dembele/pivot/height/ratios.md#what-the-degree-17-example-shows)
+recovers Elkies's `polredabs` answer. Its root uses all 17 coordinates
+in the scaled D186 line basis. A ratio of two linear combinations
+of the six columns through quadratic degree cannot represent this root.
+For a new function on torsion, first test its denominators and the
+$T_2$ of the integral lift on this control. For a new quotient,
+identify a reason for the denominator to divide the numerator.
+
+Both [checks](dembele/pivot/height/ratios.md#reproduction-on-châtelet)
+ran on Châtelet. The degree-514 calculation reused `pair-check`
+below. The [logs and digests](dembele/pivot/results/height/relative514/ratios/)
+are saved locally. Neither check is still running.
+
+**21 December 2026 · Pairs and triples over the quadratic subfield.**
+The [pair calculation](dembele/pivot/height/pairs.md) proves that the
+ninth-pass generator up to sign minimizes $T_2$ over all 1,085,601
+pairs of the 1,474 centered columns. It allows arbitrary coefficients
+and translations in $K=\mathbf Q(\sqrt2)$ subject to integrality.
+The best known $T_2$ remains about 10,175,660.12. The canonical
+polynomial is still unknown.
+
+Let $V$ be the span over $K$ of 1 and the first 152 tenth-pass columns.
+With all of $V$ available and [any three more listed columns](dembele/pivot/height/triples.md),
+the lower bound for an integral generator is 3,314. Of 189,104,244
+triples of images modulo $V$, four are dependent and reduce to pairs.
+For an independent triple with all three outside coefficients nonzero
+the lower bound is 3,642. Neither bound is claimed to be attained.
+The [absolute minimum is below 3,190](dembele/pivot/height/polredabs-bound.md).
+
+Any expression for a minimizer using this list needs at least four
+columns independent modulo $V$. This concerns a specific set of 152
+columns. Further work should seek a smaller generator in a family
+that can involve many independent columns at once. The exclusions
+do not establish how close we are to the minimum.
+
+The [embedding verification](dembele/pivot/height/pair-embeddings.md)
+uses the exact archive below. The [clean replay](dembele/pivot/results/height/relative514/pairs/replay.log)
+passed on Châtelet in 141 seconds in
+`two_remote_magma/paper_reduce/relative514.5mVh1D/pair-check`.
+Both [corrupted copies](dembele/pivot/results/height/relative514/pairs/negative.log)
+were rejected as expected. The [pair instructions](dembele/pivot/height/pairs.md#replaying-the-checks)
+require no saved numerical embeddings. The [triple replay](dembele/pivot/height/triples.md#replay-on-châtelet)
+uses those outputs and the saved matrix of integral forms, which it
+checks directly. It [passed in 19 seconds](dembele/pivot/results/height/relative514/triples/replay.log)
+in the adjacent `triple-check` directory. No job from these checks is running.
+
+**21 December 2026 · Reduction over the quadratic subfield.**
+The [two projected reductions](dembele/pivot/height/relative514.md)
+on Châtelet returned the same ninth-pass generator up to sign after
+centering. Its $T_2$ is about 10,175,660.12. The absolute minimum
+is below 3,190, so the canonical polynomial remains open.
+
+Combining the tenth pass with the two new bases gives 1,474 nonzero
+classes modulo $\mathbf Z[\sqrt2]$ up to sign. The
+[exact check](dembele/pivot/height/relative514.md#an-exact-exclusion)
+excludes all integral $ax+b$ with $a,b\in\mathbf Q(\sqrt2)$ and
+$a\ne0$ when $x$ is a single listed representative, a sum or a
+difference. This covers 2,172,676 expressions with possible repetitions.
+It includes all denominators. The [subsequent calculation](dembele/pivot/height/pairs.md)
+also treats unequal relative coefficients.
+
+The [integral basis check](dembele/pivot/height/relative-order.md)
+verifies the trace interpretation of the D196 matrices, maximality
+at odd primes and at 2, and the exact determinant of the H06 dual.
+The [replay](dembele/pivot/height/relative514.md#reproduction-on-châtelet)
+starts with the repository polynomial and a 131 MiB archive of the
+exact inputs. On Châtelet the work directory is
+`two_remote_magma/paper_reduce/relative514.5mVh1D`. The archive has a
+checksum-verified, Git-ignored copy in
+`dembele/pivot/results/height/relative514/exact-inputs.tar.gz`.
+The [clean replay](dembele/pivot/results/height/relative514/replay.log)
+rebuilt the degree-257 equation and the local basis at 2 and passed
+all checks. The original reduction files remain unchanged. No job
+from this search is still running.
+
+**21 December 2026 · Absolute polynomial reduction.** The
+[three-generator calculation](dembele/pivot/height/centered.md)
+improves the best known $T_2$ to about 10,175,660.12 and proves the
+minimum up to sign over the full $K$-span of $1,A,B,C$, including
+all integral elements with possible denominators. The
+[global bound](dembele/pivot/height/polredabs-bound.md) now gives
+$T_2<3190$ and at most 777 bits per coefficient. The absolute
+`polredabs` equation is still open and lies outside the tested span.
+
+* [Best $T_2$](dembele/pivot/results/height/center60/pass9/centered.json)
+  has 3,487 bits in its largest coefficient.
+* [Smallest maximum](dembele/pivot/results/height/center60/col5/height.json)
+  reaches 3,410 bits but increases total size and $T_2$.
+* [$4-A$](dembele/pivot/results/height/center60/col1/budget.json)
+  improves all three measures over the original BKZ-60 winner.
+  Its largest coefficient has 3,434 bits.
+
+The ninth-pass generator gives the full ring of integers at 2.
+[This check](dembele/pivot/height/disc_mod64.py) only needs coefficients
+modulo 64 to recover the two different exponents 3 and 2910. It
+offers a shorter local proof if the equation in the paper changes.
+Each file contains the map back to D193. Keep D193 in the paper.
+The [replay](dembele/pivot/height/replay_centered.sh) checks the
+new equations and trace calculations from the saved input maps.
+For a fresh field proof follow the final section of the
+[calculation](dembele/pivot/height/centered.md#replaying-the-calculations).
+On Châtelet, `two_remote_magma/paper_reduce/center60.Yz2htn`
+holds the independent working copy. The tenth pass returned the
+same candidate as the ninth. Its checkpoint is in `continuation/`
+under that directory. The original `reduce_poly` files were only read.
+Both exact field checks passed for the new inputs. No job from this
+search remains running.
+
+**21 December 2026 · Reconciliation of the two reductions.** The
+[comparison](dembele/pivot/height/README.md#comparing-the-two-searches)
+connects the [parallel searches](dembele/pivot/height/README.md) in
+`d04e6f6096` with the [basis reductions](dembele/pivot/reduce/README.md)
+in `923902b351`. Both searches finished. Their verified outputs and
+logs are saved, and both follow-up `polredabs` trials timed out.
+The earlier waiting instructions are historical.
+
+The two 6,935-bit equations use column 408 with and without the unit
+$3-2\sqrt2$. On Chatelet, [the comparison script](dembele/pivot/height/reconcile.py)
+matched both maps after scaling and recomputed all five norms.
+[BKZ-60](dembele/pivot/reduce/results/bkz60/reduced_norm_poly.json)
+was the smallest of those five equations by maximum and total bit
+length. Use its [map](dembele/pivot/reduce/results/bkz60/reduced_map.json)
+to relate it to D193. The paper and proof archive still use D193.
+Equality with Dembélé's extension remains open.
+
 <!-- Polynomial reduction, 2026-12-21 (separate session) -->
 
 **Smaller equation for the root field, with a proved change of generator.**
 A second session answered the question whether `polredabs` is feasible.
-See the [reduction note](dembele/pivot/reduce/README.md). The entries
-below this one remain the current state of the paper and of the
-parallel search.
+See the [reduction note](dembele/pivot/reduce/README.md).
 
 * `polredabs` and `polredbest` on $H$ are not feasible (measured on
   Chatelet). An LLL-reduced basis of the maximal order was obtained

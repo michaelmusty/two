@@ -1,5 +1,68 @@
 # References and attributions
 
+**Small defining equations and integral generators (2026-12-21).**
+The [quotient experiment](dembele/pivot/height/ratios.md) adapts the
+norm polynomial in Manjul Bhargava and Sameera Vemulapalli,
+[The existence of small defining polynomials for number fields, Lemma 2](https://arxiv.org/pdf/2610.20600#page=3).
+[Theorem 2 of Part II](https://arxiv.org/pdf/2611.09031#page=2) applies
+to our signature and subfields. It bounds coefficient height and allows
+nonmonic equations. The trace test for rescaled quotients is ours.
+Compare [Mascot, Section 4.1](https://arxiv.org/pdf/1611.01464#page=18)
+on reducing scalar quotients and
+[Derickx, van Hoeij and Zeng, Table 2](https://arxiv.org/pdf/1312.6819#page=8)
+on changing the evaluation map. [Elkies](https://mathoverflow.net/questions/172148/degree-17-number-fields-ramified-only-at-2)
+already found the degree-17 equation by `polredabs`. Our
+[comparison](dembele/pivot/height/control17.py) locates its root in
+the [D186 basis](dembele/certificates/normalized-weil-d186.md#results-on-c).
+
+**Arbitrary coefficients over the quadratic subfield (2026-12-21).**
+The [embedding certificate](dembele/pivot/height/pair-embeddings.md)
+uses the [two D196 trace forms](dembele/pivot/height/relative-order.md#the-two-trace-forms)
+and Gershgorin's result on separated discs as stated in
+[Nick Higham, Theorem 2](https://nhigham.com/2022/11/22/what-is-gershgorins-theorem/).
+The [comparison of subspaces](dembele/pivot/height/pairs.md#adding-two-columns-to-the-first-152)
+uses PARI's [`qfcholesky`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Vectors__matrices__linear_algebra_and_sets.html#qfcholesky)
+to propose a triangular matrix. Integer products verify the inequalities
+used with the [absolute bound](dembele/pivot/height/polredabs-bound.md).
+The [triple calculation](dembele/pivot/height/triples.md) uses
+[`qflll`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Vectors__matrices__linear_algebra_and_sets.html#qflll)
+to find convenient integral linear forms. The
+[verification](dembele/pivot/height/triple_forms.gp) checks the saved
+matrix independently and compares PARI determinant norms with the
+[integer calculation](dembele/pivot/height/triple_integral.c).
+
+**Reduction over the quadratic subfield (2026-12-21).**
+The [relative search](dembele/pivot/height/relative514.md) uses
+the projection in the relative Hunter bound discussed below,
+PARI's [`qflll` flags 0 and 1](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Vectors__matrices__linear_algebra_and_sets.html#qflll)
+and the ordering in [`polredabs`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs).
+The degree-514 benchmark uses [Sutherland, Lemmas 11.2 and 11.4](https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf#page=1).
+The [integral basis calculation](dembele/pivot/height/relative-order.md)
+uses the [D193 local results](dembele/certificates/field-d193.md),
+the [D196 matrix recurrence](dembele/pivot/theta/cubic196.c),
+and the earlier [reduction through trace duality](dembele/pivot/reduce/README.md#the-route-taken).
+For the new centered trace and denominator tests see the
+[exclusion argument](dembele/pivot/height/relative514.md#an-exact-exclusion).
+
+**Bounds and changes of generator (2026-12-21).**
+The [bound for the canonical polynomial](dembele/pivot/height/polredabs-bound.md)
+uses the relative Hunter argument of Godwin and Martinet. See
+[Martinet's preface](https://jamartin.perso.math.cnrs.fr/AlgNT/dpp8384.pdf#page=1)
+for the attribution to Godwin and
+[Putz, Theorem 3.42](https://research.vu.nl/ws/portalfiles/portal/367784086/Thesis_CasperPutz.pdf#page=121)
+for the relative inequality. The Hermite bound is
+[Blichfeldt's inequality, equation (2)](https://www.cs.mcgill.ca/~chang/pub/WenCW19.pdf#page=2).
+We apply it again after increasing the lengths of $1$ and $\sqrt2$
+and use Cauchy's integral formula to bound every coefficient.
+The [proof for three generators](dembele/pivot/height/centered.md)
+uses the existing D193 maps, the
+[factorizations at 31](writeup/explicit-field/opening.md#22-what-the-prime-31-tells-us)
+and the [affine height argument](dembele/pivot/height/affine.md).
+For the [calculation modulo 64](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2)
+see Andrew V. Sutherland's notes on
+[Eisenstein extensions, Lemma 11.4](https://math.mit.edu/classes/18.785/2021fa/LectureNotes11.pdf#page=1)
+and [the different, Proposition 12.24](https://math.mit.edu/classes/18.785/2021fa/LectureNotes12.pdf#page=9).
+
 **Polynomial reduction (2026-12-21, separate session).** The
 [reduction](dembele/pivot/reduce/README.md) uses PARI/GP 2.17.4's
 [`qflll`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Vectors__matrices__linear_algebra_and_sets.html#se:qflll),
