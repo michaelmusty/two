@@ -1,5 +1,14 @@
 # References and attributions
 
+**Parallel polynomial search (2026-12-20).** See PARI's
+[polredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
+and [rnfpolredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#rnfpolredabs)
+for the objective and returned maps. The [height search](dembele/pivot/height/README.md)
+uses the other reduction session's [geometry, bases and modular arithmetic](dembele/pivot/reduce/README.md).
+The [affine argument](dembele/pivot/height/affine.md) uses
+[D193](dembele/certificates/field-d193.md) and independently checked
+[root disks and interval bounds](dembele/pivot/results/height/proof-final.log).
+
 **D218 (2026-12-20).** The [manuscript bibliography](writeup/explicit-field/verification.md#references)
 links the original sources. Use [Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2)
 for the primitive group containing a 255-cycle. For the ramification

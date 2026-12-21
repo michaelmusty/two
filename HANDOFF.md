@@ -1,5 +1,27 @@
 # Session handoff
 
+<!-- Parallel polynomial search, 2026-12-20 -->
+
+**Parallel work on Chatelet, 20 December.** See the
+[search guide](dembele/pivot/height/README.md) and
+[affine lower bound](dembele/pivot/height/affine.md). At 22:56 UTC
+the shared reduction had reached dimension 350 of 514. The detached
+`dual_search` and `primal_search` jobs in `two_remote_magma/paper_reduce`
+were waiting for H06 and H07 in the other session's `reduce_poly`.
+Keep the computations on Chatelet. Check from the repository root with
+
+```sh
+python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/paper_reduce && bash status.sh'
+```
+
+Check `outputs.sha256`, `verified-map.json` and `verified-equation.json`
+in each completed work directory. Save the verified outputs and logs.
+The separate PARI follow-up needs `POLREDABS VERIFIED` in `try_abs.log`.
+Direct `rnfpolredabs` hit the 4 GB stack cap. The affine candidates
+offer little improvement. Keep D193 in the draft pending a substantially
+smaller equation with a verified map. Manuscript review continues
+independently as described below.
+
 <!-- D218, 2026-12-20 -->
 
 **Read the [16-page working draft](writeup/explicit-field/draft.pdf).**

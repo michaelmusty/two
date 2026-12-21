@@ -1,5 +1,14 @@
 # Decision log
 
+**Parallel polynomial search (2026-12-20). Keep the D193 equation for now.**
+The [affine bound](dembele/pivot/height/affine.md) requires at least
+204,748 bits in the largest coefficient of any primitive integral
+$K$-affine generator. The original uses 205,394. The change reaching
+204,753 increases the total size by nearly half. A simple translation
+saves only 148 bits overall. Use [two Chatelet searches](dembele/pivot/height/README.md)
+over the scaled trace dual and the maximal order for a larger reduction.
+Require an exact field isomorphism. Track success of `polredabs` separately.
+
 **D218 (2026-12-20). Use 31 throughout the polynomial paper.**
 The [working draft](writeup/explicit-field/draft.pdf) now covers both
 theorems, discovery and verification. In the projective case the

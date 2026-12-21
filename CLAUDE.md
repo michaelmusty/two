@@ -3,6 +3,8 @@
 **Current task, D218.** Review the [working paper](writeup/explicit-field/draft.pdf)
 using the [source guide](writeup/explicit-field/README.md#changes-to-review)
 and latest HANDOFF entry. The user paused global identification.
+The [parallel polynomial search](dembele/pivot/height/README.md)
+runs on Chatelet only. Check HANDOFF before restarting a search.
 The research plans below are historical.
 
 <!-- D158 methodology pivot -->
