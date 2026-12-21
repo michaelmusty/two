@@ -2,10 +2,12 @@
 
 This experiment continues [the D186 genus-64 test](weil-y-d186.md).
 For the same rational base class $D$ take
-$$
+
+```math
 S_k=\sum_{T\in V_b\setminus\{0\}}U_T(D)^k,\qquad
 L_k=\sum_{\ell}\left(\sum_{T\in\ell\setminus\{0\}}U_T(D)\right)^k.
-$$
+```
+
 The line partition enters $L_2,L_3$. All partitions have the same $L_1=S_1$.
 The first question is whether the 213-digit computation makes $S_1$ recognizable over a small number field. The second is whether the line power sums single out a partition. Each is a numerical test. The assumed Hecke action and the Galois identification still require independent justification.
 
@@ -33,9 +35,11 @@ give the same candidate in $\mathbf Q(\sqrt 2)$ after transport to
 $\sqrt 2\equiv283\pmod{673}$. Eight are quadratic trials and four use
 the quartic subfield. The largest numerator coordinate has 395 bits.
 The primitive rational denominator has 380 bits and equals
+
 $$
- d=2^{19}3^{24}(7\cdot701\cdot2459\cdot14423\cdot1783867\cdot5620469)^4.
+d=2^{19}3^{24}(7\cdot701\cdot2459\cdot14423\cdot1783867\cdot5620469)^4.
 $$
+
 The [original higher-moment search](../pivot/results/theta_d187/recognition.json)
 returned no matches. The [D188 follow-up](grouping-d188.md) allows
 an extra factor in the denominator of $S_2$ before testing any partition.
@@ -45,9 +49,11 @@ The D187 release and its original outputs are preserved.
 
 The 3,855 stored records are representatives of length-17 Frobenius orbits.
 Every new value is retained as 17 integers in the power basis of
+
 $$
- (\mathbf Z/673^{213})[x]/(x^{17}+x+131).
+(\mathbf Z/673^{213})[x]/(x^{17}+x+131).
 $$
+
 The trace of $\sum_{i=0}^{16}a_ix^i$ is $17a_0-16a_{16}$ by Newton sums.
 Thus a sum over all 65,535 points needs just the 3,855 representatives.
 The three $S_k$ reduce to 401, 626 and 554 respectively according to the
@@ -126,7 +132,7 @@ into the next block. Reduce the coordinates after unpacking.
 
 For the pair of eigenvectors $u,v$, the two fixed lines are the axes and
 the other representatives consist of the points
-$\gamma^j u+\gamma^{16j+s}v$, $0\leq j<255$, $0\leq s<15$. Here $\gamma$
+$\gamma^j u+\gamma^{16j+s}v$, $0\leq j\lt255$, $0\leq s\lt15$. Here $\gamma$
 is the mask 156 of script 12 in the auxiliary degree-eight binary field.
 On each of the fifteen free orbits take the trace of the appropriate
 power of the line sum. Count each of the two fixed lines only once.
@@ -145,9 +151,11 @@ The first trace is tested at every 673-adic embedding of each field.
 
 For training modulus $M$, generator $b$ and observed residue $s$, use
 LLL on the lattice of $(a_0,\ldots,a_{d-1},c)$ satisfying
+
 $$
-   \sum_i a_i b^i\equiv cs\pmod M.
+\sum_i a_i b^i\equiv cs\pmod M.
 $$
+
 Try arbitrary $c$ and, separately, $c$ divisible by the D186 control
 denominator $(7\cdot701\cdot1783867)^4$. This latter restriction is a
 heuristic suggested by the pullback in $D$. Primitive reduction and

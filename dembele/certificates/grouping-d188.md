@@ -16,9 +16,11 @@ identification with Dembélé's field remain open.
 Keep $S_k,L_k$ as in D187 and fix the root $\rho$ of $x^2-2$ with
 $\rho\equiv283\bmod 673$. Write $d$ for the primitive rational
 denominator of the first-trace candidate. Its factorization is
+
 $$
- d=2^{19}3^{24}(7\cdot701\cdot2459\cdot14423\cdot1783867\cdot5620469)^4.
+d=2^{19}3^{24}(7\cdot701\cdot2459\cdot14423\cdot1783867\cdot5620469)^4.
 $$
+
 The [D187 search](../pivot/results/theta_d187/recognition.json)
 had no success for the higher moments, including with scale $d^2$ for
 squares. A trace can cancel powers of two. To measure the effect,
@@ -27,9 +29,11 @@ which is independent of the partition.
 
 For training modulus $m=673^n$, [the Sage search](../pivot/theta/recognition188.py)
 uses LLL on the rows
+
 $$
- (m,0,0),\qquad(-\rho,1,0),\qquad (d^2 S_2\bmod m,0,d^2).
+(m,0,0),\qquad(-\rho,1,0),\qquad (d^2 S_2\bmod m,0,d^2).
 $$
+
 The last coordinate allows an unknown multiple of $d^2$. After removing
 the common gcd, the denominator found is $2^{16}d^2$. Write $D=256d$
 for the resulting scale, distinct from the base divisor in D186.
@@ -57,15 +61,17 @@ has no useful exclusion bound for the expected cubic sizes.
 [verify188.py](../pivot/theta/verify188.py) exhausts the following
 specific search without lattice software. Given $z$ and a prescribed
 positive denominator $q$, require
+
 $$
- r+s\rho\equiv qz\pmod {673^{213}},\qquad |r|,|s|<H=2^{820}.
+r+s\rho\equiv qz\pmod {673^{213}},\qquad |r|,|s|<H=2^{820}.
 $$
+
 The bound applies **before** removal of common factors. It is a
 working range chosen after measuring the square sums. No global
 height theorem for these values is assumed.
 
 In $\mathbf Z[\sqrt 2]$, $-31+12\sqrt 2$ has norm 673 and reduces to
-zero at the chosen root. Multiply its $n$th power by units to balance
+zero at the chosen root. Multiply its $`n`$th power by units to balance
 the two real sizes. For the result $\beta=a+b\sqrt 2$, the code checks
 $|a^2-2b^2|=m$, $b$ invertible modulo $m$ and $-a/b\equiv\rho\bmod m$.
 The principal ideal $(\beta)$ lies in the kernel of evaluation modulo
@@ -74,9 +80,11 @@ $m$ and has the same index $m$, hence equals the kernel.
 Put $w=qz\bmod m$. Any solution forces $(w-r-s\sqrt 2)/\beta$ to have
 integral coordinates. These must be the nearest integers to the two
 coordinates of $w/\beta$, because the code checks
+
 $$
- 2H(|a|+2|b|)<m.
+2H(|a|+2|b|)<m.
 $$
+
 Indeed the errors have numerators $ar-2bs$ and $as-br$ over the signed
 norm. Rounding determines the only possible pair. Check the box and
 the full congruence afterwards. This also shows that $2^{16}d^2$ is
@@ -92,10 +100,12 @@ exists or that its moments would satisfy these conditions.
 Let $e=(1,132)$ and $f=(1,203)$ in the script-12 coordinates, and
 $\gamma$ the generator with mask 156. For each pair, using its own
 $e,f$, define
+
 $$
  A_j(xe+yf)=\gamma^j x e+\gamma^{16j}y f,\qquad
  C_j=\sum_{T\ne0} U_T U_{A_jT}.
 $$
+
 Changing variables gives $C_j=C_{-j}$, while $C_0=S_2$ and
 $\sum_{j\bmod255} C_j=L_2$. The last identity enumerates the
 ordered pairs of nonzero points on a common line.
@@ -137,10 +147,12 @@ counts successful reconstructions and does not determine a Galois group.
 ## Local polynomial
 
 [polynomial188.py](../pivot/theta/polynomial188.py) constructs
+
 $$
  P(Z)=\prod_{\ell}\left(Z-\sum_{0\ne T\in\ell}U_T\right)
  \quad\bmod 673^{213}.
 $$
+
 For each representative with both coordinates nonzero in the eigenbasis,
 put $s=\log_\gamma y-16\log_\gamma x\bmod255$. Frobenius changes
 $s$ by $-15\log_\gamma t$. Rotate to the unique exponent $s\bmod15$

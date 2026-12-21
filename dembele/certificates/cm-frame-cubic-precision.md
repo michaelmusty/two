@@ -9,9 +9,9 @@ A timeout is an unsuccessful computation.
 
 The final output equation is
 
-\[
-\ell T^3-3A_2\ell T-R_4=0,\qquad \operatorname{wt}(T)=1,
-\]
+$$
+\ell T^3-3A_2\ell T-R_4=0,\qquad \mathrm{wt}(T)=1,
+$$
 
 with 45 quadratic and 105 quartic coefficients. It has compatible models
 modulo 31, 31², 31⁴, 31⁸, 31¹⁶ and 31³². The 32-digit independent
@@ -21,9 +21,9 @@ searches are described below. No exact number-field equation is recovered.
 
 For class arithmetic, the construction first uses an internal pointed model:
 
-\[
-\ell T^3-3A_4\ell T-R_7=0,\qquad \operatorname{wt}(T)=2.
-\]
+$$
+\ell T^3-3A_4\ell T-R_7=0,\qquad \mathrm{wt}(T)=2.
+$$
 
 Here ell is the fixed rational linear form from D77, A4 is a canonical
 quartic, and R7 is a canonical septic. Their arrays have 105 and 195
@@ -104,10 +104,10 @@ Script 224 uses all 2048 saved points, with maximum pole degree 1200,
 to prove identities of rational functions, including evaluations where
 denominators vanish after clearing them. With s=r/g, it proves
 
-\[
-h_{\rm point}=13^3s^3h_{\rm D79},\qquad
-a_{\rm point}=13^2s\tau(s)a_{\rm D79}
-\]
+$$
+h_{\mathrm{point}}=13^3s^3h_{\mathrm{D79}},\qquad
+a_{\mathrm{point}}=13^2s\tau(s)a_{\mathrm{D79}}
+$$
 
 over F31. Therefore v_point=13*s*v_D79 identifies the Kummer fields and
 commutes with their involutions. It identifies the smooth projective
@@ -235,9 +235,9 @@ move in the same class.
 Now a has poles of order at most 2K_C and b=h+tau(h) has poles bounded by
 3K_C+B3. The equation therefore becomes
 
-\[
-\ell T^3-3A_2\ell T-R_4=0,\qquad \operatorname{wt}(T)=1.
-\]
+$$
+\ell T^3-3A_2\ell T-R_4=0,\qquad \mathrm{wt}(T)=1.
+$$
 
 Only 45 quadratic and 105 quartic coefficients are needed. E has
 multiplicity three at P, so h starts at w^9 and a at w^6. Their leading

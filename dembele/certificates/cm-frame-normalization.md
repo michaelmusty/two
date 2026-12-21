@@ -37,9 +37,9 @@ The earlier [D53 source audit](m23-coordinate-review.md) remains applicable.
 
 Put A=D17+15P32, of degree 32. A numerator is a section of
 
-\[
+$$
 V=H^0(C,2K_C-A),\qquad \dim V=13.
-\]
+$$
 
 There are 136 quadratic monomials and 91 independent curve equations,
 so H0(2K) has dimension 45. Exact evaluation at the degree-17 point and
@@ -83,17 +83,17 @@ comparison of two bases. In particular, no optimal-height claim is made.
 
 Write D72's ratio as u=n/d, with
 
-\[
-\operatorname{div}(u)=A-2E,\qquad \deg E=16.
-\]
+$$
+\mathrm{div}(u)=A-2E,\qquad \deg E=16.
+$$
 
 For the new numerator n', div(n')=A+T' with deg(T')=28. Thus n'/u is a
 regular section of 2K, with divisor 2E+T'. This justifies seeking its
 quadratic representative d' from
 
-\[
+$$
 n d'=n'd\quad\text{in the homogeneous coordinate ring of C}.
-\]
+$$
 
 Script [`128_cm_frame_normalization_transfer.m`](../magma/128_cm_frame_normalization_transfer.m)
 forms the degree-four products using the rational Gröbner basis. Their
@@ -136,9 +136,9 @@ reads the saved pair and does not repeat the transfer solve. It verifies:
 Together with the already verified D72 divisor identity and the global
 ratio equality, this certifies the same full-precision relation
 
-\[
-\operatorname{div}(n'/d')=D17+15P32-2E.
-\]
+$$
+\mathrm{div}(n'/d')=D17+15P32-2E.
+$$
 
 The negative control adds 31^7 to the denominator's X1^2 coefficient.
 It preserves every digit modulo 31^7 and the exact numerator conditions,

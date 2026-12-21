@@ -9,9 +9,9 @@ over a number field remain unreconstructed. The frozen input is the
 
 The verified pointed class correction gives the smaller equation
 
-\[
-\ell T^3-3A_2\ell T-R_4=0,\qquad \operatorname{wt}(T)=1,
-\]
+$$
+\ell T^3-3A_2\ell T-R_4=0,\qquad \mathrm{wt}(T)=1,
+$$
 
 with 45 quadratic and 105 quartic coefficients modulo 31^64. Both the
 internal 80P model and the K_X+2P output model pass independent saved-data
@@ -129,9 +129,9 @@ The matrix K is integral; the saved witness verifies B*K=D*I. Put
 S=max_j sum_i |K_ij| and H=floor((D-1)/S). For any lattice vector v=z*B
 with integral z, the relation v*K=D*z implies
 
-\[
- D|z_j|\leq \|v\|_\infty S.
-\]
+```math
+D|z_j|\leq \|v\|_\infty S.
+```
 
 If ||v||_infinity <= H, every integral z_j has absolute value less than
 one, so v=0. Thus **all** nonzero lattice vectors of height at most H

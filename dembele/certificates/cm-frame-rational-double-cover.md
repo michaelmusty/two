@@ -11,10 +11,10 @@ status statements below describe the D76 checkpoint.
 **Result:** on the certified genus-16 candidate C, we now have an exact
 equation over Q
 
-\[
+$$
 X_{\mathbf Q}:\quad w^2=n/d,
 \qquad H(n)=583,\quad H(d)=2935433.
-\]
+$$
 
 Here n and d are integral quadrics in the existing sixteen canonical
 coordinates, and H is their maximum absolute coefficient. The smooth
@@ -43,9 +43,9 @@ Write P=P32. The old half is L=O(E-7P), with deg E=16. D75 replaces
 this by L=O(E_new-B3), with deg B3=9 and deg E_new=18. Its exact
 numerator has
 
-\[
-\operatorname{div}(n)=B2+2B3+T,\qquad \deg T=24.
-\]
+$$
+\mathrm{div}(n)=B2+2B3+T,\qquad \deg T=24.
+$$
 
 Scripts [146](../pari/146_cm_frame_B3_moving_sections.py) and
 [147](../magma/147_cm_frame_B3_product_space.m) reuse the saved old
@@ -57,9 +57,9 @@ We avoid lifting the thirty-five points of G. Choose a second section
 h in the same space which is nonzero at every point of G modulo 31.
 The first saved basis section works. Then
 
-\[
-h q=g s,\qquad q,s\in H^0(2K),\qquad \operatorname{ord}_P(q)\ge7
-\]
+$$
+h q=g s,\qquad q,s\in H^0(2K),\qquad \mathrm{ord}_P(q)\ge7
+$$
 
 describes H0(2K-G-7P). Indeed, at G the section h is a unit, so the
 identity forces q to vanish there; the converse follows by dividing
@@ -71,9 +71,9 @@ and seven jets. Its rank is 87, giving three sections q1,q2,q3.
 Unit minors give exact solutions over Z/31^e. We then solve for all
 six products using
 
-\[
-n_{\rm old}g^2d_{ij}=n d_{\rm old}q_iq_j\quad(1\le i\le j\le3).
-\]
+$$
+n_{\mathrm{old}}g^2d_{ij}=n d_{\mathrm{old}}q_iq_j\quad(1\le i\le j\le3).
+$$
 
 Multiplication on the left has rank 45 in 225 degree-eight coordinates.
 The six denominator sections have rank **6**, even modulo 31. The
@@ -125,12 +125,14 @@ point on the quotient conic from a tangent two-jet. Splitting that
 conic and solving two linear syzygies gives six forms F0,D0,E0,A0,B0,C0.
 The following identities hold exactly on C:
 
-\[
+$$
 F0 A0=D0^2,\quad F0 B0=D0 E0,\quad F0 C0=E0^2,
-\]
-\[
+$$
+
+
+$$
 D0 B0=E0 A0,\quad D0 C0=E0 B0,\quad A0 C0=B0^2.
-\]
+$$
 
 Their coefficient rows span the entire six-dimensional relation space,
 and the coordinate transformation has rank six. These are the standard
@@ -156,9 +158,9 @@ Take the second small numerator r from D75's candidate list. It is
 nonzero everywhere on T modulo 31. For each of the six rational forms
 v above, an exact quadratic witness s_v satisfies
 
-\[
+$$
 r v=n s_v\quad\text{on }C.
-\]
+$$
 
 All coefficients are integral at 31. Thus every v vanishes on the
 rational residual T. The prior good model and marked divisors give
@@ -180,18 +182,18 @@ of F0,D0 after removing T. It is reduced of degree 18, disjoint from
 T and B2+2B3. Its doubled ideal has degree 36, and the verifier checks
 the full zero-scheme equality for d. Consequently
 
-\[
-\operatorname{div}(d)=T+2E_{\mathbf Q},\qquad
-\operatorname{div}(n/d)=B2+2B3-2E_{\mathbf Q}
-\]
+$$
+\mathrm{div}(d)=T+2E_{\mathbf Q},\qquad
+\mathrm{div}(n/d)=B2+2B3-2E_{\mathbf Q}
+$$
 
 over Q. In particular O(E_Q-B3) is a rational branch half on C.
 The odd divisor B2 is nonempty, so n/d is not a geometric square.
 The normalized double cover is connected and Riemann–Hurwitz gives
 
-\[
+$$
 2g(X)-2=2(2\cdot16-2)+18=78,\qquad g(X)=40.
-\]
+$$
 
 This is an equation for the function-field extension and its smooth
 normalization; the displayed equation at its common zeros is not
@@ -207,10 +209,10 @@ square modulo 31. No extra nonsquare multiplier is needed; the
 recorded twist multiplier is **1**. Hensel lifting the scalar square
 root supplies a section q_Q for which
 
-\[
-n_{\rm old}g^2d=n d_{\rm old}q_{\mathbf Q}^2
+$$
+n_{\mathrm{old}}g^2d=n d_{\mathrm{old}}q_{\mathbf Q}^2
 \quad\pmod{31^{128}}.
-\]
+$$
 
 Thus w_Q=w_old*g/q_Q gives the saved square-factor isomorphism at the
 stated precision. Script 155 checks this degree-eight identity

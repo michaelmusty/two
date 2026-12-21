@@ -37,10 +37,10 @@ monodromy calls for ramification index 2 above B2 and index 3 above B3.
 If a connected degree-three cover with precisely this ramification is
 constructed, Riemann–Hurwitz gives
 
-\[
+$$
 2g(Y)-2=3(2\cdot16-2)+18+2\cdot9=126,
 \qquad g(Y)=64.
-\]
+$$
 
 This only checks the predicted genus. Branch supports and local indices
 do not choose the global cover. The existing homomorphism from all the
@@ -132,9 +132,9 @@ Here is an exact finite-field test, followed by specialization to Q.
 On the smooth curve over F31, choose the first recovered linear form
 ell, which vanishes at B3 and nowhere on B2. Its square has divisor
 
-\[
-\operatorname{div}(\ell^2)=2B_3+E,\qquad \deg(E)=42.
-\]
+$$
+\mathrm{div}(\ell^2)=2B_3+E,\qquad \deg(E)=42.
+$$
 
 The squared ideal of B3 has projective length 18. A saturated colon
 ideal gives E; its intersection with the B2 ideal gives the disjoint
@@ -143,10 +143,10 @@ described in the [Magma sheaf documentation](https://docs.magma-maths.org/Algebr
 
 Multiplication by ell^2 identifies
 
-\[
+$$
 H^0(C,\mathcal O(2B_3-B_2))
 \simeq H^0(C,\mathcal O(2K-E-B_2)).
-\]
+$$
 
 Every section of 2K is represented by a quadric: the homogeneous
 coordinate ring has dimension 45 in degree two, equal to

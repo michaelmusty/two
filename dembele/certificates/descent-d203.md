@@ -30,7 +30,7 @@ irreducibility without using the Frobenius test at 31.
 
 The argument applies to every absolutely irreducible two-dimensional
 $p$-adic representation $V$ over $F$ unramified away from $p$,
-crystalline of weights $\{0,1\}$ at every place over $p$ in the
+crystalline of weights $`\{0,1\}`$ at every place over $p$ in the
 cyclotomic-positive convention, with determinant $\epsilon_p$.
 These are properties of the companions constructed in D201.
 
@@ -58,7 +58,7 @@ $p$-divisible group, and pass to the required subquotients as in
 This also works for subquotients of the residual generic fiber.
 
 By [Raynaud, Corollary 3.4.4](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=31)
-the tame inertia characters in the semisimplification have base-$p$
+the tame inertia characters in the semisimplification have base-$`p`$
 digits 0 or 1. Here the absolute ramification index is one. Apply
 the corollary over the strict henselization to the simple inertia
 constituents over $\mathbf F_p$.
@@ -78,10 +78,12 @@ successive $p$-power maps on the residue field, up to that inversion.
 Across both places the eight embeddings are precisely the eight
 roots $b$ of the real cyclotomic octic modulo $p$. Applying global
 reciprocity to the totally positive unit $u^2$ requires
+
 $$
                \prod_{b\in J}(1+b)^2=1
                \quad\text{in }\mathbf F_{89^4}
 $$
+
 for the selected subset $J$. The [finite check](../pivot/theta/irreducible203.py)
 finds just the empty and full sets among all 256 subsets. The
 [second implementation](../pivot/theta/test_203.py) uses a primitive
@@ -114,14 +116,14 @@ extension of $\omega$ by 1.
 
 This extension splits at every $w\mid p$. To see this, work over a
 finite residue coefficient field and extract each $\mathbf F_p$
-coordinate of the class in $H^1(F_w,\overline{\mathbf F}_p(-1))$.
+coordinate of the class in $`H^1(F_w,\overline{\mathbf F}_p(-1))`$.
 Pull back to the prime-field line in the quotient and push out by
 a nonzero prime-field linear functional on the subline.
 Schematic closures and finite flat quotients give a finite flat
-extension of $\mu_p$ by the constant $\mathbf Z/p$ over
-$\mathcal O_{F_w}$. The end terms have precisely these models by
+extension of $`\mu_p`$ by the constant $`\mathbf Z/p`$ over
+$`\mathcal O_{F_w}`$. The end terms have precisely these models by
 [Raynaud, Theorem 3.3.3](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29)
-since $1<p-1$. The projection is a torsor under an étale group.
+since $1\lt p-1$. The projection is a torsor under an étale group.
 Over the geometric special fiber it is a disjoint union of $p$
 copies of $\mu_p$, since the base is strictly local. The identity
 component maps isomorphically to $\mu_p$. The connected part over
@@ -133,7 +135,7 @@ the extension class to $G_M$. It remains nonzero since
 $[M:F]=88$ is prime to $p$. The resulting additive homomorphism
 is unramified everywhere by local splitting at $p$ and absence of
 ramification outside $p$. Its image has conjugation action
-$\omega^{-1}$ under $\Delta=\operatorname{Gal}(M/F)$ by the ordering
+$\omega^{-1}$ under $\Delta=\mathrm{Gal}(M/F)$ by the ordering
 of the two characters. By class field theory this forces a nonzero
 $\omega^{-1}$ quotient of $\mathrm{Cl}(M)/p$ as a $\Delta$-module.
 We do not require the homomorphism to be equivariant for the other
@@ -152,12 +154,14 @@ $\sigma$ in the criterion.
 By [Stickelberger's theorem](https://sites.lsa.umich.edu/kartikp/wp-content/uploads/sites/1326/2024/07/L9.pdf#page=2)
 the following integral group-ring element annihilates the class
 group of $N$.
-$$
+
+```math
   (3-\sigma_3)\frac{1}{m}
     \sum_{\substack{1\le a<m\\(a,m)=1}}a\,\sigma_a^{-1}
    =\sum_{\substack{1\le a<m\\(a,m)=1}}
        \left\lfloor\frac{3a}{m}\right\rfloor\sigma_a^{-1}.
-$$
+```
+
 The identity follows by reindexing the second sum before division.
 The norm from $N$ surjects onto $\mathrm{Cl}(M)/p$, since extension
 of ideals followed by norm is multiplication by two. Hence the
@@ -169,9 +173,11 @@ On this quotient $\sigma_a^{-1}$ acts by $a X^{-j(a)}$, with the
 scalar reduced modulo 89. The inverse on the group element and the
 inverse in the character cancel. In $\mathbf F_{89}[X]/(X^8-1)$
 the projected element is
+
 $$
-       32+72X+20X^2+72X^3+72X^4+24X^5+16X^6+28X^7 .
+32+72X+20X^2+72X^3+72X^4+24X^5+16X^6+28X^7 .
 $$
+
 Its values at the eight roots $1,12,34,37,52,55,77,88$ are
 $69,70,21,86,17,26,23,33$. Thus the annihilator is a unit, so the
 quotient is zero. This contradicts section 2 and proves **absolute
@@ -196,7 +202,7 @@ If $r|_{G_M}$ were reducible, its invariant lines would be permuted
 by $G_F$. A unique line would contradict irreducibility and three or
 more would imply scalar action, impossible since $G_F/G_M$ is cyclic.
 Exactly two lines would be interchanged transitively. In their basis
-conjugation by $\operatorname{diag}(1,-1)$ realizes the twist by
+conjugation by $\mathrm{diag}(1,-1)$ realizes the twist by
 the sign of the permutation. This is a forbidden quadratic self-twist.
 Thus the restriction remains absolutely irreducible.
 
@@ -218,10 +224,12 @@ Frobenius traces $a_{\mathfrak l}$ of one of the systems in D201,
 for $\mathfrak l$ away from 2 and 89. These are algebraic integers
 in a number field by the local degree-one argument there and
 integrality of weight-two Hecke eigenvalues. Form the ideal
+
 $$
   I=(89,\ a_{\sigma\mathfrak l}-a_{\mathfrak l}\ \text{for all such }
    \mathfrak l)\ \subset A.
 $$
+
 The symmetry condition for some place of this system is exactly
 $A/I\ne0$. Indeed a maximal ideal containing $I$ lifts to a place
 of the coefficient field by integrality. Equality of the two

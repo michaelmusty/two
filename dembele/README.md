@@ -999,17 +999,17 @@ P6400 and D134 remain unfinished; bank/column-0/column-1 certified precision
 stays P800/P3200/P1600. Earlier active-session statements are historical.
 
 This directory contains the new computation aimed at constructing an explicit polynomial
-whose splitting field is Dembélé's nonsolvable extension of \(\mathbf Q\), ramified only at
-\(2\).
+whose splitting field is Dembélé's nonsolvable extension of $\mathbf Q$, ramified only at
+$2$.
 
 The initial, completed milestone was to reproduce the level-one,
-parallel-weight-two mod-\(2\) Hilbert Hecke module over
+parallel-weight-two mod-2 Hilbert Hecke module over
 
-\[
+$$
 F=\mathbf Q(\zeta_{32})^+
  =\mathbf Q(\beta),\qquad
 \beta^8-8\beta^6+20\beta^4-16\beta^2+2=0,
-\]
+$$
 
 recover its two nonzero eight-dimensional constituents, and determine exactly how they
 arise from the integral characteristic-zero Hecke algebra. Current work compares
@@ -1906,18 +1906,18 @@ and [the construction report](certificates/cm-pointed-maps.md).
 
 ## First checkpoints
 
-1. Certify the field \(F\), its \(C_8\)-action, and the ordered prime orbits above
-   \(2,31,97\).
+1. Certify the field $F$, its $C_8$-action, and the ordered prime orbits above
+   $2,31,97$.
 2. Using the pinned
    [`hilbertmodularforms`](https://github.com/edgarcosta/hilbertmodularforms) revision,
    reproduce the 58-dimensional raw Brandt module and 57-dimensional cuspidal module.
-3. Extract a saturated integral Hecke-stable lattice before reducing modulo \(2\).
+3. Extract a saturated integral Hecke-stable lattice before reducing modulo $2$.
 4. Match Dembélé's characteristic polynomials, eigenvalue tables, and Frobenius orders.
 5. Localize the integral Hecke algebra at the two residue-degree-eight maximal ideals and
    issue a definitive characteristic-zero lift report.
 
 The finite-field constructors in `hilbertmodularforms` deliberately reject parallel
-weight \(2\). Therefore the mod-\(2\) calculation must be derived from, and checked
+weight $2$. Therefore the mod-2 calculation must be derived from, and checked
 against, the integral raw Brandt module; reducing an arbitrary rational cusp basis is not
 a valid substitute.
 
@@ -2312,16 +2312,16 @@ failed fits, hypotheses and reproduction commands.
 ## Earlier completed milestones
 
 The first five checkpoints are complete. The characteristic-zero space decomposes with
-dimensions `[1, 2, 2, 4, 16, 32]`, and Dembélé's two mod-\(2\) systems are the reductions
+dimensions `[1, 2, 2, 4, 16, 32]`, and Dembélé's two mod-2 systems are the reductions
 of the unique 16-dimensional component at the two unramified residue-degree-8 primes above
-\(2\) in its Hecke field. The exact argument and defining polynomial are recorded in
+$2$ in its Hecke field. The exact argument and defining polynomial are recorded in
 `certificates/lift-report.md`.
 
 The Eisenstein back end for the Costa–Schiavone–Voight isogeny polynomial has passed a
-genus-4 control, and the characteristic-zero lift / residual match / \(C_8\)-equivariance
+genus-4 control, and the characteristic-zero lift / residual match / $C_8$-equivariance
 / (GRH) polarization gates are complete. An exhaustive audit of remaining constructive
-ideas — twisted-\(L\) periods, Shimura-curve periods, dense and sparse Frobenius–Hunter
-search, \(\Omega^+\)+RM sign recovery, classical mod-\(2\) forms, HMF/RieSrf hacks, and
+ideas — twisted-$`L`$ periods, Shimura-curve periods, dense and sparse Frobenius–Hunter
+search, $`\Omega^+`$+RM sign recovery, classical mod-2 forms, HMF/RieSrf hacks, and
 CSV without a new front end — is recorded in `certificates/idea-exhaustion.md`.
 Those experiments did not produce the required periods or torsion. That
 historical audit predates the current curve route summarized above; it
@@ -2365,5 +2365,5 @@ API timeout is also the remote process's CPU limit.
 - Expensive precomputation must have a manifest and checksum.
 - Numerical period calculations may discover a polynomial but cannot certify it.
 - The notation
-  \(\operatorname{SL}_2(\mathbf F_{256})^2\mathbin{\cdot}8\) in Dembélé's paper is not,
+  $`\mathrm{SL}_2(\mathbf F_{256})^2\mathbin{\cdot}8`$ in Dembélé's paper is not,
   without further work, a certificate that the group extension splits.

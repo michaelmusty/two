@@ -14,15 +14,15 @@ $$
  f(X)=s^{257}P(X/s),\qquad H=f f^\iota .
 $$
 
-The [integer polynomial $H$](../pivot/results/theta_d193/polynomial514.json)
+The [integer polynomial](../pivot/results/theta_d193/polynomial514.json) $H$
 is monic and irreducible of degree 514. Its splitting field $L$ over
 $\mathbf Q$ is nonsolvable and ramified at exactly one finite prime, 2.
 For a root $\theta$ of $H$,
 
 $$
- |\operatorname{disc}(\mathbf Q(\theta))|=2^{2913},
- \qquad \operatorname{rd}(\mathbf Q(\theta))=50.81967257\ldots,
- \qquad \operatorname{rd}(L)<2^{47/8}.
+ |\mathrm{disc}(\mathbf Q(\theta))|=2^{2913},
+ \qquad \mathrm{rd}(\mathbf Q(\theta))=50.81967257\ldots,
+ \qquad \mathrm{rd}(L)<2^{47/8}.
 $$
 
 The root field and the splitting field have different degrees. The
@@ -74,7 +74,7 @@ an element of order 17. A solvable such group would have a minimal
 normal subgroup acting regularly, cyclic of order 257. Its normalizer
 has order $257\cdot256$, prime to 17. Thus $G$ is nonsolvable.
 See also the [separate PARI check](production-d191.md#nonsolvability-of-the-saved-polynomial).
-Since $L=EE^\iota$, the subgroup $\operatorname{Gal}(L/K)$ surjects
+Since $L=EE^\iota$, the subgroup $\mathrm{Gal}(L/K)$ surjects
 onto $G$.
 
 ## 2. Exact certificate for the two determinants
@@ -83,7 +83,7 @@ Let $n=257$, $g=f'$. For $j=0,1$ form a square matrix with rows
 $X^i f$ for $i=n-2-j,\ldots,0$, then $X^i g$ for
 $i=n-1-j,\ldots,0$. Keep coefficients in descending order from
 $X^{2n-2-j}$ through $X^j$. Call its determinant $S_j$. Thus
-$D=S_0=\operatorname{Res}(f,g)=\operatorname{disc}(f)$ because
+$D=S_0=\mathrm{Res}(f,g)=\mathrm{disc}(f)$ because
 $n(n-1)/2$ is even. Write $J=S_1$.
 
 The [exact calculation](../pivot/results/theta_d193/discriminant.json)
@@ -108,11 +108,13 @@ $w(f_{n-i})\le 2^{407i}$ for each $i$. An entry from $g$ may
 acquire a multiplier at most 257. In each determinant term the sum
 of the indices $i$ is the sum of the leading degrees of the rows
 minus the sum of the column degrees. This is $n(n-1)-j(j+1)$.
-There are at most $513!$ terms, and $257\cdot513<2^{18}$.
+There are at most $513!$ terms, and $257\cdot513\lt2^{18}$.
 Consequently the absolute values of both integer coordinates of
 either determinant are strictly below $2^B$, where
 
-$$ B=407\cdot257\cdot256+18\cdot513=26\,786\,578. $$
+```math
+B=407\cdot257\cdot256+18\cdot513=26\,786\,578.
+```
 
 ### Two computations
 
@@ -132,7 +134,9 @@ The [second worker](../pivot/theta/verify193.c) uses FLINT's
 resultant and polynomial inverse instead. For $V=g^{-1}\bmod f$
 of degree less than $n$, the identity it checks is
 
-$$ J=D\,[X^{n-1}]V. $$
+```math
+J=D\,[X^{n-1}]V.
+```
 
 Indeed, the Sylvester matrix represents $(U,V)\mapsto Uf+Vg$
 in row coordinates. The complementary minor to $J$ in the inverse
@@ -145,7 +149,7 @@ identity gives the formula.
 This check starts afresh from the signed triples and the displayed
 factorization of $s$. It tests both embeddings at 454,656 different
 proved split primes in $(2^{59},2^{60})$, disjoint from the first
-set. Their product exceeds $2^{26\,824\,704}>2^{B+1}$. The
+set. Their product exceeds $`2^{26\,824\,704}\gt2^{B+1}`$. The
 [verification record](../pivot/results/theta_d193/independent.json)
 and the bound certify equality over $\mathbf Z[\pi]$. The second
 check also repeats the square and gcd tests. Only temporary files
@@ -172,14 +176,17 @@ prime does.
 
 ## 4. The two group possibilities
 
-Put $F=\mathbf Q(\zeta_{32})^+$ and $S=\mathrm{SL}_2(\mathbf F_{256})
-=\mathrm{PGL}_2(\mathbf F_{256})$. The group $G$ is primitive since
+Put $F=\mathbf Q(\zeta_{32})^+$ and $`S=\mathrm{SL}_2(\mathbf F_{256}) =\mathrm{PGL}_2(\mathbf F_{256})`$. The group $G$ is primitive since
 the degree is prime. The reduction at $(31,\pi-8)$ supplies a
 255-cycle with two fixed points. Apply
 [G. A. Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2),
 which uses the classification of finite simple groups. Either
 $G=A_{257}$ or
-$$ S\le G\le \mathrm{P\Gamma L}_2(\mathbf F_{256}) $$
+
+$$
+S\le G\le \mathrm{P\Gamma L}_2(\mathbf F_{256})
+$$
+
 in the natural permutation representation. In the latter case
 $G/S$ is cyclic of order dividing 8. The element at 3 has order
 20, so its square has order 10. Elements of $S$ have order 1, 2,
@@ -206,9 +213,11 @@ coordinates, and $-1,1+\pi$ realize all unit signatures together.
 Every ideal therefore has a totally positive generator. In the
 512-element unit group modulo 32 the following residues have trivial
 Artin symbol:
+
 $$
- 3+2\pi,\quad 7\pm3\pi,\quad 13\pm6\pi .
+3+2\pi,\quad 7\pm3\pi,\quad 13\pm6\pi .
 $$
+
 The first is a totally positive unit. The other four are totally
 positive generators of the primes just considered. The
 [enumeration](../pivot/theta/frobenius193.py) gives subgroup order 128,
@@ -232,11 +241,13 @@ The splitting fields $E,E^\iota$ differ. At the same prime above 31
 their Frobenius orders are 255 and 257 in opposite order. In the
 projective case both are simple Galois extensions of $F$ with group
 $S$. Their intersection is $F$, so
-$$
- 1\longrightarrow S^2\longrightarrow\operatorname{Gal}(L/\mathbf Q)
+
+```math
+ 1\longrightarrow S^2\longrightarrow\mathrm{Gal}(L/\mathbf Q)
  \longrightarrow C_8\longrightarrow1,\quad
  [L:\mathbf Q]=2\,251\,731\,094\,732\,800.
-$$
+```
+
 The quotient acts by interchanging the two factors for a generator,
 whose square acts through a field automorphism of order four on each
 factor. In detail, choose the generator so its square acts on the
@@ -260,8 +271,8 @@ $\min(2v_2(a),2v_2(b)+1)$. The lower Newton polygon of $f$ has
 vertices $(0,124),(1,80),(257,0)$. There is one root $r$ of valuation
 44 in $K_2$ and 256 roots of valuation $5/16$. Set $h=f/(X-r)$.
 The [local calculation](../pivot/theta/dyadic193.py) finds an
-approximation to $r$ with $v(f(r_{\rm approx}))\ge768$ and
-$v(f'(r_{\rm approx}))=80$, so Hensel's lemma gives $h$ modulo
+approximation to $r$ with $v(f(r_{\mathrm{approx}}))\ge768$ and
+$v(f'(r_{\mathrm{approx}}))=80$, so Hensel's lemma gives $h$ modulo
 $\pi^{688}$ by synthetic division.
 
 ### Computing a valuation basis
@@ -270,9 +281,11 @@ For any root $x$ of $h$, start with basis $1$ and trial polynomial
 $\phi=X$. At a stage with $m$ basis elements, each is monic in a
 different degree $0,\ldots,m-1$ and the valuations of their values at
 $x$ are distinct modulo 1. Expand
+
 $$
- h=\phi^{256/m}+\sum_{j<256/m} a_j\phi^j,\qquad \deg a_j<m.
+h=\phi^{256/m}+\sum_{j<256/m} a_j\phi^j,\qquad \deg a_j<m.
 $$
+
 The valuation of each $a_j(x)$ is the minimum in its basis
 expansion, since distinct fractional parts preclude cancellation.
 At every step the minimum $w$ of $v(a_j(x))/(256/m-j)$ is attained
@@ -305,7 +318,11 @@ exactly when every coefficient is integral, again by the distinct
 fractional parts. The sum of the floors is 21,441. Since
 $v(h(r))=80$, the local field discriminant exponent relative to
 $K_2$ is
-$$ 45184-2\cdot80-2\cdot21441=2142. $$
+
+$$
+45184-2\cdot80-2\cdot21441=2142.
+$$
+
 The linear factor contributes zero. The absolute discriminant
 exponent of the degree-514 field is $3\cdot257+2142=2913$, by the
 tower formula and $N_{K/\mathbf Q}((\pi))=2$.
@@ -322,14 +339,16 @@ integrality of every entry and retains 28 digits in $\pi$.
 
 The powers $1,t,\ldots,t^{255}$ form an invertible matrix over the
 residue ring. Solving for $t^{256}$ gives a
-[monic Eisenstein polynomial $Q$](../pivot/results/theta_d193/eisenstein.json)
+[monic Eisenstein polynomial](../pivot/results/theta_d193/eisenstein.json) $Q$
 to this precision. This proves total ramification independently of
 the slope search and gives a power integral basis for $T$. In the
-normalization $v_T(t)=1$, the valuation of the $j$th coefficient
+normalization $v_T(t)=1$, the valuation of the $`j`$th coefficient
 of $Q(t+X)$ for $j\ge1$ is
+
 $$
- \min_{k\ge j}\left(256v\left({k\choose j}Q_k\right)+k-j\right).
+\min_{k\ge j}\left(256v\left({k\choose j}Q_k\right)+k-j\right).
 $$
+
 The terms have distinct valuations modulo 256. Unknown terms have
 valuation at least $28\cdot256$, above the lower hull. The vertices
 are $(1,2142),(4,1848),(16,1440),(64,768),(256,0)$. This verifies
@@ -359,17 +378,21 @@ polynomial stays irreducible. Write $I$ for inertia and $H_0$ for
 the stabilizer of $t$ in $I$. With $z$ a uniformizer upstairs and
 $w$ its normalized valuation, write $i(g)=w(gz-z)$ and $i(1)=\infty$.
 For a subgroup $A$ put
+
 $$
- R_A(y)=|A|^{-1}\sum_{g\in A}\min(i(g),y).
+R_A(y)=|A|^{-1}\sum_{g\in A}\min(i(g),y).
 $$
+
 In particular $R_I(y)-1$ is the upper parameter corresponding to
 lower parameter $y-1$ for $y\ge1$.
 
 For a nonidentity coset $C=gH_0$, set $m_C=\max_{a\in C}i(a)$.
 Then
+
 $$
- \delta_C=v_T(gt-t)=|H_0|^{-1}\sum_{a\in C} i(a)=R_{H_0}(m_C).
+\delta_C=v_T(gt-t)=|H_0|^{-1}\sum_{a\in C} i(a)=R_{H_0}(m_C).
 $$
+
 For the first equality after the distance, evaluate the conjugate
 of the minimal polynomial of $z$ over the fixed field of $H_0$ at
 $z$. The product of the differences has valuation $\sum_{a\in C}i(a)$.
@@ -383,14 +406,18 @@ factor of $z$. Finally choose $g$ attaining the maximum. Then
 $i(gh)=\min(m_C,i(h))$ by the ultrametric inequality and maximality.
 
 Use $\delta_{H_0}=\infty$. The same calculation with a cutoff gives
+
 $$
- R_I(y)=\frac1{256}\sum_C \min(\delta_C,R_{H_0}(y)).
+R_I(y)=\frac1{256}\sum_C \min(\delta_C,R_{H_0}(y)).
 $$
+
 The cosets meeting the group at cutoff $y$ are exactly those with
 $\delta_C\ge R_{H_0}(y)$. Substituting the four finite distances
 therefore gives the four visible upper breaks over $K_2$,
 
-$$ 3,\quad 11/2,\quad 27/4,\quad 31/4. $$
+$$
+3,\quad 11/2,\quad 27/4,\quad 31/4.
+$$
 
 At each break the orbit of the chosen root under the filtration
 shrinks by a factor of four. The last break is the last of the full
@@ -403,7 +430,7 @@ upper break over $\mathbf Q_2$ is $2+(31/4-2)/2=39/8$.
 The different divided by the ramification index is strictly less
 than the largest break plus one, by the ramification group formula
 (or the weighted mean of slopes). This proves
-$\operatorname{rd}(L)<2^{47/8}$ unconditionally. It matches the
+$\mathrm{rd}(L)\lt2^{47/8}$ unconditionally. It matches the
 bound in [Dembélé, Proposition 4](https://arxiv.org/pdf/0811.4379#page=5).
 The later [local calculation](local-d197.md) gives equality in
 Serre's sharper bound using the group determination.
@@ -434,7 +461,7 @@ full additive group of $\mathbf F_{256}$.
 
 The multiplier image of the decomposition group over $F_2$ has
 order dividing 3. A lift in inertia over $K_2$ of a generator of
-$\operatorname{Gal}(F_2/K_2)$ acts on multipliers by fourth powering
+$\mathrm{Gal}(F_2/K_2)$ acts on multipliers by fourth powering
 after choosing the generator appropriately. Conjugation by inertia
 acts trivially on the unramified quotient. This gives $a^4=a$ for
 every multiplier $a$.

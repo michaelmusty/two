@@ -3,16 +3,18 @@
 20 December 2026. D206. Keep the notation and the type of
 [D205](switch-d205.md#1-the-new-target). Write $v$ for the unique
 dyadic prime of $F=\mathbf Q(\zeta_{32})^+$, and
-$\Gamma=\operatorname{Gal}(F/\mathbf Q)$. Use arithmetic Frobenius.
+$\Gamma=\mathrm{Gal}(F/\mathbf Q)$. Use arithmetic Frobenius.
 
 **Result on the modular side.** In the degree-48 orbit of parallel
 weight two, level $v^2$ and trivial central character, let $a$ be
 the eigenvalue at the chosen prime over 31. At the distinguished
 prime $\mathfrak P$ above 3 with $v_3(a+1)=1/8$ the system satisfies
+
 $$
             a_{\mathfrak q}\equiv 1+\mathrm N\mathfrak q
                    \pmod{\mathfrak P}\qquad(\mathfrak q\nmid6).
 $$
+
 Here $v_3(3)=1$. This is a congruence for **all** good traces. The
 maximal order has residue field $\mathbf F_9$ there, while the good
 traces generate just $\mathbf F_3$ after reduction. The congruence
@@ -49,9 +51,11 @@ this edge. Indeed the other slopes of $h(X-1)$ are $0$ and $-1/2$.
 The first corresponds to factors of $h$ modulo 3 other than $X+1$,
 all of degree at least four. On the second divide $h(a)=0$ by
 $3^{10}$ and reduce. For $y=(a+1)^2/3$ this gives
+
 $$
-               (y^4+2y^3+y^2+y+2)^2=0,
+(y^4+2y^3+y^2+y+2)^2=0,
 $$
+
 with the quartic irreducible modulo 3.
 
 If $f=1$, there are at most two conjugate places, so the relative
@@ -80,7 +84,7 @@ At 3 the extension is finite flat. Indeed $F/\mathbf Q$ is unramified
 there and $r$ comes from a crystalline weight-two representation
 over $F$. After passage to an unramified completion the finite flat
 model of the residual representation is unique since the absolute
-ramification index is $1<3-1$. Thus the descent isomorphisms of
+ramification index is $1\lt3-1$. Thus the descent isomorphisms of
 the generic fiber extend uniquely and satisfy the cocycle condition.
 Descend along the finite étale extension of valuation rings. This
 uses [Raynaud's uniqueness theorem](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29)
@@ -132,28 +136,34 @@ quadratic factors of $t^4+1$ modulo 3 are interchanged by inversion,
 and the inverse character is allowed in section 2.
 
 The characteristic polynomial of $T_{31}$ on $S_2(32,\chi)$ is
+
 $$
-       g(X)=X^3+(4t^3-4t-4)X^2-8X-64t^3+64t+96.
+g(X)=X^3+(4t^3-4t-4)X^2-8X-64t^3+64t+96.
 $$
+
 At $-1$ the value is divisible by three and the derivative reduces
 to $8(t-t^3)\ne0$. There is exactly one eigenline with that trace
 in the reduction of the integral Fourier expansion lattice.
 
-To identify the eigenline use the [weight-two Eisenstein series
-on $\Gamma_1(32)$](https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf#page=100)
+To identify the eigenline use the [weight-two Eisenstein series](https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf#page=100)
+on $\Gamma_1(32)$
+
 $$
  G(q)=-B_{2,\chi}/4+
         \sum_{n\ge1}\left(\sum_{d\mid n}d\chi(d)\right)q^n .
 $$
+
 The constant term is $(-5t^3-t^2-3t-7)/2$, which vanishes at
 the chosen prime. The series has eigenvalue $1+l\chi(l)$ at
 each prime $l\nmid 32$. In particular its value at 31 is 32.
 
 In the cusp space take the three forms whose coefficients at
 $q,q^2,q^3$ form the identity matrix. Their sum $f$ satisfies
+
 $$
-            f\equiv G \quad\text{through }q^{128}
+f\equiv G \quad\text{through }q^{128}
 $$
+
 at the chosen prime. The index of $\Gamma_1(32)$ in
 $\mathrm{SL}_2(\mathbf Z)$ is 768, so $2\cdot768/12=128$ suffices
 by [Sturm's theorem](https://www.wstein.org/msri06/refs/stein-book-on-modular-forms.pdf#page=182).
@@ -183,26 +193,32 @@ It follows that the original $r$ is reducible. The unit argument
 of [D205, section 3](switch-d205.md#reducible-case) gives
 $r=1\oplus\omega|_{G_F}$, proving the announced congruence.
 At the chosen prime over 31,
+
 $$
-         v_3(a-32)=v_3((a+1)-33)=1/8,
+v_3(a-32)=v_3((a+1)-33)=1/8,
 $$
+
 so the congruence ideal in the local maximal order is exactly
 $\mathfrak P\mathcal O_{E,\mathfrak P}$.
 
 ## 4. A single ideal on the polynomial side
 
 For any lift $R$ of the type in D205 let
+
 $$
  A_R=\mathbf Z[a_{\mathfrak q}:\mathfrak q\nmid 6],
  \qquad
  J_R=(3,\ a_{\mathfrak q}-1-\mathrm N\mathfrak q:
                    \mathfrak q\nmid 6)\subset A_R.
 $$
+
 Then
+
 $$
  L=D\quad\Longleftrightarrow\quad
  \text{there is such an }R\text{ with }A_R/J_R\ne0.
 $$
+
 Indeed a nonzero quotient must equal $\mathbf F_3$ since all the
 algebra generators reduce to rational integers. Its maximal ideal
 lifts to a place of the trace field by integrality. Conversely a

@@ -112,7 +112,7 @@ for this run.
 ## Recognition and scaling
 
 Use the embedding of $\sqrt2$ congruent to 283 modulo 673 and the
-scale $D$ derived in D188. For each degree-$k$ entry $v$, seek
+scale $D$ derived in D188. For each degree-$`k`$ entry $v$, seek
 $x,y\in\mathbf Z$ with $D^k v=x+y\sqrt2$ locally. For $k\ge3$ also
 try $(2^{24}D)^k$ when the first attempt fails. Cancel redundant
 factors of two in the second test. The [recognition code](../pivot/theta/recognize191.py)
@@ -125,12 +125,14 @@ search.
 If every entry passes, let $e$ be the least common per-factor dyadic
 exponent that clears the recovered extra denominators, and put
 $S=2^eD$. Column degrees are $d_i=0,1,2,\ldots,2$. For
-$A=\operatorname{diag}(S^{d_i})$ the recovered pair is
+$A=\mathrm{diag}(S^{d_i})$ the recovered pair is
 $B'=ABA$, $C'=SACA$. Then
+
 $$
  H(X)=\det(XB'-C'),\qquad
  P(X)=\frac{H(SX)}{S^{257}\det B'}.
 $$
+
 A miss saves counts and example indices by degree and blocks extraction.
 
 ## Computing the determinant exactly
@@ -138,16 +140,18 @@ A miss saves counts and example indices by degree and blocks extraction.
 For $u=a+b\sqrt2$ put $w(u)=|a|+2|b|$. This is subadditive and
 submultiplicative by expansion. Every coordinate of every coefficient
 of $H$ is bounded in absolute value by
+
 $$
- M=\prod_i\sum_j \left(w(B'_{ij})+w(C'_{ij})\right).
+M=\prod_i\sum_j \left(w(B'_{ij})+w(C'_{ij})\right).
 $$
+
 Indeed expanding the product of row sums includes all terms of the
 determinant expansion with positive weights.
 
-For each split prime $q>2^{58}$, evaluate both roots $r,-r$ of 2
+For each split prime $q\gt2^{58}$, evaluate both roots $r,-r$ of 2
 modulo $q$. Skip a prime when either specialized $B'$ is singular.
 The [FLINT worker](../pivot/theta/pencil191.c) computes
-$\det(B')\operatorname{charpoly}((B')^{-1}C')$ at each root and
+$\det(B')\mathrm{charpoly}((B')^{-1}C')$ at each root and
 recovers the two coordinates by a sum and difference. Substitution
 at both roots checks the conversion. [The Python driver](../pivot/theta/pencil191.py)
 combines distinct proved primes until their product exceeds $2M$.
@@ -161,7 +165,7 @@ coefficients.
 The [two controls](../pivot/results/theta_d191/controls.json) use the
 real D186 Harbater matrices and a constructed degree-257 example. In
 the latter $E=I+J$ with $J$ the all-ones matrix, $B=E^tE$ and
-$C=E^t\operatorname{diag}(3u_i)E$. The $u_i$ are explicit elements
+$C=E^t\mathrm{diag}(3u_i)E$. The $u_i$ are explicit elements
 of $\mathbf Z[\sqrt2]$. After undoing the factor 3 all 258 coefficients
 agree with direct multiplication in the quadratic field. Neither
 control supplies a high-precision moment of the project curve.

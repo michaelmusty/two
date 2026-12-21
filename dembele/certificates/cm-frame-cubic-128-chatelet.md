@@ -92,9 +92,9 @@ It preserves 304 and the same bounded, idempotent retry policy.
 
 The output equation retains the verified normalization
 
-\[
-\ell T^3-3A_2\ell T-R_4=0,\qquad \operatorname{wt}(T)=1.
-\]
+$$
+\ell T^3-3A_2\ell T-R_4=0,\qquad \mathrm{wt}(T)=1.
+$$
 
 Here `A2` has 45 quadratic coefficients in the fixed exact
 25-dimensional rational subspace, and `R4` has 105 quartic coefficients.

@@ -12,11 +12,11 @@ record the original D72 normalization and its height calibration.
 through every modulus 31²,...,31⁸. The final modulus is
 **852891037441**. An independent Magma calculation verifies
 
-\[
-\operatorname{div}(q_{\rm num}/q_{\rm den})
+$$
+\mathrm{div}(q_{\mathrm{num}}/q_{\mathrm{den}})
 =D_{17}+15P_{32}-2E,
 \qquad \deg E=16,
-\]
+$$
 
 on the smooth model over Z/31⁸. Thus `L=O(E-7P32)` remains a degree-nine
 half of `B2=D17+P32`. This is an exact calculation in finite rings,
@@ -105,10 +105,10 @@ this value condition.
 Finally enforce double vanishing. Write locally at a temporary point
 of E
 
-\[
-q_{\rm den}=0+b\,t+c\,t^2+\cdots,
+```math
+q_{\mathrm{den}}=0+b\,t+c\,t^2+\cdots,
 \qquad b\equiv0\pmod m,\quad c\not\equiv0\pmod{31}.
-\]
+```
 
 Moving the parameter by `m*delta`, with
 `delta=-(b/m)/(2c)` in the residue field, kills the derivative modulo

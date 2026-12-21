@@ -10,10 +10,12 @@ Label the 257 roots at 673 as in [D194](cross-ratios-d194.md#2-a-prediction-from
 Use the projective representatives $e_i$ and cubic character $\chi$
 of [D195](character-d195.md). By the identity of D196, all nonzero
 ratios of the form
+
 $$
  \frac{P_{iu}P_{jv}}{P_{iv}P_{ju}},
  \qquad P_{ij}=P(\alpha_i,\alpha_j)
 $$
+
 for distinct indices are then cube roots of unity. Reduction at
 $\sqrt2=283,\omega=255$ is injective on these three values.
 
@@ -22,15 +24,17 @@ pair polynomial $q$ from D195 at all pairs of labeled roots modulo 673.
 For clarity, let $W=(\alpha_i^j)$, $V=WJ^{-1}$, $U=(BJ)^{-1}$ and
 $R=B^{-1}$, with $J$ as in D195. The equality $B=V^t V$ holds in
 this residue field as checked by the D191 Gram computation. More
-generally the change of basis only needs $VFV^{-1}=\operatorname{diag}(\alpha_i)$,
+generally the change of basis only needs $VFV^{-1}=\mathrm{diag}(\alpha_i)$,
 $V e_0=\mathbf 1$ and $F^t B=BF$ for $F=4B^{-1}C$. These imply
-$V^{-t}BV^{-1}$ is invertible diagonal, say $\operatorname{diag}(\lambda_i)$.
+$V^{-t}BV^{-1}$ is invertible diagonal, say $\mathrm{diag}(\lambda_i)$.
 At a root
+
 $$
- G(\alpha_i)=d f'(\alpha_i)V^{-1}e_i^{\rm std}
+ G(\alpha_i)=d f'(\alpha_i)V^{-1}e_i^{\mathrm{std}}
           =d f'(\alpha_i)\lambda_i R V_i^t ,
 $$
-where $V_i$ is the $i$th row. As $WU=VR$, evaluating $UTU^t$ instead
+
+where $V_i$ is the $`i`$th row. As $WU=VR$, evaluating $UTU^t$ instead
 of $P$ changes the entries only by nonzero row and column factors,
 harmless in every displayed ratio. This also applies at the other
 good primes used below.
@@ -39,12 +43,15 @@ The [computation](../pivot/results/theta_d198/labels.json) checks all
 32,896 unordered off-diagonal entries are nonzero. Set
 $H_{ij}=q_{ij}/\chi(\det(e_i,e_j))$ there. For the 32,640 pairs avoiding
 0 it verifies
+
 $$
- H_{i0}H_{j0}H_{12}=H_{10}H_{20}H_{ij}.
+H_{i0}H_{j0}H_{12}=H_{10}H_{20}H_{ij}.
 $$
+
 This gives $H_{ij}=C b_i b_j$ everywhere off the diagonal, by taking
 $C=H_{12}/(H_{10}H_{20})$, $b_i=H_{i0}$ for $i\ne0$ and $b_0=1/C$.
 It follows that every ratio in characteristic zero equals
+
 $$
  \chi\left(
  \frac{\det(e_i,e_u)\det(e_j,e_v)}{\det(e_i,e_v)\det(e_j,e_u)}
@@ -54,8 +61,8 @@ $$
 ## 2. The full stabilizer of the colors
 
 The permutations preserving these ordered four-point values contain
-the standard $S=\mathrm{PGL}_2(256)$ and fourth powering. They cannot
-contain $A_{257}$ by the nontrivial ratio. Apply
+the standard $`S=\mathrm{PGL}_2(256)`$ and fourth powering. They cannot
+contain $`A_{257}`$ by the nontrivial ratio. Apply
 [Jones, Theorem 1.2(3)](https://arxiv.org/pdf/1209.5169#page=2)
 to this stabilizer. It is primitive and contains a 255-cycle with
 two fixed points. It lies in a conjugate of the semilinear group.
@@ -88,20 +95,22 @@ Use the primes of the [order survey](field-d193.md#1-the-two-polynomials)
 and the prescribed prime of $K$ from each generator as in
 [D194](cross-ratios-d194.md#1-comparing-orders-at-22-rational-primes).
 Let $d$ be the residue degree over that prime for the chosen prime
-of the real cyclotomic field. Frobenius to the $d$th power is in $S$.
+of the real cyclotomic field. The $`d`$th power of Frobenius is in $S$.
 At 7 its two orders are 3 and 2, forcing traces 1 and 0, respectively.
 In the other cases the order $n$ is 17, 51, 85, 255 or 257.
-Choose a degree-$n$ irreducible factor of $f$ over the prime field.
+Choose a degree-$`n`$ irreducible factor of $f$ over the prime field.
 All these $n$ are coprime to $d$. Let $x_j=x_0^{p^{dj}}$ be the
 conjugates of its root. On this ordered cycle evaluate the colors
+
 $$
  \frac{q(x_0,x_j)q(x_1,x_{j+1})}
       {q(x_0,x_{j+1})q(x_1,x_j)},\qquad 2\le j\le n-2 .
 $$
+
 The [trace calculation](../pivot/theta/traces198.py) uses
 $\mathbf F_p[\omega]/(\omega^2+\omega+1)$ in the sense of a formal
 quadratic algebra, retaining both coordinates also when it splits.
-Frobenius on the roots acts on the variable in the degree-$n$ factor,
+Frobenius on the roots acts on the variable in the degree-$`n`$ factor,
 leaving the formal coefficient fixed. The denominator pair is checked
 nonzero, and matching a power of $\omega$ by cross multiplication
 determines the color uniquely. A nonzero denominator in one field

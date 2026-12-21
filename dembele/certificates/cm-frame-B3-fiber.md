@@ -12,9 +12,9 @@ describe the D77 checkpoint.
 **Result:** the normalized fibre of the rational genus-40 cover X over
 the degree-nine point B3 is the field
 
-\[
+$$
 H=K(\sqrt{-3}),\qquad [K:\mathbf Q]=9,\quad [H:\mathbf Q]=18.
-\]
+$$
 
 Here K is exactly D70's nonic residue field. An explicit witness proves
 that the leading unit of the double-cover equation is **-3 times a
@@ -47,23 +47,23 @@ The coordinate t=X15/X16-a is a local parameter after extending the
 residue field to K=Q[a]/f. A nonsingular 14-by-14 Jacobian minor gives
 two exact coefficients for all sixteen coordinates:
 
-\[
+$$
 x_i(t)=p_i+v_i t+v_i^{(2)}t^2+O(t^3).
-\]
+$$
 
 All 91 curve quadrics vanish modulo t^3. For D76's fixed equation
 w^2=n/d, the computed expansions satisfy
 
-\[
+$$
 n(t)=n_2t^2+O(t^3),\qquad d(t)=d_0+O(t),\qquad n_2d_0\ne0.
-\]
+$$
 
 Consequently z=w/t is the regular unit coordinate on the normalized
 cover and its residue satisfies
 
-\[
+$$
 z^2=\alpha,\qquad \alpha=n_2/d_0\in K^*.
-\]
+$$
 
 Thus the normalized fibre is K[z]/(z^2-alpha). Since alpha is nonzero
 and the characteristic is zero, this is an étale K-algebra of rank
@@ -86,9 +86,9 @@ Only **c=-3** passes this necessary test.
 
 Magma's number-field square-root routine then returns s in K with
 
-\[
+$$
 \alpha=-3s^2.
-\]
+$$
 
 This identity is checked exactly, and later checked again without a
 square-root search. The software interface is documented under
@@ -115,16 +115,16 @@ Write ell/X16=lambda*t+mu*t^2+O(t^3), with lambda nonzero. The code
 exports lambda and mu and the coordinate jets after replacing t by
 the rational parameter ell/X16. The regular fibre coordinate
 
-\[
+$$
 W=w/(\ell/X16)
-\]
+$$
 
 has values
 
-\[
+```math
 W=\pm b\,r(a),\qquad r=s/\lambda,\qquad
 W^2=\beta=-3r^2.
-\]
+```
 
 This presents D+ and D- on the normalized local chart by the original
 B3 coordinates and W=+b*r(a) or W=-b*r(a). Over Q(b), each has degree
@@ -170,9 +170,9 @@ K_F=KF; its degree over F is nine because [K:Q]=9 and [F:Q]=8.
 The totally real field F does not contain sqrt(-3), and neither does
 its odd-degree extension K_F. A twist w^2=c*n/d, c in F*, has fibre
 
-\[
+$$
 K_F[z]/(z^2+3c).
-\]
+$$
 
 It contains the required quadratic field K_F(sqrt(-3)) exactly when
 c is a square in K_F. By the odd-degree norm argument, this is
@@ -195,19 +195,19 @@ small rank certificate. The sixteen coordinate values at B3 have
 rank nine; a saved nine-by-nine minor has determinant **17 modulo
 31**. Therefore h0_C(K_C-B3)=7, and Riemann–Roch gives
 
-\[
+$$
 h^0_C(B3)=9+1-16+7=1.
-\]
+$$
 
 Let L=O(E_Q-B3) be D76's branch half, of degree nine. D70's exact
 certificate h0_C(2B3-B2)=0 excludes L~B3. Thus the degree-zero
 bundle O(B3) tensor L^(-1) has no section. The double-cover
 eigenspace decomposition and projection formula give
 
-\[
+$$
 \pi_*O_X=O_C\oplus L^{-1},\qquad
 h^0_X(\pi^*B3)=h^0_C(B3)+h^0_C(B3-L)=1.
-\]
+$$
 
 The general eigensheaf description is recalled in
 [Alexeev–Pardini, §1.1, equation (1.1)](https://arxiv.org/pdf/1102.4184).
@@ -220,9 +220,9 @@ After extending constants, pi^*B3=D++D- and the two divisors are
 disjoint. A function with divisor D+-D- would be nonconstant and
 belong to H0_X(pi^*B3), contradicting its dimension one. Hence
 
-\[
-[D_+-D_-]\ne0\quad\text{in }\operatorname{Pic}^0(X_{\mathbf Q(\sqrt{-3})}).
-\]
+$$
+[D_+-D_-]\ne0\quad\text{in }\mathrm{Pic}^0(X_{\mathbf Q(\sqrt{-3})}).
+$$
 
 The rank minor and deductions are retained in
 [cm_frame_B3_branch_class.json](../data/computed/cm_frame_B3_branch_class.json).
@@ -264,9 +264,9 @@ are unchanged; no full backend regression or remote job was run.
 **Next:** over Q(sqrt(-3)), or F(sqrt(-3)) if necessary, put
 Delta=D+-D-. Seek a degree-zero divisor A and function h with
 
-\[
-\operatorname{div}(h)=\Delta+3A,\qquad 3[A]=-[\Delta].
-\]
+$$
+\mathrm{div}(h)=\Delta+3A,\qquad 3[A]=-[\Delta].
+$$
 
 Then v^3=h has the required local exponents 1 and -1. Start by
 representing the saved oriented divisors on X modulo 31 and testing

@@ -16,7 +16,7 @@ Tools: SageMath 10.6 (`sage -python`), PARI/GP 2.17, a C compiler with Sage's FL
 | --- | --- |
 | `r01_polys.py` | rebuilds $f$ and $H$ from the degree-257 file, checks hashes, integrality, weights and factor degrees |
 | `r02_export.py` | writes $f=A+\sqrt2B$ for PARI |
-| `r03_worker.gp`, `r03_run_chunk.sh` | residues of $\operatorname{disc}f$ and of the first subresultant at primes below $2^{63}$ |
+| `r03_worker.gp`, `r03_run_chunk.sh` | residues of $`\mathrm{disc}\,f`$ and of the first subresultant at primes below $2^{63}$ |
 | `r04_direct_det.gp` | the two Sylvester determinants computed directly at five primes |
 | `r07_crt.py` | CRT, comparison with the recorded hashes, square test, gcd of norms |
 | `r05_reduce.py`, `r06_cubic.gp` | own parser of the proof input; the cubic identity tested on all pairs of roots |
@@ -26,5 +26,5 @@ Tools: SageMath 10.6 (`sage -python`), PARI/GP 2.17, a C compiler with Sage's FL
 | `r10_bound.py` | height bound of D196, prime list, release hashes, receipts |
 | `r11_dyadic.py` | total ramification at 2, the exponents 2142 and 2913, the ramification polygon |
 | `r12_orders.gp` | Frobenius orders at the 22 survey primes |
-| `r13_traces.py` | trace classes of Frobenius from the cubic pairing, matched in $\mathrm{PGL}_2(\mathbf F_{256})$ |
+| `r13_traces.py` | trace classes of Frobenius from the cubic pairing, matched in $`\mathrm{PGL}_2(\mathbf F_{256})`$ |
 | `chat.py` | helper for Chatelet. It was not needed. Nothing in the review ran remotely. |

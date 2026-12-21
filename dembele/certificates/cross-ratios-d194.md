@@ -7,7 +7,7 @@ This note records the original alternatives. The later
 
 Let $K=\mathbf Q(\sqrt2)$ and $F=\mathbf Q(\zeta_{32})^+$.
 The remaining alternatives for the group of the degree-257 polynomial
-over $K$ are $\mathrm{PSL}_2(256)\rtimes C_4$ and $A_{257}$.
+over $K$ are $`\mathrm{PSL}_2(256)\rtimes C_4`$ and $`A_{257}`$.
 The experimental results below support the projective group and
 Dembélé's constituent b. Section 4 gives a sufficient condition for
 excluding $A_{257}$ and explains the missing step.
@@ -65,10 +65,12 @@ and take the ratio of the remaining coordinates. Reordering the
 four labels replaces this ratio $r$ by an element of its orbit
 under inversion and $r\mapsto1+r$. There are 43 unordered ratio
 classes, one of size two and 42 of size six. Write
-$$
+
+```math
  T_C=\sum_{\{a,b,c,d\}\,:\,\mathrm{class}(a,b,c,d)\in C}
  \alpha_a\alpha_b\alpha_c\alpha_d .
-$$
+```
+
 For the predicted action on these labels, the classes must be
 merged under fourth powering, giving 15 sums in $\mathcal O_K$.
 The full set of 43 unmerged classes only needs to be computed
@@ -135,9 +137,9 @@ cyclic rotation, using the least circular gap sequence. A set with
 a stabilizer of order three requires division of its trace by three.
 Write $w$ for a root of the large irreducible factor and $w_i$ for
 the successive conjugates, followed by any fixed roots. The
-calculation forms $\operatorname{Tr}(w w_i w_j w_k)$ using the
+calculation forms $\mathrm{Tr}(w w_i w_j w_k)$ using the
 matrix of power basis coordinates and the Hankel matrix of
-$\operatorname{Tr}(w w_i w^d)$. The matrix products and bin sums
+$\mathrm{Tr}(w w_i w^d)$. The matrix products and bin sums
 have nonnegative integer terms and stay below $2^{53}$ between
 modular reductions. The fourth coefficient checks the total again.
 [Tests](../pivot/theta/test_194.py) compare sample entries at both
@@ -172,9 +174,11 @@ $U(\sigma)=U$ for every permutation.
 
 Now take the alternating difference over independently swapping
 the entries of the four disjoint pairs
+
 $$
- (\infty,2),\qquad(0,3),\qquad(1,4),\qquad(52,5)
+(\infty,2),\qquad(0,3),\qquad(1,4),\qquad(52,5)
 $$
+
 in mask notation. A contributing monomial must contain exactly
 one member of each pair. Among the sixteen choices only
 $(\infty,0,1,52)$ belongs to the exceptional class, as checked by
@@ -212,7 +216,7 @@ Under the dichotomy of D193 the following criterion is exact.
 of degree 17 over some extension of $K$ of degree at most 4112.**
 
 To see this, take the images of $\mathbf P^1(\mathbf F_{16})$
-under $\mathrm{PGL}_2(\mathbf F_{256})$. Every triple of distinct
+under $`\mathrm{PGL}_2(\mathbf F_{256})`$. Every triple of distinct
 points lies on a unique such subline. Indeed the projective
 transformation normalizing the ordered triple to $\infty,0,1$ is
 unique, and triples on the standard subline can be normalized over
@@ -232,10 +236,12 @@ $\binom{257}{17}=152367009512925568575337200$. This proves the criterion.
 ### Testing a candidate generator
 
 With the proposed labeling from section 2, write
+
 $$
  b_D=\sum_{z\in D}\alpha_z,\qquad
  g(Y)=\prod_{D\ \mathrm{subline}}(Y-b_D).
 $$
+
 The [pilot calculation](../pivot/theta/sublines194.py) generates the
 272 sublines through infinity using affine lines over $\mathbf F_{16}$,
 then inverts and translates to obtain the rest. It checks the incidence
@@ -258,12 +264,12 @@ precisely when the cross ratio lies in $\mathbf F_{16}$.
 
 If $g$ is defined over $K$, its coefficients are integral. In either
 complex embedding, each coefficient is bounded by
-$(1+17\cdot 2^{408})^{4112}<2^{1698256}$. This also bounds the
+$(1+17\cdot 2^{408})^{4112}\lt2^{1698256}$. This also bounds the
 coordinates in the basis $1,\sqrt2$. A sufficient precision for
 **uniqueness** is 362,000 base-673 digits. For two distinct candidates
 with the same residue the norm of their difference would be a
 nonzero multiple of $673^{362000}$ with absolute value less than
-$2^{2\cdot1698256+4}<673^{362000}$.
+$2^{2\cdot1698256+4}\lt673^{362000}$.
 
 This is a conservative bound. The squarefree reduction allows
 lifting the roots directly from $f$ without a new geometric run.

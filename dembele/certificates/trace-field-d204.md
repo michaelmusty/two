@@ -3,7 +3,7 @@
 20 December 2026. D204. Keep the explicit splitting field $L$, the
 modular field $D$, $F=\mathbf Q(\zeta_{32})^+$, $K=\mathbf Q(\sqrt2)$,
 and the fixed simple representation $\bar r_L$ of
-[D201](modularity-d201.md). Put $\Gamma=\operatorname{Gal}(F/\mathbf Q)$.
+[D201](modularity-d201.md). Put $\Gamma=\mathrm{Gal}(F/\mathbf Q)$.
 This note gives an alternative to proving a congruence specifically
 at 89. It does **not** bound the trace field of the polynomial's
 lifts.
@@ -15,11 +15,13 @@ The existence argument there uses the December 2026 version of
 [Emerton, Gee, Pan and Zhu](https://arxiv.org/pdf/2606.25485v2#page=8).
 Write $a_{\mathfrak l}$ for the arithmetic Frobenius traces in the
 cyclotomic-positive convention. Form the two number fields
+
 $$
  E=\mathbf Q(a_{\mathfrak l}:\mathfrak l\text{ finite}),\qquad
  B=\mathbf Q\left(\sum_{\mathfrak l\mid l}a_{\mathfrak l}:
                    l\equiv 1,-1\bmod32,\ l\text{ prime}\right).
 $$
+
 Thus $B$ uses **sums over eight places**. It is the trace field
 of the rank-16 representation induced to $\mathbf Q$.
 Set $b=[B:\mathbf Q]$.
@@ -54,7 +56,7 @@ conjugations, as we now explain.
 The argument of [D201, section 3](modularity-d201.md#3-what-already-exists-on-the-polynomial-side)
 works for every odd residue characteristic in place of 89. It gives
 an absolutely irreducible companion unramified away from that
-characteristic, crystalline of weights $\{0,1\}$ above it, and with
+characteristic, crystalline of weights $`\{0,1\}`$ above it, and with
 cyclotomic determinant. At any finite place of $F$ one can take
 the fixed field of a local decomposition group in the potential
 modularity extension. This is a field of modularity and has a
@@ -77,9 +79,11 @@ on a trace of degree eight over $\mathbf F_2$ at 31. See
 
 Let $H$ be the subgroup of $\Gamma$ taking the system to a coefficient
 conjugate. For $s\in H$ the rule
+
 $$
-        a_{\mathfrak l}\longmapsto a_{s\mathfrak l}
+a_{\mathfrak l}\longmapsto a_{s\mathfrak l}
 $$
+
 gives an automorphism $\delta_s$ of $E$. The image field is $E$
 because the primes are permuted. The automorphisms are unique, and
 the preceding paragraph makes the action faithful.
@@ -129,9 +133,11 @@ Assume $b\le3$. Since $\alpha$ is real at all embeddings with
 $|\alpha|\le2\sqrt2$ and reduces to a primitive cube root, equality
 at an endpoint is impossible. Up to replacing $\alpha$ by its
 negative, the possible minimal polynomials in degree two are
+
 $$
- x^2-x-5,\quad x^2-x-3,\quad x^2-x-1,\quad x^2-3x+1.
+x^2-x-5,\quad x^2-x-3,\quad x^2-x-1,\quad x^2-3x+1.
 $$
+
 The complete cubic list is below. Here $r$ is the value of $\alpha$
 modulo 8 at the unique degree-one dyadic place of $B$. The last
 column gives a global unit taking value 3 or 5 modulo 8 there.
@@ -187,14 +193,16 @@ possibility that $p$ is small.
 
 If $r$ is reducible, a character constituent is given on inertia by
 a subset of the eight residue embeddings at the primes above $p$.
-Indeed $F$ is unramified at $p$, the weights are $\{0,1\}$, and
+Indeed $F$ is unramified at $p$, the weights are $`\{0,1\}`$, and
 [Raynaud, Corollary 3.4.4](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=31)
 applies exactly as in [D203, section 1](descent-d203.md#1-the-class-number-and-the-unit-test).
 With $u=1+\beta$, fix a prime above $p$ to identify those embeddings
 with the elements of $\Gamma$. For a subset $J$ put
+
 $$
-             c_J=\left(\prod_{s\in J}s(u)\right)^2-1.
+c_J=\left(\prod_{s\in J}s(u)\right)^2-1.
 $$
+
 By reciprocity $c_J$ vanishes at the chosen prime. Applying the
 same character to the squares of **all conjugates** of $u$ shows
 that $t(c_J)$ vanishes there for every $t\in\Gamma$, because $\Gamma$
@@ -214,7 +222,7 @@ existed, the associated $p$-divisible group and its dual would be
 connected, as in [D200, section 2](dyadic-equality-d200.md#2-an-obstruction-from-finite-flat-groups).
 The trivial residual constituent gives a finite flat subquotient
 with constant generic fiber of order $p$ after forgetting coefficients.
-Its unique model is étale since $1<p-1$, by Raynaud's Theorem 3.3.3.
+Its unique model is étale since $1\lt p-1$, by Raynaud's Theorem 3.3.3.
 This is impossible for such a connected group. The unramified
 quotient and the determinant give the required ordinary ordering.
 Apply [Dotto and Thorne, Corollary 1.2.2](https://arxiv.org/pdf/2610.41764#page=3)
@@ -222,10 +230,10 @@ to the dual. Its determinant is inverse cyclotomic, $F$ is abelian
 and unramified at $p\ge5$, and the characteristic-zero companion is
 irreducible. This already gives modularity. Alternatively apply
 [Skinner and Wiles, Theorem A](https://www.numdam.org/item/PMIHES_1999__89__5_0.pdf#page=71)
-in the positive convention. The character ratio is mod-$p$
+in the positive convention. The character ratio is mod-$`p`$
 cyclotomic, nontrivial locally at every $p$-adic place and odd,
 its splitting field is abelian over $\mathbf Q$, and the unramified
-quotient reducing to 1 has pro-$p$ image.
+quotient reducing to 1 has pro-$`p`$ image.
 
 If $r$ is irreducible, so is its restriction to $G_{F(\zeta_p)}$.
 Otherwise we get a nontrivial quadratic self-twist by the two-line
@@ -290,7 +298,7 @@ The [script](../pivot/theta/tracefield204.py) and
 finite checks.
 
 * Bound coefficients by elementary symmetric sums in numbers of
-  absolute value $<\sqrt8$. For cubics this gives bounds $8,24,22$
+  absolute value $\lt\sqrt8$. For cubics this gives bounds $8,24,22$
   after the leading term. The polynomial must be divisible modulo
   two by $x^2+x+1$. Check irreducibility, positive discriminant and
   the signs of all derivatives at $\pm\sqrt8$. For a polynomial

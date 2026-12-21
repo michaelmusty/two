@@ -18,15 +18,19 @@ disjoint over $K$ since $k/K$ is quadratic ramified above 3
 and $E/K$ is unramified there.
 
 Suppose $P(X,Y),b(X)$ are polynomials over $k$ satisfying
+
 $$
  (X-Y)\big(P(X,Y)^3-b(X)b(Y)\big)=0
- \quad\bmod\big(f(X),f(Y)\big).                     \tag{1}
+ \quad\bmod\big(f(X),f(Y)\big).\qquad (1)
 $$
+
 For four distinct roots $x,y,u,v$ with the following four values
 nonzero, form
+
 $$
-                R(x,y,u,v)=\frac{P(x,u)P(y,v)}{P(x,v)P(y,u)} .
+R(x,y,u,v)=\frac{P(x,u)P(y,v)}{P(x,v)P(y,u)} .
 $$
+
 Equation (1) implies $R^3=1$. In particular $R\in k$. If the group
 of $f$ over $K$ were $A_{257}$, an automorphism over $k$ would
 interchange $x,y$ while fixing $u,v$, using a second transposition
@@ -44,14 +48,16 @@ values therefore remain nonzero and the ratio differs from 1 in
 characteristic zero.
 
 With (1) certified, D193 gives
+
 $$
- \operatorname{Gal}(E/K)=\mathrm{PSL}_2(256)\rtimes C_4,\qquad
- \operatorname{Gal}(L/\mathbf Q)=
+ \mathrm{Gal}(E/K)=\mathrm{PSL}_2(256)\rtimes C_4,\qquad
+ \mathrm{Gal}(L/\mathbf Q)=
        \mathrm{SL}_2(256)^2\rtimes C_8 .
 $$
+
 Here $C_4$ acts by fourth powering. A generator of $C_8$ exchanges
 the two factors, applying this field automorphism on return. The
-order over $\mathbf Q$ is $2\,251\,731\,094\,732\,800$.
+order over $\mathbf Q$ is $`2\,251\,731\,094\,732\,800`$.
 This is the group in [Dembélé, Theorem 2 and Corollary 3](https://arxiv.org/pdf/0811.4379#page=3).
 Identification of the fields is a separate question.
 
@@ -61,11 +67,16 @@ Put $n=257$. The data are $f$, two symmetric $n$ by $n$ matrices
 $B,C$ over $\mathbf Z[\sqrt2]$, a vector $c$ of length $n$ and a
 symmetric matrix $T$ over $\mathbf Z[\sqrt2,\omega]$. With $e_0$
 the first standard column define
-$$
- d=\det B,\qquad G(X)=\operatorname{adj}(XB-4C)B e_0,\qquad
- P(X,Y)=G(X)^t T G(Y),\qquad
- b(X)=d^2 f'(X)^2 G(X)^t c .
-$$
+
+```math
+\begin{aligned}
+d &= \det B, \\[0pt]
+G(X) &= \mathrm{adj}(XB-4C)B e_0, \\[0pt]
+P(X,Y) &= G(X)^t T G(Y), \\[0pt]
+b(X) &= d^2 f'(X)^2 G(X)^t c .
+\end{aligned}
+```
+
 These formulas suffice as definitions for the proof. In particular
 there is no assumption that the entries of $c,T$ represent geometric
 quantities. [D195](character-d195.md) explains how they were found.
@@ -85,38 +96,46 @@ also gives $\det B=46$ at the chosen prime over 673.
 ## 3. Deterministic bound
 
 Use the submultiplicative coordinate weight
+
 $$
   w(a+b\sqrt2+u\omega+v\sqrt2\omega)
      =|a|+2|b|+2|u|+4|v|.
 $$
+
 Indeed the two relations have right-hand weights at most the squares
 of the generator weights. For polynomials sum the weights of the
 terms, giving each $X$ or $Y$ weight $M=2^{408}$. The coefficient
 bounds $w(f_{n-j})\le 2^{407j}$ imply
-$\sum_{i<n}w(f_i)M^i<M^n$ by a geometric series. Hence taking
+$\sum_{i\lt n}w(f_i)M^i\lt M^n$ by a geometric series. Hence taking
 remainders by the monic polynomial $f$ in either variable cannot
 increase this norm.
 
 Let
+
 $$
  H=\prod_i\left(M w(B_{i0})+
         \sum_j(M w(B_{ij})+4w(C_{ij}))\right).
 $$
+
 Expanding along permutations gives $w(d)\le D=\lfloor H/M^n\rfloor$.
 By Cramer's rule $G_j$ is the determinant with column $j$ replaced by
 $B e_0$. Multiplying that column by $M$ gives the extra term included
 in the row bound. Thus $\sum_j w(G_j)\le A=n\lfloor H/M\rfloor$.
 With $W=\sum_{i=1}^n i w(f_i)M^{i-1}$ put
+
 $$
  U=A^2\max_{i,j}w(T_{ij}),\qquad
  V=D^2 W^2 A\max_i w(c_i).
 $$
+
 Both the [calculation](../pivot/results/theta_d196/bound.json)
 and the audit give
+
 $$
  w(P)\le U,\qquad w(b)\le V,\qquad
  2M(U^3+V^2)<2^{3129216}.
 $$
+
 This last bound applies to every integer coordinate of every
 coefficient after reduction in (1). The [52,160 distinct proved primes](../pivot/results/theta_d196/primes.txt)
 are each greater than $2^{60}$ and congruent to 1 modulo 3072. Their
@@ -130,7 +149,7 @@ product then forces each coordinate to be zero.
 
 The [worker](../pivot/theta/cubic196.c) inverts $B$ locally by solving
 $BF=4C$ and uses the coefficient vectors of
-$g(X)=\operatorname{adj}(XI-F)e_0$. Starting with $g_{256}=e_0$,
+$g(X)=\mathrm{adj}(XI-F)e_0$. Starting with $g_{256}=e_0$,
 use $g_{j-1}=F g_j+f_j e_0$ and check $F g_0+f_0 e_0=0$.
 The 257 vectors are checked to be independent. This proves that
 $F$ is cyclic with characteristic polynomial $f$ and that the
@@ -142,16 +161,18 @@ in the definition of $b$.
 ### A coefficient pairing
 
 Over the residue field put
-$\ell(h)=[X^{256}]\, (h\bmod f)$. The pairing $(a,b)\mapsto\ell(ab)$
+$`\ell(h)=[X^{256}]\, (h\bmod f)`$. The pairing $(a,b)\mapsto\ell(ab)$
 is nondegenerate. A nonzero reduced polynomial of degree $j$ pairs
 nontrivially with $X^{256-j}$. The tensor of the two pairings is
 therefore nondegenerate as well. On the polynomial
 $Z=P^3-b(X)b(Y)$ after canceling the common factor form
+
 $$
- H_{ij}=(\ell\otimes\ell)(X^iY^j Z),\qquad 0\le i,j<257 .
+H_{ij}=(\ell\otimes\ell)(X^iY^j Z),\qquad 0\le i,j<257 .
 $$
+
 Extending either index to 257 by the monic relation for $f$,
-the program checks $H_{i+1,j}=H_{i,j+1}$ for every $0\le i,j<257$.
+the program checks $H_{i+1,j}=H_{i,j+1}$ for every $0\le i,j\lt257$.
 By nondegeneracy this is exactly (1).
 
 ### Computing the pairing without constructing the large cube

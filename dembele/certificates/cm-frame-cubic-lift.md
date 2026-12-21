@@ -7,9 +7,9 @@ Date: 2026-09-22. Decision D81. This continues the
 are now computed and independently verified modulo 31^2=961. Its equation
 is still
 
-\[
- Q_4T^3-3A_4Q_4T-P_{10}=0,\qquad \operatorname{weight}(T)=2.
-\]
+$$
+Q_4T^3-3A_4Q_4T-P_{10}=0,\qquad \mathrm{weight}(T)=2.
+$$
 
 The three coefficient arrays have lengths 105,105,285, and reduce
 coefficient by coefficient to [D79's equation](cm-frame-cubic-cover.md).
@@ -17,10 +17,10 @@ They are stored in [the lift data](../data/computed/cm_frame_cubic_lift.json)
 and [Magma input](../data/computed/cm_frame_cubic_lift.m).
 The lifted norm scalar is **58**, reducing to 27 modulo 31:
 
-\[
+$$
  u\tau(u)=58f^3q\tau(q),\qquad
  h=58u/q,\quad a=58f,\quad h\tau(h)=a^3.
-\]
+$$
 
 This is a finite-precision lift on the candidate base. A cubic over a
 number field, arithmetic identification, and the final field polynomial
@@ -51,9 +51,9 @@ unit curve Jacobian minors and the equation w^2*d=n. The first 640
 evaluation points retain the D78 order. Frobenius and the involution
 are transported explicitly. The coefficient ring is
 
-\[
- R'=(\mathbf Z/961)[b]/(b^2+29b+3),\qquad \sigma(b)=-29-b.
-\]
+$$
+R'=(\mathbf Z/961)[b]/(b^2+29b+3),\qquad \sigma(b)=-29-b.
+$$
 
 The old field operation x->x^31 must not be used for Frobenius on this
 ring. Branch evaluations come from the exact nonic coordinates and
@@ -89,16 +89,16 @@ with nilpotents.
 
 The verified annihilator from D78 is
 
-\[
- N=166933354526876540906714422708263478=3c+1.
-\]
+$$
+N=166933354526876540906714422708263478=3c+1.
+$$
 
 The square-zero reduction kernel is killed by 31. Thus, for the actual
 lifted branch class Delta2, the scalar
 
-\[
- c_2=31c+10=1724977996777724256036049034652055939
-\]
+$$
+c_2=31c+10=1724977996777724256036049034652055939
+$$
 
 gives A2=c2*Delta2 with 3A2=-Delta2. This deduction uses an annihilator
 of one class, not a Jacobian or Prym order.
@@ -134,10 +134,10 @@ construction. Its row-reduced section module reduces to the saved one.
 
 The lifted functions satisfy
 
-\[
- \operatorname{div}(u)=3E_R+B-4D_0,\qquad
- \operatorname{div}(f)=E_R+\tau(E_R)-2D_0,\qquad \tau(f)=f.
-\]
+$$
+ \mathrm{div}(u)=3E_R+B-4D_0,\qquad
+ \mathrm{div}(f)=E_R+\tau(E_R)-2D_0,\qquad \tau(f)=f.
+$$
 
 Normalize the first unit coefficient of u and f to one. Their coefficient
 vectors, q, and the norm scalar reduce to their D79 values. Recover A4,

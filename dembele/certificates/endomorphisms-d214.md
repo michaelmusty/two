@@ -1,7 +1,7 @@
 # Geometric simplicity and total reality for the explicit quotient
 
 20 December 2026. D214. Proof draft. Let $B=J_Y/\pi^*J_C$,
-$F=\mathbf Q(\zeta_{32})^+$ and $R=\operatorname{End}^0_{\overline{\mathbf Q}}B$.
+$F=\mathbf Q(\zeta_{32})^+$ and $R=\mathrm{End}^0_{\overline{\mathbf Q}}B$.
 
 **Theorem under the cited inputs.** The 48-dimensional $B$ is
 geometrically simple. The algebra $R$ is a totally real number field
@@ -29,15 +29,17 @@ lengths 16 and 32 by Hensel lifting. The remaining roots are
 Suppose two distinct roots have quotient of order $j$. Adjoining
 the roots successively shows $\varphi(j)\le96\cdot95$. Each
 prime power $q^a\mid j$ is at most $2\varphi(q^a)\le18240$,
-so $j$ divides $N=\operatorname{lcm}(1,\ldots,18240)$. It
+so $j$ divides $N=\mathrm{lcm}(1,\ldots,18240)$. It
 suffices to test collisions of unit roots. The two valuations
 stay different, and a collision for the nonunits gives one for
 the units. All unit reductions belong to $\mathbf F_{31^{32}}$.
 The $N$-th power and the $n$-th power have the same kernel there
 on nonzero elements, for
+
 $$
-           n=\gcd(N,31^{32}-1)=109555559541242880 .
+n=\gcd(N,31^{32}-1)=109555559541242880 .
 $$
+
 In $\mathbf F_{31}[X]/h_{31}$ set $y=X^n$. The coordinate
 matrix of $1,y,\ldots,y^{47}$ has rank 48 by the
 [calculation](../pivot/theta/endo214.py) and
@@ -104,14 +106,14 @@ Put $m=48/r$.
 ## 3. A determinant restriction in any degree
 
 Fix a polarization over $\mathbf Q$ and denote its Rosati
-involution on $R$ by $*$. By
+involution on $R$ by $`*`$. By
 [positivity of Rosati](https://www.jmilne.org/math/CourseNotes/AV110.pdf#page=55)
-this field is totally real with $*=1$ or CM with $*$ complex
-conjugation. Indeed on $R\otimes\mathbf R$ positivity of
-$\operatorname{Tr}(xx^*)$ excludes exchanging two factors
+this field is totally real with $`*=1`$ or CM with $`*`$ complex
+conjugation. Indeed on $`R\otimes\mathbf R`$ positivity of
+$`\mathrm{Tr}(xx^*)`$ excludes exchanging two factors
 (test an idempotent) and forces conjugation on each complex
 factor (test $\sqrt{-1}$). If one real embedding exists then
-$*=1$ by its injectivity. Otherwise $*$ has totally real fixed
+$`*=1`$ by its injectivity. Otherwise $`*`$ has totally real fixed
 field of index two.
 
 Split $V_3 B$ by embeddings $i$ of $R$, over a sufficiently large
@@ -122,9 +124,11 @@ summands inside each $R$-block. So each block has $m$ dimensions
 of each Hodge type, at every pair of embeddings by algebraic
 de Rham comparison. Write $\epsilon_3$ for the cyclotomic
 character of weight one. Then
-$$
-                    \theta_i=\det V_i\,\epsilon_3^{-m}
-$$
+
+```math
+\theta_i=\det V_i\,\epsilon_3^{-m}
+```
+
 has finite 2-power order. Here are the details needed from
 [D209, sections 2–3](prym-d209.md#3-eliminating-determinant-twists).
 The character is even by the Betti calculation. It is unramified
@@ -160,21 +164,23 @@ label thus occurs on exactly $m$ unit roots. Let $A_i$ be their
 product. The polarization pairs the $i$ block with the
 $i\circ *$ block and pairs reciprocal roots with product 31.
 Hence
+
 $$
            \det(\Phi\mid V_i)=31^m A_i/A_{i\circ *},
-           \qquad (A_i/A_{i\circ *})^b=1 .                 \tag{1}
+           \qquad (A_i/A_{i\circ *})^b=1 .\qquad (1)
 $$
+
 In this display the algebraic values are viewed at the chosen
 place over 31.
 
 ## 4. Ruling out CM
 
-If $*$ is nontrivial it acts freely on the labels, commuting with
+If $`*`$ is nontrivial it acts freely on the labels, commuting with
 local Galois. Every label is seen on the unit roots, so the labels
 are unramified and form either one orbit or two. In the first case
-$r\mid16$. In the second case the lengths are $16/m=r/3$ and
-$32/m=2r/3$ since each label occurs $m$ times. These lengths are
-unequal. Thus $*$ must preserve each orbit and act by a half-turn
+$`r\mid16`$. In the second case the lengths are $`16/m=r/3`$ and
+$`32/m=2r/3`$ since each label occurs $`m`$ times. These lengths are
+unequal. Thus $`*`$ must preserve each orbit and act by a half-turn
 on each. The eight possible even $r\mid48$ are covered below.
 
 For a cycle of length $d=16,32$, let $x$ be one reduced root,
@@ -182,9 +188,11 @@ and $s$ the length of its label orbit. The product of reduced
 roots in this cycle with the same label as $x$ is $x^e$ with
 $e=(31^d-1)/(31^s-1)$. The opposite label is shifted by $s/2$.
 Write
+
 $$
-                  z_d=x^{e(31^{s/2}-1)b}.
+z_d=x^{e(31^{s/2}-1)b}.
 $$
+
 These are the contributions to the inverse of the ratio in (1)
 raised to the indicated power. If there is one label orbit,
 $z_{16}$ and $z_{32}^{-1}$ must be conjugate for some alignment.

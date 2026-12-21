@@ -28,9 +28,11 @@ We use this prediction only to search for coefficients.
 
 The off-diagonal identity $q_{ij}^3=a_i a_j$ is automatic for these
 local values. The key is that
+
 $$
- \frac{q_{\infty,1}q_{0,156}}{q_{\infty,156}q_{0,1}}=\omega .
+\frac{q_{\infty,1}q_{0,156}}{q_{\infty,156}q_{0,1}}=\omega .
 $$
+
 A global equivariant pair of functions satisfying both properties
 excludes the alternating group by [D196, section 1](group-d196.md#1-the-group-test).
 This only requires functions on pairs of roots. The previous
@@ -61,9 +63,11 @@ Use the integral symmetric matrices $B,C$ of [D191](production-d191.md)
 with its own scaling $s/4$. Let $V$ have one row per root and columns
 the scaled quadratic functions, starting with 1 and $\alpha/4$.
 The proposed values give
+
 $$
- B=V^t V,\qquad 4C=V^t\operatorname{diag}(\alpha_i)V.
+B=V^t V,\qquad 4C=V^t\mathrm{diag}(\alpha_i)V.
 $$
+
 Let $F=4B^{-1}C$, $J=(e_0,Fe_0,\ldots,F^{256}e_0)$ with $e_0$ the
 first basis vector, and $W=(\alpha_i^j)_{i,j}$. Then $V=WJ^{-1}$.
 The [basis computation](../pivot/theta/basis195.py) recovers the exact

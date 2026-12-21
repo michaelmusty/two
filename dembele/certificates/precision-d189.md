@@ -97,10 +97,12 @@ The triple products have degree at most 48, so the calculation is exact.
 for each fixed line and 17 power-basis rows for each free orbit.
 Write $E$ for this $257\times257$ matrix. In the block corresponding
 to $a$ on a free orbit use
+
 $$
- T_{rs}=\operatorname{Tr}(x^{r+s}),\qquad
- T(a)_{rs}=\operatorname{Tr}(a x^{r+s}),\qquad 0\le r,s<17.
+ T_{rs}=\mathrm{Tr}(x^{r+s}),\qquad
+ T(a)_{rs}=\mathrm{Tr}(a x^{r+s}),\qquad 0\le r,s<17.
 $$
+
 A fixed line gives the one-dimensional blocks $1,a$. Thus $B=E^t T E$
 and $C=E^t T(a) E$ are precisely the sums of products over all 257
 lines. The calculation checks symmetry, rank, $C_{0j}=B_{1j}$,

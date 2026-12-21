@@ -31,9 +31,9 @@ hidden choice. The comparison supports retaining the present double cover.
 
 The cover being tested is the exact genus-40 curve
 
-\[
+$$
 X:\quad z^2=n/d\quad\text{over the genus-16 candidate }C,
-\]
+$$
 
 with odd branch divisor `B2 = D17 + P32`, of degree 18. This is the sign
 quotient of the proposed S3 closure. It is not the genus-64 cubic itself.
@@ -51,18 +51,18 @@ that order when recentering at the order-32 elliptic point.
 
 Let `w` be this disk coordinate, `r = 0.99991`, and
 
-\[
+$$
 v=(w/r)^{32},\qquad P(v)=H(v)M.
-\]
+$$
 
 Here `H` is the saved 16-column differential bank and `M` is its saved CM
 frame change. The common `w^31` factor in the pulled-back differentials
 cancels from the ratio of quadrics. Thus the candidate function pulls back
 numerically as
 
-\[
+$$
 U(v)=n(P(v))/d(P(v)),\qquad R(v)=U(v)/v.
-\]
+$$
 
 At the central branch point, `U` has a simple zero in the coarse parameter
 `v`. The initial value for continuation is `R(0)=n_1/d_0`, obtained from
@@ -75,17 +75,17 @@ Conditionally on the marked analytic identification, the other zeros and
 poles of `R` have even orders and its meromorphic square root is single
 valued on the disk. A square root of the pulled-back cover function is
 
-\[
+$$
 s(w)=(w/r)^{16}\sqrt{R((w/r)^{32})}.
-\]
+$$
 
 For a side generator `g`, the character is therefore computed as
 
-\[
+```math
 \chi_X(g)=
 (gw/w)^{16}\,
 \frac{\sqrt{R((gw/r)^{32})}}{\sqrt{R((w/r)^{32})}}.
-\]
+```
 
 We compare this with `sign(rho(g))`. There are 275 nonrotation generators
 and two pure rotations. The former use 550 endpoint paths. For the latter,
@@ -129,9 +129,9 @@ Scripts 315/316 accelerate interior evaluations by omitting only finite
 polynomial tails with a checked absolute ball bound. If the coefficient
 bound is `M = 10^8`, then both omitted value and derivative are bounded by
 
-\[
+```math
 \frac{Mn\,|v|^{L-1}}{1-|v|}.
-\]
+```
 
 The coefficient bound is checked, the tail bound is checked in ball
 arithmetic below `1e-65`, and the error is added to the computed balls.
@@ -209,9 +209,9 @@ by `c*n/d` changes the fibre square class from `-3` to `-3c`. The required
 cube roots of unity are present precisely when `c` is a square in `K_F`.
 For `s^2=c`, the norm identity gives
 
-\[
-c=(\operatorname{Norm}_{K_F/F}(s)/c^4)^2,
-\]
+$$
+c=(\mathrm{Norm}_{K_F/F}(s)/c^4)^2,
+$$
 
 so `c` was already a square in F. In particular, the apparently tempting
 `-3` twist, invisible at 31, is already excluded by D77's fibre condition.

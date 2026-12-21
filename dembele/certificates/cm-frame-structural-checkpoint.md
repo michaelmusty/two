@@ -21,9 +21,9 @@ has been constructed in D84.
 Let A be the D78 class, Delta=D+−D−, and tau the double-cover involution.
 If T is fixed by F31-Frobenius, satisfies 3T=0 and tau(T)=−T, then
 
-\[
+$$
 3(A+T)=-\Delta,\qquad \tau(A+T)=-(A+T).
-\]
+$$
 
 Conversely, the difference of two compatible thirds satisfies these
 conditions. Thus the ambiguity is the rational anti-invariant 3-torsion.

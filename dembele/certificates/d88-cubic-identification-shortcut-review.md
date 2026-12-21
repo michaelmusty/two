@@ -23,16 +23,16 @@ hypothesis.
 
 Put `F = Q(b)`, where
 
-\[
+$$
 b^8-8b^6+20b^4-16b^2+2=0,
 \qquad E=F(r),\quad r^2=-3.
-\]
+$$
 
 Use the prime
 
-\[
+$$
 \mathfrak l=(1+2b-4b^3+b^5),\qquad b\equiv27\pmod {31},
-\]
+$$
 
 and the place of `E` with `r ≡ 11 mod 31`. Its completion is `Q31`.
 This is the prime used by the saved Hecke bank, as specified in
@@ -76,24 +76,24 @@ the still-open first hypothesis.
 
 Let `k=F31`, `J=Jac(X_k)`, and
 
-\[
-P=\operatorname{im}(1-\tau:J\longrightarrow J).
-\]
+$$
+P=\mathrm{im}(1-\tau:J\longrightarrow J).
+$$
 
 This is the connected Prym abelian variety of dimension `40-16=24`.
 For 3-torsion there is no component-group ambiguity. If `3T=0` and
 `tau(T)=-T`, then
 
-\[
+$$
 T=(1-\tau)(2T),
-\]
+$$
 
 so `T` belongs to `P[3]`. Conversely `tau` acts as `-1` on `P`.
 The equality is defined over `k`, hence
 
-\[
+```math
 \{T\in J(k)[3]:\tau T=-T\}=P(k)[3].
-\]
+```
 
 The isogeny `Jac(C) x P -> Jac(X)` gives the quotient of their Weil
 polynomials, and therefore the quotient of their finite-field orders.
@@ -117,10 +117,10 @@ the same inputs as [script 172](../pari/172_cm_frame_cover_third.py).
 D84's two independent points generate a subgroup of order nine.
 Under the order bound it must be all of `P(k)[3]`. The nonempty set
 
-\[
+```math
 S(k)=\{A\in J(k):3A=-\Delta,\ \tau A=-A\},
 \qquad \Delta=[D_+-D_-],
-\]
+```
 
 is a torsor under this group: subtract two solutions, or add a torsion
 point to one solution. Thus the nine saved classes exhaust `S(k)`.
@@ -163,19 +163,19 @@ geometric points of each `D+` or `D-`.
 
 Choose a generator `rho` with `rho(v)=zeta3*v`. A reflection must act as
 
-\[
+$$
 \widetilde\tau(v)=a/v,
 \qquad a\in E(C)^*,\qquad h\tau(h)=a^3.
-\]
+$$
 
 Indeed conjugation inverts `rho`, and squaring the reflection forces
 `tau(a)=a`. The two branch exponents are therefore opposite. Invert
 the Kummer generator if necessary to choose them as `+1,-1`. Then
 
-\[
-\operatorname{div}(h)=D_+-D_-+3D_A,
-\qquad A=[D_A]\in\operatorname{Jac}(X)(E),
-\]
+$$
+\mathrm{div}(h)=D_+-D_-+3D_A,
+\qquad A=[D_A]\in\mathrm{Jac}(X)(E),
+$$
 
 with `3A=-Delta` and `tau(A)=-A`. The latter equality follows from
 the actual norm identity, not just from tripling the classes.
@@ -194,10 +194,10 @@ those factors is not justified. A small counterexample illustrates
 the issue: over `F31`, let `X=P1_x`, `C=P1_t`, `t=x^2`, and for
 `e_i in {1,-1}` put
 
-\[
+$$
 h_{\boldsymbol e}(x)=
 \prod_{i=1}^{3}\left(\frac{x-i}{x+i}\right)^{e_i}.
-\]
+$$
 
 The covers `v^3=h_e`, with reflection `(x,v)->(-x,1/v)`, have the same
 quadratic resolvent and branch supports. Exponent vectors differing
@@ -211,16 +211,16 @@ arbitrary branch orientations. Here the global irreducibility over
 Work over `k=F31`, which contains `mu3`. For a fixed oriented divisor
 and a fixed class `A`, two Kummer functions have the form
 
-\[
+```math
 h'=d\,g^3h,\qquad d\in k^*,\quad g\in k(X)^*.
-\]
+```
 
 Suppose both extend to `S3` covers with the given quadratic resolvent.
 Their norm identities give
 
-\[
+```math
 d^2=\left(\frac{a'}{a\,g\tau(g)}\right)^3.
-\]
+```
 
 The expression in parentheses belongs to `k(C)` and is algebraic over
 `k`, so it belongs to `k` because `C` is geometrically integral.
@@ -250,9 +250,9 @@ above over `Q31`.
 At the generic point of the special fibre, `tau` preserves the
 valuation. If `m=v31(h)`, the norm identity gives
 
-\[
+$$
 2m=3v_{31}(a).
-\]
+$$
 
 Thus `3` divides `m`; remove this vertical factor by a cube of 31.
 On the regular surface `X_R`, the resulting function has divisor
@@ -319,9 +319,9 @@ comparison with an independently specified global root.
 
 Finally, the constant `S3` action over `F` gives
 
-\[
-\sigma(A)=\frac{\sigma(r)}{r}\,A\qquad(\sigma\in\operatorname{Gal}(\overline F/F)).
-\]
+```math
+\sigma(A)=\frac{\sigma(r)}{r}\,A\qquad(\sigma\in\mathrm{Gal}(\overline F/F)).
+```
 
 To see this, use the eigenfunction for the rational deck generator
 `rho`. Galois elements fixing `zeta3` preserve its eigenline; those

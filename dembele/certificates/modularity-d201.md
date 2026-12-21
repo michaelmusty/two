@@ -2,7 +2,7 @@
 
 20 December 2026. D201. Keep $F,L,D,S,v$ and the weight convention
 of [D200](dyadic-equality-d200.md). Fix the simple quotient of
-$\operatorname{Gal}(L/F)$ from the degree-257 polynomial and the
+$\mathrm{Gal}(L/F)$ from the degree-257 polynomial and the
 natural representation $\bar r_L:G_F\to S$. We allow a single global
 embedding of its coefficient field in $\overline{\mathbf F}_2$.
 
@@ -15,7 +15,7 @@ companions of section 3 to residual symmetry alone.
 ## 1. Weak modularity suffices
 
 For $\bar r_L$ there exists a characteristic-zero lift $R$ of
-determinant $\epsilon_2$, crystalline of weights $\{0,1\}$ at $v$
+determinant $\epsilon_2$, crystalline of weights $`\{0,1\}`$ at $v$
 and unramified away from 2. In fact the set of such lifts up to
 isomorphism is finite and nonempty. The local representation has the
 order-three ordinary shape by [D193](field-d193.md#additional-consequences-in-the-projective-case).
@@ -36,7 +36,7 @@ The following are equivalent.
    over $F$, with arbitrary weight and level.
 3. For some finite solvable Galois totally real extension $F'/F$,
    possibly trivial, such a residual witness exists over $F'$ for
-   $\bar r_L|_{G_{F'}}$. Even an isomorphism of the two projective
+   $`\bar r_L|_{G_{F'}}`$. Even an isomorphism of the two projective
    residual representations suffices here.
 
 **Proof.** In case 1 the simple quotient must be one of the two
@@ -53,7 +53,7 @@ lift via class field theory. This retains regular algebraicity and
 cuspidality and gives the required linear residual representation.
 
 Apply [Thorne, Theorem 6.1](https://www.dpmms.cam.ac.uk/~jat58/p_equals_2.pdf#page=24)
-to $R^\vee|_{G_{F'}}$. Its residue is self-dual, is absolutely
+to $`R^\vee|_{G_{F'}}`$. Its residue is self-dual, is absolutely
 irreducible with nonsolvable image, and is nontrivial at real
 conjugations by [D197, section 1](local-d197.md#1-exactly-two-real-roots)
 and total reality of $F'$. The other hypotheses follow from the
@@ -85,9 +85,9 @@ in the preceding proof uses solvability.
 
 Likewise a result over the real quadratic field $K=\mathbf Q(\sqrt2)$
 alone cannot be applied directly to $\bar r_L$. Conjugation by a
-generator of $\operatorname{Gal}(F/K)$ acts on the simple quotient
+generator of $\mathrm{Gal}(F/K)$ acts on the simple quotient
 by a field automorphism of order four up to inner automorphism.
-In particular the projective invariant $\operatorname{tr}^2/\det$
+In particular the projective invariant $\mathrm{tr}^2/\det$
 at 31 has degree eight over $\mathbf F_2$ and changes under conjugation.
 Thus even the projective representation does not descend to $K$.
 The obstruction persists after character twists. The
@@ -100,7 +100,7 @@ Here is a way to use modularity over $\mathbf Q$. In this section
 Frobenius is arithmetic and the cyclotomic character has weight $+1$.
 Fix $\mathfrak q$ above 31 as in the [Hecke table](../data/computed/constituents.json),
 index 1. Write $\sigma(\beta)=-\beta^3+3\beta$ for the generator of
-$\operatorname{Gal}(F/\mathbf Q)$ used in that table.
+$\mathrm{Gal}(F/\mathbf Q)$ used in that table.
 
 It is necessary and sufficient for $L=D$ to have a continuous
 two-dimensional 89-adic representation $V$ over $F$ with the following
@@ -108,11 +108,11 @@ properties.
 
 * It is finitely ramified, unramified at $\mathfrak q$, of determinant
   $\epsilon_{89}$ and potentially Barsotti–Tate at all places over
-  89, with labelled weights $\{0,1\}$.
+  89, with labelled weights $`\{0,1\}`$.
 * The traces of almost all Frobenii, including the one at
   $\mathfrak q$, are algebraic numbers in a common number field,
   integral at a chosen place over 2. Under one reduction at this place
-  they agree with $\operatorname{tr}\bar r_L$.
+  they agree with $`\mathrm{tr}\,\bar r_L`$.
 * The traces of the semisimplified reduction $\bar V$ at 89 are
   invariant under conjugation by $\sigma$. At $\mathfrak q$ the
   residual trace is 54. In addition either $V$ is unramified away
@@ -145,14 +145,16 @@ $\mathbf F_{89}^\times$.
   by [local reciprocity](https://math.ucla.edu/~sharifi/notes/algnum-ch09.html).
   There is no other finite ramification. Its 88th power is therefore
   everywhere unramified, including at infinity. The Minkowski bound
-  $\sqrt8/2<2$ gives class number one for $K$, so this power is
+  $\sqrt8/2\lt2$ gives class number one for $K$, so this power is
   trivial by [global class field theory](https://www.math.ucla.edu/~sharifi/notes/algnum-ch07.html).
   Restrict back to $F$ to obtain the assertion.
 
 But the polynomial at $\mathfrak q$ has discriminant
+
 $$
-       54^2-4\cdot31\equiv33\pmod{89},\qquad 33^{44}\equiv-1\pmod{89}.
+54^2-4\cdot31\equiv33\pmod{89},\qquad 33^{44}\equiv-1\pmod{89}.
 $$
+
 It does not split over $\mathbf F_{89}$.
 
 The restriction to $G_{F(\zeta_{89})}$ remains absolutely irreducible.
@@ -175,12 +177,12 @@ Rescale $A$ over $\overline{\mathbf F}_{89}$ to make the scalar 1.
 The assignment $s\mapsto A$ now gives a continuous extension.
 It is odd since all real conjugations already belong to $G_F$.
 
-Apply [Serre modularity over $\mathbf Q$](https://www.math.ucla.edu/~shekhar/papers/results.pdf)
+Apply [Serre modularity](https://www.math.ucla.edu/~shekhar/papers/results.pdf) over $\mathbf Q$
 to the dual extension and use cyclic base change to $F$. The
 characteristic-zero modular representation stays irreducible upon
 restriction by residual irreducibility on $G_F$. Thus base change
 is cuspidal and gives residual modularity of $\bar V^\vee$.
-The restriction result above, $89\ge7$ and $88>4$ allow
+The restriction result above, $89\ge7$ and $88\gt4$ allow
 [Barnet-Lamb, Gee and Geraghty, Theorem 6.1.11](https://arxiv.org/pdf/1006.0466#page=46)
 to be applied to $V^\vee$, in their inverse-cyclotomic normalization.
 This proves modularity over $F$. Passing to the 2-adic realization
@@ -207,13 +209,15 @@ the rational Hecke algebra. They differ by an embedding of $H$ whose
 image is again $H$.
 
 The [exact calculation](../pivot/theta/companion201.py) gives
-$$
+
+```math
  \begin{aligned}
-   g(X)\bmod89&=(X-54)^8 h(X),\\
-   h(X)&=X^8+64X^7+35X^6+23X^5+47X^4+21X^3+79X^2+15X+15,\\
+   g(X)\bmod89&=(X-54)^8 h(X),\\[0pt]
+   h(X)&=X^8+64X^7+35X^6+23X^5+47X^4+21X^3+79X^2+15X+15,\\[0pt]
    g(54)&\equiv38\cdot89\pmod{89^2}.
  \end{aligned}
-$$
+```
+
 Here $h$ is irreducible modulo 89. Lift the two relatively prime
 factors over $\mathbf Z_{89}$. The first is Eisenstein after shifting
 by 54, since the other factor evaluated there is a unit. Thus there
@@ -239,10 +243,10 @@ modularity over $F$.
 Apply [Thorne, Proposition 6.7](https://www.dpmms.cam.ac.uk/~jat58/p_equals_2.pdf#page=27)
 to obtain residual modularity over a Galois totally real extension
 $F'/F$ disjoint from $L$. The residual image there is unchanged.
-Thorne's Theorem 6.1 gives modularity of $R^\vee|_{G_{F'}}$ using the
+Thorne's Theorem 6.1 gives modularity of $`R^\vee|_{G_{F'}}`$ using the
 same real-place argument as before. For every intermediate $F_i$
-with $\operatorname{Gal}(F'/F_i)$ solvable, solvable descent gives
-modularity of $R^\vee|_{G_{F_i}}$. Each eigenform has parallel weight
+with $\mathrm{Gal}(F'/F_i)$ solvable, solvable descent gives
+modularity of $`R^\vee|_{G_{F_i}}`$. Each eigenform has parallel weight
 two, trivial central character and level one, by local-global
 compatibility for this restriction.
 
@@ -256,18 +260,17 @@ are different. Here are the details in our setting.
   with embeddings at 2 recovering the stated realizations, and
   include the roots of unity of order $[F':F]$. Fix any embedding
   at 89. Write $R_{i,\ell}$ for the two realizations over $F_i$,
-  dualizing back to our convention, so $R_{i,2}=R|_{G_{F_i}}$.
-* Write $1=\sum_i n_i\operatorname{Ind}_{H_i}^{\Gamma}\chi_i$ by
-  Brauer induction, where $\Gamma=\operatorname{Gal}(F'/F)$,
-  $H_i=\operatorname{Gal}(F'/F_i)$ are solvable, $\chi_i$ are
-  linear characters and $n_i$ are integers. Allow repeated fields.
+  dualizing back to our convention, so $`R_{i,2}=R|_{G_{F_i}}`$.
+* Write $`1=\sum_i n_i\mathrm{Ind}_{H_i}^{\Gamma}\chi_i`$ by
+  Brauer induction, where $`\Gamma=\mathrm{Gal}(F'/F)`$,
+  $`H_i=\mathrm{Gal}(F'/F_i)`$ are solvable, $`\chi_i`$ are
+  linear characters and $`n_i`$ are integers. Allow repeated fields.
   Form the virtual representation
-  $W_\ell=\sum_i n_i\operatorname{Ind}_{G_{F_i}}^{G_F}
-  (R_{i,\ell}\otimes\chi_i)$ for $\ell=2,89$. The projection formula
+  $`W_\ell=\sum_i n_i\mathrm{Ind}_{G_{F_i}}^{G_F} (R_{i,\ell}\otimes\chi_i)`$ for $\ell=2,89$. The projection formula
   gives $W_2=R$.
 * The two virtual characters have compatible Frobenius traces away
   from a finite set by the induction formula. Their self-pairings
-  for the bilinear form $\dim\operatorname{Hom}$ on semisimple
+  for the bilinear form $\dim\mathrm{Hom}$ on semisimple
   representations also agree. In fact Mackey's formula reduces the
   comparison to restrictions of conjugate summands over composita of
   intermediate fields. These restrictions remain absolutely
@@ -281,12 +284,12 @@ are different. Here are the details in our setting.
 * The self-pairing is therefore one. Since the virtual dimension is
   two, $W_{89}$ is the class of an actual irreducible representation
   $V$ of dimension two. By trace comparison its determinant is
-  $\epsilon_{89}$, and $V|_{G_{F_i}}\simeq R_{i,89}$ for **every**
+  $\epsilon_{89}$, and $`V|_{G_{F_i}}\simeq R_{i,89}`$ for **every**
   solvable subgroup $H_i$ of $\Gamma$, including those outside the
   induction formula. Each finite local decomposition group in
   $\Gamma$ is solvable by the ramification filtration. Taking its
   fixed field realizes the given completion with local degree one.
-  Thus $V$ is crystalline of weights $\{0,1\}$ at 89 and unramified
+  Thus $V$ is crystalline of weights $`\{0,1\}`$ at 89 and unramified
   elsewhere, including at $\mathfrak q$. Likewise the trace at
   $\mathfrak q$ agrees with that of $R$ via the local degree-one
   field. This supplies both of the first two bullets.

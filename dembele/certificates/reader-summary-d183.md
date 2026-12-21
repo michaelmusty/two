@@ -9,7 +9,7 @@ what we would like a reader to tell us. It contains no new mathematics.
 
 Dembélé (2009) proved that there is a nonsolvable Galois extension
 $K/\mathbf Q$ ramified only at 2, with
-$1 \to \mathrm{SL}_2(\mathbf F_{256})^2 \to \mathrm{Gal}(K/\mathbf Q) \to C_8 \to 1$.
+$`1 \to \mathrm{SL}_2(\mathbf F_{256})^2 \to \mathrm{Gal}(K/\mathbf Q) \to C_8 \to 1`$.
 The field comes from a Hilbert modular form of level one over
 $F = \mathbf Q(\zeta_{32})^+$ and is not given by a polynomial. Dembélé's
 2020 paper realizes the form in the Jacobian of a Shimura curve for the
@@ -67,8 +67,8 @@ certifies (section 8).
    compatible with the data at 17 CM points through order 3. This is
    recognition, not proof.
 2. **$Y$ is the cover that carries Dembélé's representation.** The
-   evidence is three point counts: $\#Y(\mathbf F_{31})$,
-   $\#Y(\mathbf F_{31^2})$ and a count at a prime of norm 673 agree with
+   evidence is three point counts: $`\#Y(\mathbf F_{31})`$,
+   $`\#Y(\mathbf F_{31^2})`$ and a count at a prime of norm 673 agree with
    the Hecke eigenvalues.
 3. **$\mathbf Q(\mathrm{Jac}(Y)[2])$ is nonsolvable.** We could not prove
    this from the curve alone. Frobenius elements at different primes can
@@ -110,7 +110,7 @@ would identify $C$ only; the branch-point markings still need an argument.
    Shimura curve quotient than the precision-and-height argument of
    section 4? For example: a characterization by good reduction outside 2
    together with finitely many Frobenius traces (Faltings–Serre applied to
-   $\mathrm{Jac}(C)$), by the CM point and automorphisms, or by a
+   $`\mathrm{Jac}(C)`$), by the CM point and automorphisms, or by a
    modularity lifting argument for $\mathrm{Jac}(C)$.
 3. Is the unconditional statement of section 2 of interest on its own, as
    an explicit curve whose Jacobian is good outside 2 and conjecturally

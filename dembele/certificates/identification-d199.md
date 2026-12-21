@@ -5,7 +5,7 @@
 the published description of Dembélé's field and, for the survey
 comparisons, the recorded Hecke data. Equality of the fields is open.
 
-Write $S=\mathrm{SL}_2(256)$, $F=\mathbf Q(\zeta_{32})^+$, $L$ for
+Write $`S=\mathrm{SL}_2(256)`$, $`F=\mathbf Q(\zeta_{32})^+`$, $L$ for
 the splitting field of the explicit polynomial and $D$ for Dembélé's
 field, inside a common algebraic closure. Both fields are Galois over
 $\mathbf Q$ with kernel $S^2$ over $F$ and cyclic quotient of order
@@ -37,7 +37,7 @@ $0\le i\le8$. This is [Serre's filtration](https://arxiv.org/pdf/0811.4379#page=
 Each step has dimension one over $\mathbf F_4$, with scalar action
 given by $C$. By [the depth calculation](local-d197.md#2-the-full-local-character-space-in-the-projective-case),
 the operator $N=\tau-1$ sends every element of $Y_i\setminus Y_{i+1}$
-to $Y_{i+1}\setminus Y_{i+2}$ for $i<7$. It kills $Y_7$ since it
+to $Y_{i+1}\setminus Y_{i+2}$ for $i\lt7$. It kills $Y_7$ since it
 is nilpotent and $Y_7$ is a line. The operator is $\mathbf F_4$-linear
 because $\tau$ commutes with $C$.
 
@@ -48,13 +48,15 @@ $X_D\subseteq Y_i$ and take $x\in X_D\setminus Y_{i+1}$.
 The vectors $x,Nx,\ldots,N^{7-i}x$ span $Y_i$. Consequently
 $X_D=Y_{8-m}$ with $m=\dim_{\mathbf F_4}X_D$, including $m=0$.
 The conductor-discriminant formula now gives
-$$
- \log_2\operatorname{rd}(D)
+
+```math
+ \log_2\mathrm{rd}(D)
  =\frac{31}{8}+\frac{\sum_{j=1}^m 6j\,4^{j-1}}{8\cdot4^m}
  =\frac{31}{8}+\frac m4-\frac{1-4^{-m}}{12}.
-$$
+```
+
 Thus either the completions agree or
-$\operatorname{rd}(D)\le 2^{363179/65536}=46.581066\ldots$.
+$\mathrm{rd}(D)\le 2^{363179/65536}=46.581066\ldots$.
 **A single character of conductor 16 over $M$ proves local equality.**
 Equivalently, the modular inertia must act nontrivially at upper
 break 15 over the dyadic completion of $F$. The base change to $M$
@@ -67,10 +69,11 @@ the unramified characters and does not by itself supply this test.
 Let $X_0$ be the character space from just one modular factor. Then
 $X_D=X_0+\tau X_0$, and $X_0$ is stable under $\tau^2$ by
 [Dembélé, Theorem 2](https://arxiv.org/pdf/0811.4379#page=3).
-When $m>0$, both spaces $X_0$ and $\tau X_0$ have maximum conductor
+When $m\gt0$, both spaces $X_0$ and $\tau X_0$ have maximum conductor
 $2m$. We claim the jumps for $X_0$ are exactly
+
 $$
-                 2m,\ 2m-4,\ 2m-8,\ \ldots\quad\text{while positive}.
+2m,\ 2m-4,\ 2m-8,\ \ldots\quad\text{while positive}.
 $$
 
 Indeed the Galois group dual to $X_0$ is a nonzero subgroup of
@@ -97,7 +100,7 @@ verify the numerical bounds and semilinear maps.
 ## 2. Two global alternatives
 
 The intersection $D\cap L$ contains $F$ and is Galois over $\mathbf Q$.
-Its fixing subgroup inside $S^2=\operatorname{Gal}(L/F)$ is normal
+Its fixing subgroup inside $S^2=\mathrm{Gal}(L/F)$ is normal
 and stable under swapping the simple factors. A normal subgroup with
 nontrivial projection to one factor contains that factor, by taking
 commutators with elements in that factor and using simplicity and
@@ -105,7 +108,7 @@ trivial center. Hence the subgroup is trivial or all of $S^2$.
 As the two degrees agree, the possibilities are
 
 1. $D=L$.
-2. $D\cap L=F$ and $\operatorname{Gal}(LD/F)=S^4$.
+2. $D\cap L=F$ and $\mathrm{Gal}(LD/F)=S^4$.
 
 In case 2, $LD/L$ is an **everywhere-unramified Galois extension
 with group $S^2$**. The dyadic primes split completely by section 1.
@@ -147,6 +150,7 @@ counting in $S^4$. The four factors are independent under uniform
 counting. For a binary irreducible polynomial $h$, let $m_h$ count
 the matrices in $S$ whose trace has minimal polynomial $h$.
 The density is
+
 $$
  \left(\frac{\sum_h m_h^2}{|S|^2}\right)^2
  = \frac{16726672329099769}{18445618199572250625}
@@ -199,15 +203,19 @@ Every class has even valuation by the cubic action and admits a
 representative $u_{ij}\in\mathcal O_M^\times$.
 
 For each binary column $x$ of length eight take the component
+
 $$
-       t_i^2 = \prod_j u_{ij}^{x_j} \quad(1\le i\le8).
+t_i^2 = \prod_j u_{ij}^{x_j} \quad(1\le i\le8).
 $$
+
 Use the disjoint union over all $x$. It is finite free of rank
 $2^{16}$ over $\mathcal O_M$. For the sum of $(x,t)$ and $(y,s)$
 use binary addition in the first coordinate and
+
 $$
-            t_i s_i\prod_j u_{ij}^{-x_j y_j}
+t_i s_i\prod_j u_{ij}^{-x_j y_j}
 $$
+
 in the second. This gives a commutative group killed by 2. To see
 the group law and the generic action, choose square roots of every
 $u_{ij}$ over an algebraic closure. Dividing $t_i$ by the product
@@ -258,7 +266,7 @@ identification with the torsion of the geometric model.
 ## 5. A sufficient additional input
 
 One route is to prove that the two-dimensional representation of
-$\operatorname{Gal}(\overline F/F)$ from one of the simple factors
+$\mathrm{Gal}(\overline F/F)$ from one of the simple factors
 is the reduction of a parallel-weight-two cuspidal Hilbert eigenform
 of level one over $F$. [Dembélé's computation](https://arxiv.org/pdf/0811.4379#page=3)
 then gives the two candidates up to coefficient automorphism and

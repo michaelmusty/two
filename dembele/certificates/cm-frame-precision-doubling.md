@@ -36,10 +36,10 @@ coefficients and retains every fixed coefficient, including its scale.
 To correct a double zero, compute full-precision tangent and second-jet
 vectors v,w along C. With d the corrected denominator, put
 
-\[
+$$
 b=\nabla d(x)\cdot v,\qquad
 c=\nabla d(x)\cdot w+d(v).
-\]
+$$
 
 Here b is divisible by m and 2c is a unit. The displacement
 delta=-b/(2c) gives x'=x+delta*v. Terms quadratic in delta vanish
@@ -111,9 +111,9 @@ the saved radicand. Training and validation precisions are 16/32,
 For Q it uses [Sage's bounded rational reconstruction](https://doc.sagemath.org/html/en/reference/rings_standard/sage/arith/misc.html#sage.arith.misc.rational_reconstruction).
 For F=Q(zeta32)^+ it uses
 
-\[
+$$
 f(t)=t^8-8t^6+20t^4-16t^2+2.
-\]
+$$
 
 The polynomial is checked against the minimal polynomial of
 zeta32+zeta32^-1. It has eight simple roots modulo 31; every embedding
@@ -157,9 +157,9 @@ experiment takes 35.780 s under 300 s, with no Sage memory cap.
 Write div(n')=A+T', where A=D17+15P32 and deg(T')=28. All this data
 is rational. The denominator necessarily lies in
 
-\[
+$$
 W=H^0(C,2K_C-T'),\qquad \dim W=32+1-16=17.
-\]
+$$
 
 The dimension follows from Riemann–Roch, since deg(2K-T')=32>30.
 Script [`134_cm_frame_denominator_space.m`](../magma/134_cm_frame_denominator_space.m)
@@ -167,9 +167,9 @@ chooses a second exact numerator r in H0(2K-A), with r nonzero on T'.
 This is checked on the entire reduced residue divisor by a polynomial
 gcd, and transfers to Q. Consequently
 
-\[
+$$
 r d=n' s,\qquad d,s\in H^0(C,2K_C),
-\]
+$$
 
 holds for some s exactly when d vanishes on T'. An exact rational
 90-by-105 multiplication matrix has rank 73 and a 17-dimensional

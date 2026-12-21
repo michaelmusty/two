@@ -15,12 +15,12 @@ The claims about the explicit polynomial hold up.
    obtained the same integers.
 2. **Root field discriminant $2^{2913}$: confirmed independently** by a
    different method (Newton polygon of a characteristic polynomial).
-3. **Galois group $\mathrm{SL}_2(\mathbf F_{256})^2\rtimes C_8$:
+3. **Galois group $`\mathrm{SL}_2(\mathbf F_{256})^2\rtimes C_8`$:
    confirmed.** The argument is sound. The cubic identity it rests on
    passes my own implementation at fresh random primes. The complete
    set of 815 packets passes again when re-run here with my build of
    the released worker, after I read that worker line by line.
-4. **$\operatorname{rd}(L)=2^{1518251/262144}$: confirmed** by a second
+4. **$\mathrm{rd}(L)=2^{1518251/262144}$: confirmed** by a second
    calculation from the ramification filtration, given item 3.
 5. **Identification with Dembélé's field is open**, as the notes say.
    The evidence is strong. I re-derived 19 of the 44 trace comparisons
@@ -39,7 +39,7 @@ $f=A+\pi B$ monic of degree 257 over $\mathbf Z[\pi]$, $H=A^2-2B^2$.
 | Saved files are the stated ones | D191, D193 | SHA-256 of both polynomial files and of the proof input | direct |
 | $f$ integral, monic; $H=N(f)$ equals the saved polynomial; coefficient weights $\le2^{407i}$ | D193 §1 | [r01](../pivot/review/r01_polys.py), rebuilt from the degree-257 file | independent |
 | Factor degrees at $(31,23)$, $(31,8)$, $(97,14)$, $(97,83)$, $(673,283)$, $(673,390)$ and over $\mathbf F_9$ | D193 §1 | r01, Sage and PARI | independent |
-| $D=\operatorname{disc}f$ and first subresultant $J$ | D193 §2 | [r03](../pivot/review/r03_worker.gp), [r07](../pivot/review/r07_crt.py): PARI resultant, and $J$ as $D$ times the coefficient of $X^{256}$ in $f'^{-1}\bmod f$, at 439,349 primes below $2^{63}$, CRT; [r04](../pivot/review/r04_direct_det.gp): both Sylvester determinants directly at five primes | independent |
+| $`D=\mathrm{disc}\,f`$ and first subresultant $J$ | D193 §2 | [r03](../pivot/review/r03_worker.gp), [r07](../pivot/review/r07_crt.py): PARI resultant, and $J$ as $D$ times the coefficient of $X^{256}$ in $f'^{-1}\bmod f$, at 439,349 primes below $2^{63}$, CRT; [r04](../pivot/review/r04_direct_det.gp): both Sylvester determinants directly at five primes | independent |
 | $D$ is a square in $K$; $\gcd(\lvert N D\rvert,\lvert N J\rvert)=2^{44847}$ | D193 §2–3 | r07, exact integers | independent |
 | Jones, Theorem 1.2(3) | D193 §4 | read in the source (arXiv:1209.5169v1, p. 1–2) | read |
 | Order 20 at 3; ray class quotient of order 4 | D193 §4 | r01; [r09](../pivot/review/r09_small.gp) with PARI `bnrinit` | independent |
@@ -48,11 +48,11 @@ $f=A+\pi B$ monic of degree 257 over $\mathbf Z[\pi]$, $H=A^2-2B^2$.
 | All 815 packets | D196 §4 | worker read line by line, rebuilt against Sage's FLINT, corrupted inputs rejected, **all 815 packets re-run locally** | reproduced |
 | Newton polygon of $f$ at $\pi$; one root in $K_2$ | D193 §5 | r09, r11 | independent |
 | Degree-256 factor totally ramified; relative exponent 2142; $2^{2913}$; ramification polygon | D193 §5 | [r11](../pivot/review/r11_dyadic.py): characteristic polynomial of one element by power sums, 23,000 bits | independent |
-| Upper breaks $3,\tfrac{11}2,\tfrac{27}4,\tfrac{31}4$; last break $\tfrac{39}8$ over $\mathbf Q_2$; $\operatorname{rd}(L)<2^{47/8}$ | D193 §6 | by hand from my ramification polygon | independent |
+| Upper breaks $3,\tfrac{11}2,\tfrac{27}4,\tfrac{31}4$; last break $\tfrac{39}8$ over $\mathbf Q_2$; $\mathrm{rd}(L)\lt2^{47/8}$ | D193 §6 | by hand from my ramification polygon | independent |
 | Exactly two real roots of $H$ | D197 §1 | PARI `polsturm` (r09) | independent |
-| $\operatorname{rd}(L)=2^{1518251/262144}$ | D197 §2–3 | argument read; value recomputed from $\int(1-1/\lvert G^v\rvert)\,dv$ | independent, given the group |
+| $\mathrm{rd}(L)=2^{1518251/262144}$ | D197 §2–3 | argument read; value recomputed from $`\int(1-1/\lvert G^v\rvert)\,dv`$ | independent, given the group |
 | Frobenius orders at 22 primes agree with the Hecke survey | D194, D198 | [r12](../pivot/review/r12_orders.gp) | independent |
-| Trace polynomials at 44 places | D198 | [r13](../pivot/review/r13_traces.py) at the 19 places with $p\equiv1\bmod3$, $p>7$ and $B$ invertible | independent, partial |
+| Trace polynomials at 44 places | D198 | [r13](../pivot/review/r13_traces.py) at the 19 places with $p\equiv1\bmod3$, $p\gt7$ and $B$ invertible | independent, partial |
 | Two global alternatives; local inclusion | D199 | read; the quoted statements of Dembélé and Serre checked in the paper | read |
 
 ## 2. Details
@@ -67,7 +67,7 @@ in a window below $2^{63}$ (439,349 primes, both square roots of 2,
 none skipped). The CRT modulus has 27,678,987 bits and the bound
 needs 26,786,580. The four coordinates have 26,361,916, 26,361,915,
 26,157,239 and 26,157,238 bits. Their hashes equal the recorded ones.
-$N(D)>0$ is a perfect square and $D=(u+v\pi)^2$ with integers $u,v$
+$N(D)\gt0$ is a perfect square and $D=(u+v\pi)^2$ with integers $u,v$
 whose hashes also agree. $v_2(N D)=45184$, $v_2(N J)=44847$ and
 the gcd of the two norms is exactly $2^{44847}$.
 
@@ -86,8 +86,8 @@ above 31 and 97 is cyclic of order 4.
 
 The identity (1) of [D196](group-d196.md) was tested with code that
 shares nothing with the released worker: it builds
-$G=d\cdot\operatorname{adj}(X-F)e_0$ from a Krylov basis, checks
-$\operatorname{charpoly}F=f$, finds all roots of $f$ in
+$G=d\cdot\mathrm{adj}(X-F)e_0$ from a Krylov basis, checks
+$`\mathrm{charpoly}\,F=f`$, finds all roots of $f$ in
 $\mathbf F_{p^m}$ and compares $P(x,y)^3$ with $b(x)b(y)$ on every
 pair. It passes at the witness place, at eight places over three
 primes from the list, and at all four embeddings of three primes drawn
@@ -123,7 +123,7 @@ list ([r08_packet.sh](../pivot/review/r08_packet.sh)).
 
 The saved OM-type recipe was used only to write down one polynomial
 $b$ of degree 247. For $\beta=b(x)$ in $\mathbf Z[\pi][X]/(f)$ I
-computed $\operatorname{Tr}(\beta^k)$ for $k\le257$ from the power
+computed $\mathrm{Tr}(\beta^k)$ for $k\le257$ from the power
 sums of $f$, then the characteristic polynomial $\chi$ of $\beta$ by
 Newton's identities, modulo $2^{22745}$. Its Newton polygon is the
 single edge from $(1,42497)$ to $(257,0)$ with all other points
@@ -135,7 +135,7 @@ $b(r)$ gives the Eisenstein polynomial of $t$. It agrees with the
 saved one in all 257 coefficients modulo $2^{14}$. Its different
 exponent is 2142, attained at $j=95$, and its ramification polygon
 has vertices $(1,2142),(4,1848),(16,1440),(64,768),(256,0)$.
-So $|\operatorname{disc}\mathbf Q(\theta)|=2^{3\cdot257+2142}=2^{2913}$.
+So $`|\mathrm{disc}\,\mathbf Q(\theta)|=2^{3\cdot257+2142}=2^{2913}`$.
 
 From the polygon the conjugate distances are 4, 14, 34, 98 with
 multiplicities 192, 48, 12, 3, and the Herbrand function gives upper
@@ -144,13 +144,14 @@ $K_2/\mathbf Q_2$ the last break is $\tfrac{39}8$.
 
 For D197 I checked the local structure argument of D193 §6 and
 recomputed the exponent a second way. With breaks $2,3,4$ for the
-cyclotomic part and $1,\tfrac52,\tfrac{13}4,\tfrac{15}4,\tfrac{33}8,
-\tfrac{35}8,\tfrac{37}8,\tfrac{39}8$ (each of rank two) for the
+cyclotomic part and $1,\tfrac52,\tfrac{13}4,\tfrac{15}4,\tfrac{33}8, \tfrac{35}8,\tfrac{37}8,\tfrac{39}8$ (each of rank two) for the
 elementary abelian part,
+
 $$
  \int_{-1}^{\infty}\Bigl(1-\frac1{|G^v|}\Bigr)dv
  =\frac{47}8-\frac1{12}\bigl(1-2^{-16}\bigr)=\frac{1518251}{262144}.
 $$
+
 This is the number in Serre's supplement to Dembélé's paper.
 
 ### Comparison with Hecke data
@@ -160,7 +161,7 @@ rational primes equal the two orders in the Hecke survey.
 For traces I computed the colours
 $P(x_0,x_j)P(x_1,x_{j+1})/(P(x_0,x_{j+1})P(x_1,x_j))$ on the longest
 Frobenius cycle and matched the whole sequence against every element
-of the same order in $\mathrm{PGL}_2(\mathbf F_{256})$. At each of
+of the same order in $`\mathrm{PGL}_2(\mathbf F_{256})`$. At each of
 19 places over 31, 97, 127, 193, 223, 577, 607, 673, 769, 991 exactly
 one Frobenius orbit of traces matches. It is the value found in D198
 and one of the two Hecke polynomials at that prime. At 31 the Hecke

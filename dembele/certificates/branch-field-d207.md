@@ -4,6 +4,7 @@
 $\pi:Y\to C$ of [D181](good-reduction-proof-d181.md). Let
 $\Omega$ be its nine totally ramified geometric points, identified
 by $\pi$ with the points of $B_3$. Put
+
 $$
  F=\mathbf Q(\beta),\qquad \beta=\zeta_{32}+\zeta_{32}^{-1},
  \qquad M=F(\sqrt{-3}).
@@ -12,9 +13,11 @@ $$
 **Result.** The field $F(\Omega)$ is the Hilbert class field $H$ of
 $M$. Over $F$ its group is $(C_3)^2\rtimes C_2$ with inversion action.
 A small defining polynomial for the original point over $\mathbf Q$ is
+
 $$
- g(X)=X^9-4X^8+8X^7-32X^5+80X^4-104X^3+80X^2-34X+8 .
+g(X)=X^9-4X^8+8X^7-32X^5+80X^4-104X^3+80X^2-34X+8 .
 $$
+
 Its root field has discriminant $2^{31}3^4$. Its splitting field
 over $\mathbf Q$ has degree 72. **Adjoining $F$ matters**, since
 $[H:\mathbf Q]=144$. The identification uses no Shimura curve
@@ -36,9 +39,11 @@ the action on each root. Total ramification gives a unique point
 above each member of $B_3$.
 
 Put $\gamma=\beta\sqrt{-3}$, $T=\mathbf Q(\gamma)$. Its polynomial
+
 $$
- t(X)=X^8+24X^6+180X^4+432X^2+162
+t(X)=X^8+24X^6+180X^4+432X^2+162
 $$
+
 is irreducible. The field $T$ is cyclic of degree eight. Indeed the
 automorphism $\beta\mapsto3\beta-\beta^3$ fixing $\sqrt{-3}$ acts
 by $\gamma\mapsto3\gamma+\gamma^3/3$ with orbit of length eight.
@@ -47,16 +52,18 @@ $\sqrt{-3}\mapsto-\sqrt{-3}$ that fixes $T$ in $M$. In particular
 $TF=M$.
 
 Use the `conjugate` rows of the witness to form
+
 $$
- w=\frac{1}{102384}\sum_{j=0}^7\sum_{i=0}^8 b_{ji}u^i\gamma^j .
+w=\frac{1}{102384}\sum_{j=0}^7\sum_{i=0}^8 b_{ji}u^i\gamma^j .
 $$
+
 The [check](../pivot/theta/branch207.py) in the degree-72 field
 $N=\mathbf Q(u,\gamma)$ verifies that $u$ and the eight images of
-$w$ under $\operatorname{Gal}(N/\mathbf Q(u))$ are nine distinct
+$w$ under $\mathrm{Gal}(N/\mathbf Q(u))$ are nine distinct
 roots of $g$. Here the degrees are coprime. Since the second root
 has orbit of size eight over the first, $N$ is the splitting field.
 
-The subgroup $U=\operatorname{Gal}(N/T)$ has order nine. It acts
+The subgroup $U=\mathrm{Gal}(N/T)$ has order nine. It acts
 regularly on $\Omega$ since a point stabilizer has order eight.
 Conjugation by the stabilizer of $u$ is transitive on the eight
 nonidentity elements of $U$ by the calculation with $w$. This
@@ -69,11 +76,13 @@ affine group of D70 directly from polynomial identities.
 
 ## 2. Ramification
 
-The saved calculations give $\operatorname{disc}(g)=2^{33}3^4 79^2$.
+The saved calculations give $\mathrm{disc}(g)=2^{33}3^4 79^2$.
 The element
+
 $$
- \frac{u^8+68u^7+6u^6-42u^5-54u^4-16u^3+8u^2+24u-44}{158}
+\frac{u^8+68u^7+6u^6-42u^5-54u^4-16u^3+8u^2+24u-44}{158}
 $$
+
 is integral by its [monic polynomial](../pivot/results/theta_d207/field.json).
 Replacing the last power of $u$ by this element gives an integral
 lattice of discriminant $2^{31}3^4$. This alone excludes ramification
@@ -99,7 +108,7 @@ Base change gives an everywhere unramified abelian extension
 $NM/M$ of degree nine, since $[M:T]=2$. The class number of $M$
 is nine by [D205, section 4](switch-d205.md#4-a-check-on-the-auxiliary-class-number).
 Consequently $NM=H$, and $F(\Omega)=FN=H$. The nonidentity
-element of $\operatorname{Gal}(M/F)$ acts on $\gamma$ by negation.
+element of $\mathrm{Gal}(M/F)$ acts on $\gamma$ by negation.
 It therefore acts on $U$ by the fourth power of the cyclic
 generator, namely inversion. This proves the assertions over $F$.
 

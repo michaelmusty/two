@@ -6,9 +6,9 @@ Date: 2026-09-21. Decision D78. Continues
 **Result:** on the genus-40 candidate X modulo 31, we now have an
 explicit divisor-class representation A satisfying
 
-\[
+$$
 3[A]=-[D_+-D_-]\quad\text{in }J_X(\mathbf F_{31}).
-\]
+$$
 
 The class is fixed by Frobenius and negated by the double-cover
 involution. A verifier checks the saved relation without using the
@@ -26,9 +26,9 @@ no uniqueness or match to the prescribed Fuchsian monodromy is claimed.
 
 Write H=div_C(X16), a canonical divisor of degree 30, and choose
 
-\[
+$$
 D_0=2\pi^*H,\qquad \deg D_0=120>2g(X)+1.
-\]
+$$
 
 The choice is larger than the minimum degree 81 but makes its sections
 accessible directly from the existing canonical equations. Put
@@ -53,9 +53,9 @@ on the chart X16=1 away from ell*n*d=0. This is a set of evaluation
 points, **not a count of every point on X**. Forty of the usable points
 are rational over F31. The field is represented by
 
-\[
+$$
 \mathbf F_{31}[b]/(b^2+29b+3).
-\]
+$$
 
 All point coordinates, Frobenius and deck permutations, polynomial
 bases and branch evaluations are retained in
@@ -84,9 +84,9 @@ disjoint from the 640 evaluation points and stable under Frobenius.
 The branch constraints, computed in the nonic algebra using W rather
 than w, give 81-dimensional spaces
 
-\[
+$$
 W_\pm=L(2D_0-B-D_\pm).
-\]
+$$
 
 Each combines 111 conditions at B and nine at its oriented branch.
 The constraint matrix has rank 120. These spaces represent the classes
@@ -242,9 +242,9 @@ artifacts and certificates remain unchanged.
 
 Write the saved class as A=[E-D0]. Recover a function with
 
-\[
-\operatorname{div}(h)=D_+-D_-+3E-3D_0.
-\]
+$$
+\mathrm{div}(h)=D_+-D_-+3E-3D_0.
+$$
 
 This requires an actual principal-divisor witness and a representative
 over F31, or an explicit constant-field descent. A zero-class witness

@@ -12,18 +12,22 @@ Let $E$ be the degree-48 Hecke field and $\Gamma$ the faithful
 order-eight group of automorphisms from
 [D206](eisenstein-d206.md#1-full-coefficient-inertia-and-descent).
 Then $E^\Gamma=\mathbf Q(a)$ up to unique isomorphism, where
+
 $$
-                a^6-2a^5-20a^4+25a^3+126a^2-60a-216=0.
+a^6-2a^5-20a^4+25a^3+126a^2-60a-216=0.
 $$
+
 This is a totally real field of discriminant $10181582148$.
 For the Hecke eigenvalue $a_q$ at any chosen prime over $q$,
-write $s_q=\operatorname{Tr}_{E/E^\Gamma}(a_q)$. We obtain
-$$
+write $s_q=\mathrm{Tr}_{E/E^\Gamma}(a_q)$. We obtain
+
+```math
 \begin{aligned}
- 3s_{31}&=204-36a-83a^2+22a^3+7a^4-2a^5,\\
+ 3s_{31}&=204-36a-83a^2+22a^3+7a^4-2a^5,\\[0pt]
  3s_{673}&=-108+90a+152a^2-46a^3-19a^4+5a^5 .
 \end{aligned}
-$$
+```
+
 Each element generates the field. Together they generate an
 order of index 165888 in its maximal order.
 
@@ -62,9 +66,11 @@ over $\mathbf Q$ is this sextic by
 $q=31,673$ is integral on $T_2 B$. To see this first take $a_q$
 at one chosen place of $F$. On every two-dimensional summand the
 Cayley–Hamilton identity gives
+
 $$
-                   a_q=\rho(g)+q\rho(g)^{-1},
+a_q=\rho(g)+q\rho(g)^{-1},
 $$
+
 where $g$ is an arithmetic Frobenius at that place. Hence this
 identity holds on the full rational Tate module with the left side
 acting by the corresponding endomorphism. The right side preserves
@@ -74,9 +80,11 @@ prime different from $q$.
 
 The [two trace polynomials](../pivot/results/theta_d211/traces.json)
 both reduce modulo 2 to $X^4(X+1)^2$. Therefore
+
 $$
-                  e=s_{31}^4\quad\text{on }B[2]
+e=s_{31}^4\quad\text{on }B[2]
 $$
+
 is an idempotent of rank 32. Indeed the polynomial of $s_{31}$
 on the rational Tate module is the six-dimensional minimal
 polynomial to the 16th power, and the fourth power kills the zero
@@ -98,7 +106,7 @@ summands. Its rank count leaves both in the image of $e$. This
 argument works on the integral lattice, since the coprime primary
 projectors commute with $s_{31}$. Each isolated summand is simple
 over $\mathbf F_2$ as a Galois module by the full
-$\mathrm{SL}_2(\mathbf F_{256})$ action on its natural module.
+$`\mathrm{SL}_2(\mathbf F_{256})`$ action on its natural module.
 
 This identifies a specific target for a rational correspondence.
 No such correspondence has been constructed. [D212](tate-d212.md)

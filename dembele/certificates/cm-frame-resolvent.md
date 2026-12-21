@@ -6,9 +6,9 @@ Date: 2026-09-18. Decision D71. This continues
 **Result:** on the verified genus-16 candidate over F31, explicit
 quadrics q_num and q_den give a rational function u=q_num/q_den with
 
-\[
-\operatorname{div}(u)=D_{17}+15P_{32}-2E,\qquad \deg E=16.
-\]
+$$
+\mathrm{div}(u)=D_{17}+15P_{32}-2E,\qquad \deg E=16.
+$$
 
 Consequently the smooth projective model of `z^2=u` is a geometrically
 connected genus-40 double cover, branched exactly at `B2=D17+P32`.
@@ -56,15 +56,15 @@ cardinality assumption. Its odd valuations are precisely at B2.
 They remain odd after extending the constant field, so u is not a
 geometric square. Tame Riemann–Hurwitz gives
 
-\[
+$$
 2g(S)-2=2(2\cdot16-2)+18=78,\qquad g(S)=40.
-\]
+$$
 
 The corresponding degree-nine half of B2 is
 
-\[
+$$
 L=\mathcal O(E-7P_{32}),\qquad L^{\otimes2}\simeq\mathcal O(B_2).
-\]
+$$
 
 This replaces the excluded D70 choice L=O(B3). No uniqueness of L is
 proved; geometric two-torsion can change a square root of a line bundle.
@@ -73,9 +73,9 @@ proved; geometric two-torsion can change a square root of a line bundle.
 
 Let `D0=D17-17P32`. The saved genus-16 Hecke trace polynomial P16 suggests
 
-\[
+$$
 N=P_{16}(32)=1640801490553691915934375.
-\]
+$$
 
 N is odd, but it is **not a proved Jacobian order for the candidate**.
 We use it only to propose the half class
@@ -92,9 +92,9 @@ for disjoint supports and squared ideals for doubling. To reduce a
 divisor D of degree d between 17 and 32, choose a canonical quadric
 q0 vanishing at D but nonzero at P32. Write
 
-\[
-\operatorname{div}(q_0)=D+T,\qquad \deg T=60-d.
-\]
+$$
+\mathrm{div}(q_0)=D+T,\qquad \deg T=60-d.
+$$
 
 Set m=d-16. A quadric q1 vanishing at T+mP32 exists by Riemann–Roch,
 since `deg(2K-T-mP32)=16`. Its complementary divisor A has degree 16,

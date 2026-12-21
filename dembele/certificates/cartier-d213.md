@@ -8,9 +8,11 @@ modular interpretation or an endomorphism hypothesis.
 **Result.** At both primes $B$ is ordinary. For the characteristic
 polynomial $P_p$ of arithmetic Frobenius on a rational Tate module
 at a different prime, we get
+
 $$
-             P_p(X)\equiv X^{48}h_p(X)\pmod p .
+P_p(X)\equiv X^{48}h_p(X)\pmod p .
 $$
+
 The monic polynomial $h_p$ is squarefree and coprime to $X$.
 
 | $p$ | Irreducible degrees of $h_p$ | $h_p(0)$ | $[X^{47}]h_p$ | Record |
@@ -37,35 +39,41 @@ a vertical divisor on the smooth model over the DVR, and the special
 fibre is integral and principal. Let $\omega_i$ denote the forms
 corresponding to $X_i$, up to common scalar. Write $z$ for the
 weight-two variable in a local frame of $\mathcal O(1)$. Then
+
 $$
-       f(z)=2z^3+3az+b=0,\qquad a=F_4,\quad b=F_7/\ell .
+f(z)=2z^3+3az+b=0,\qquad a=F_4,\quad b=F_7/\ell .
 $$
+
 All expressions use the corresponding local trivialization.
 The generic cubic on the special fibre is separable, witnessed by
 the nonvanishing checks below.
 
 On $Y$ the trace-free meromorphic differentials are precisely
+
 $$
  \eta=\frac{u+vz}{f'(z)},\qquad
- v=2\operatorname{Tr}(z\eta),\quad u=2\operatorname{Tr}(z^2\eta),
+ v=2\mathrm{Tr}(z\eta),\quad u=2\mathrm{Tr}(z^2\eta),
 $$
+
 with $u,v$ meromorphic differentials on $C$ in this frame. Indeed
 the traces of $z^i/f'(z)$ for $i=0,1,2,3$ are $0,0,1/2,0$ by
 interpolation. The twists of $v,u$ have weights two and four.
 
 Let $D_\ell$ be the zero divisor of $\ell$. At a point of $C$
 of multiplicity $l$ in $D_\ell$ and a point of $Y$ above it of
-ramification index $e$, we have $\operatorname{ord}(z)\ge -el/3$
+ramification index $e$, we have $\mathrm{ord}(z)\ge -el/3$
 by the cubic. Thus if $\eta$ is regular, multiplying $z\eta$
 or $z^2\eta$ by the pullback of a uniformizer to power $l$ gives
 a regular differential. Trace preserves regularity by the local
 different formula. In the chart $X_{16}=1$ we may therefore write
+
 $$
                 v=V\omega_{16}/\ell,\quad
                 u=U\omega_{16}/\ell,\quad
                 V\in H^0(C,\mathcal O(4)),\quad
                 U\in H^0(C,\mathcal O(6)).
 $$
+
 Allowing every such pair gives an ambient space $W$ of dimension
 $105+165=270$ by Riemann–Roch. It contains the entire regular
 trace-free space $W_0$, of dimension $64-16=48$ since the composite
@@ -88,9 +96,11 @@ embeddings. In particular $\mathcal C(t^p\eta)=t\mathcal C(\eta)$.
 Reduce $z^p,z^{2p}$ modulo $f$ and write $c_{ij}$ for the
 coefficient of $z^j$ in $z^{ip}$ for $i,j=1,2$. The two coordinates
 of the new differential are
+
 $$
-           \mathcal C_C(c_{i1}v+c_{i2}u),\qquad i=1,2 .
+\mathcal C_C(c_{i1}v+c_{i2}u),\qquad i=1,2 .
 $$
+
 The constant terms drop out by trace zero. In reducing $z^n$ to a
 term in $z^j$, each use of $b$ costs three degrees. Thus the pole
 order of its coefficient is at most $\lfloor(n-j)/3\rfloor l$.
@@ -103,9 +113,11 @@ Any poles in $W$ lie over the union of the zeros of $\ell$ and
 $\Delta=2F_4^3\ell^2+F_7^2$. Away from these loci $z$ is integral
 and $f'(z)$ is a unit. Consequently the number of possible
 geometric poles is at most
+
 $$
-                     3(30+14\cdot30)=1350 .
+3(30+14\cdot30)=1350 .
 $$
+
 On $W/W_0$ the kernel of the residue map is nilpotent under
 Cartier, since iteration reduces every higher pole to at most a
 simple pole. On residues at a closed point of degree $d$, Cartier
@@ -151,13 +163,13 @@ used for the operator. Points are listed in the script.
 * Compute all coordinates through degree $pm-1$ with $m=193$.
   In each degree solve the same linear system against the quadratic
   products of the lower positive degrees. The integer sums proposed
-  by NumPy are bounded by $136pm(p-1)^3<2^{53}$. Verify all 91
+  by NumPy are bounded by $136pm(p-1)^3\lt2^{53}$. Verify all 91
   equations again over $k[s]/s^{pm}$ by exact polynomial arithmetic.
 * In degrees $d=2,\ldots,6$ select monomials of rank $30d-15$
   by their first 193 coefficients. By Riemann–Roch this suffices
   for a basis. To find $w=ds/\omega_{16}$, use the fact that
-  $w$ and $w\,dX_i/ds$ in the chart are cubics. Indeed the
-  global sections $\omega_{16}^2\,d(\omega_i/\omega_{16})$
+  $w$ and $`w\,dX_i/ds`$ in the chart are cubics. Indeed the
+  global sections $`\omega_{16}^2\,d(\omega_i/\omega_{16})`$
   of the third canonical power give exactly these dehomogenized
   expressions, including $w$ for $i=15$. Requiring the latter
   products to be in the cubic span on the first 193 coefficients
@@ -167,7 +179,7 @@ used for the operator. Points are listed in the script.
 * For each input monomial multiply by $c_{ij}/(\ell w)$, take
   coefficients in degrees $p-1,2p-1,\ldots,mp-1$, then multiply
   the resulting series by $\ell w$ modulo $s^m$. Solve in the
-  output basis. The answer is unique since $m>180$, the larger
+  output basis. The answer is unique since $m\gt180$, the larger
   degree of the two line bundles. Check all these equations and
   calculate the old $16\times16$ operator as well.
 

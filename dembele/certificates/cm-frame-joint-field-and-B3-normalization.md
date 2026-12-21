@@ -26,9 +26,9 @@ There is also a rigorous coefficient-box exclusion in the old basis.
 Use D74's seventeen rational section classes d_i and
 F=Q(theta), where theta satisfies
 
-\[
+$$
 f(t)=t^8-8t^6+20t^4-16t^2+2.
-\]
+$$
 
 Represent a possible projective denominator by
 sum_i A_i(theta)d_i, with each A_i an integer polynomial of degree
@@ -40,9 +40,9 @@ the residues modulo m=31^64 to construct a rank-136 integer lattice.
 For an anchor a whose target coordinate is a unit, its sixteen
 conditions are
 
-\[
+$$
 A_i(r)c_a-A_a(r)c_i\equiv0\pmod m\quad(i\ne a).
-\]
+$$
 
 The constant coefficients in the sixteen non-anchor blocks give an
 identity minor after dividing by c_a. An explicit triangular lattice
@@ -87,9 +87,9 @@ congruence lattice and put D=m R^-1. D is integral, and R D=m I is
 checked exactly. Let S be the largest column sum of absolute values
 in D. For a lattice vector v=zR,
 
-\[
+$$
 z=vD/m\in\mathbf Z^{136}.
-\]
+$$
 
 If every coordinate of v has absolute value at most H and H S<m,
 every coordinate of z has absolute value less than one. Thus z=0
@@ -123,9 +123,9 @@ unused digits. The combined record is
 
 Write P=P32, B2=D17+P, and retain D71's certified identity
 
-\[
-\operatorname{div}(u)=B2+14P-2E,\qquad \deg E=16.
-\]
+$$
+\mathrm{div}(u)=B2+14P-2E,\qquad \deg E=16.
+$$
 
 The associated branch half is L=O(E-7P). The known rational divisor
 B3 has degree nine and short linear equations. Instead of representing
@@ -136,9 +136,9 @@ it does not assert the previously excluded relation L=O(B3).
 The new rational numerator should vanish on B2+2B3. Script
 [142](../pari/142_cm_frame_B3_numerator.py) computes the exact space
 
-\[
+$$
 H^0(C,2K-B2-2B3),\qquad \dim=9.
-\]
+$$
 
 Products of the seven equations of B3, together with the 91 curve
 equations, span a rank-118 space of quadrics. Imposing D17 and P gives
@@ -159,16 +159,16 @@ by simply counting nonzero images.
 Script [143](../magma/143_cm_frame_B3_transfer.m) works at 31. It chooses
 a quadric g with
 
-\[
-\operatorname{div}(g)=E+B3+G,\qquad\deg G=35.
-\]
+$$
+\mathrm{div}(g)=E+B3+G,\qquad\deg G=35.
+$$
 
 The space H0(2K-E-B3) has dimension twenty. The space of quadrics q
 vanishing on G+7P has dimension three. A saved q gives
 
-\[
-\operatorname{div}(q)=E_{\rm new}+G+7P,\qquad\deg E_{\rm new}=18.
-\]
+$$
+\mathrm{div}(q)=E_{\mathrm{new}}+G+7P,\qquad\deg E_{\mathrm{new}}=18.
+$$
 
 The relevant residuals are reduced and disjoint; all multiplicities
 are certified by ideal identities and degree counts. For the exact
@@ -176,18 +176,18 @@ height-583 numerator n_new, its common residual T has degree 24.
 A unique denominator up to scalar vanishes on 2E_new+T. Its scalar
 is fixed by checking the global identity on C
 
-\[
-n_{\rm old}g^2d_{\rm new}
-=n_{\rm new}d_{\rm old}q^2.
-\]
+$$
+n_{\mathrm{old}}g^2d_{\mathrm{new}}
+=n_{\mathrm{new}}d_{\mathrm{old}}q^2.
+$$
 
 Thus
 
-\[
-u_{\rm new}=\frac{n_{\rm new}}{d_{\rm new}}
+$$
+u_{\mathrm{new}}=\frac{n_{\mathrm{new}}}{d_{\mathrm{new}}}
 =u\left(\frac gq\right)^2,
-\qquad w_{\rm new}=w_{\rm old}\frac gq,
-\]
+\qquad w_{\mathrm{new}}=w_{\mathrm{old}}\frac gq,
+$$
 
 and div(u_new)=B2+2B3-2E_new. The odd branch divisor is still B2,
 of degree eighteen; the double cover still has genus forty. B3 has

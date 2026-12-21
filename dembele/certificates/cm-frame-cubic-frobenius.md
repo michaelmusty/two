@@ -5,10 +5,10 @@ cubic constructed in [D79](cm-frame-cubic-cover.md).
 
 **Result:** the smooth projective normalization Y has
 
-\[
+```math
  \#Y(\mathbf F_{31})=68,\qquad
  \#Y(\mathbf F_{31^2})=2818.
-\]
+```
 
 Both counts match the existing genus-16 old plus 48-dimensional new
 Hecke prediction. A separate calculation checks every fibre using the
@@ -97,16 +97,16 @@ factor p48. For p64=p16*p48, the predicted Frobenius characteristic
 polynomial is x^64*p64(x+31/x). Its first two power traces agree with
 the independently counted values:
 
-\[
- \operatorname{Tr}(\mathrm{Frob}_{31})=32-68=-36,\qquad
- \operatorname{Tr}(\mathrm{Frob}_{31}^2)=962-2818=-1856.
-\]
+$$
+ \mathrm{Tr}(\mathrm{Frob}_{31})=32-68=-36,\qquad
+ \mathrm{Tr}(\mathrm{Frob}_{31}^2)=962-2818=-1856.
+$$
 
 Thus the beginning of det(1-T*Frob) is
 
-\[
- 1+36T+1576T^2+\cdots.
-\]
+$$
+1+36T+1576T^2+\cdots.
+$$
 
 Only these coefficients have been measured geometrically. The saved
 full Hecke polynomial remains a prediction for the candidate Y.
@@ -161,10 +161,12 @@ There is a useful way to specify the next class calculation without
 assuming the proposed Jacobian/Prym order. D78 computed A=c*Delta and
 verified 3A+Delta=0, where
 
-\[
- c=55644451508958846968904807569421159,\qquad
- N=3c+1=166933354526876540906714422708263478.
-\]
+```math
+\begin{aligned}
+c &= 55644451508958846968904807569421159, \\[0pt]
+N &= 3c+1=166933354526876540906714422708263478.
+\end{aligned}
+```
 
 Thus N annihilates this particular Delta modulo 31. It is not asserted
 to be a group order. On the good-reduction Jacobian over Z/31^2, the
@@ -173,10 +175,10 @@ formal group law is linear on the square-zero ideal (31). If Delta2
 is the lifted marked branch class, then N*Delta2 belongs to that kernel.
 Consequently
 
-\[
+$$
  c_2=31c+10=1724977996777724256036049034652055939,
  \qquad A_2=c_2\Delta_2
-\]
+$$
 
 satisfies 3A2+Delta2=31*N*Delta2=0. Since c2-c=10N, A2 reduces to
 the saved A. The 121-bit scalar is concrete input for a bounded lift.

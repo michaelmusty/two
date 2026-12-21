@@ -1,25 +1,29 @@
 # One value of a differential detects maximal degree
 
 20 December 2026. D216. Proof draft. Use the explicit $Y,C,\pi$,
-$B=J_Y/\pi^*J_C$, $R=\operatorname{End}^0_{\overline{\mathbf Q}} B$
+$B=J_Y/\pi^*J_C$, $R=\mathrm{End}^0_{\overline{\mathbf Q}} B$
 and $F=\mathbf Q(\zeta_{32})^+$ of [D214](endomorphisms-d214.md).
 Fix a place over 31. We give a test on **one differential at one
 point** of the reduced curve. The object tested must come from
 characteristic zero.
 
 Let $P$ be the point with $z=18$ above
+
 $$
-  (17,1,12,19,30,24,9,5,0,16,18,1,30,12,26,1)
+(17,1,12,19,30,24,9,5,0,16,18,1,30,12,26,1)
 $$
+
 in the chart $X_{16}=1$ at 31. Let $\omega$ have the row `omega`
 of [this record](../pivot/results/theta_d216/point.json) in the
 [D213 basis](../pivot/results/theta_d213/cartier31.json) of regular
 trace-free forms. For an endomorphism $T$ of $J_Y$ in characteristic
 zero define
-$$
+
+```math
              l(T)=\frac{(\overline T^{\,*}\omega)(P)}{dt},
                    \qquad t=z-18 ,
-$$
+```
+
 with the normalization of section 1. The bar denotes specialization
 on the Jacobian. As usual invariant differentials on the Jacobian
 are identified with regular differentials on $Y$.
@@ -48,17 +52,21 @@ the correspondence or make a direct search cheap.
 The point downstairs is index 43 of [D209](prym-d209.md). The
 pencil check and invertible minor from D213 work here with
 $s=X_{15}-26$. In $f=2z^3+3a(s)z+b(s)$ we have
+
 $$
  (\ell,a,b)(0)=(5,3,16),\quad (a',b')(0)=(14,13),\qquad
  f(P)=f_z(P)=0,\quad f_s(P)=25,\quad f_{zz}(P)\ne0 .
 $$
+
 Thus $P$ is smooth and simply ramified and $t$ is a uniformizer.
 Normalize $w=ds/\omega_{16}$ by $w(0)=1$ as in D213. In the
 local series at $P$, each row $(V,U)$ of the regular basis gives
-$$
+
+```math
         \frac{U+Vz}{\ell w f_z}\,ds
           =-\frac{U+Vz}{\ell w f_s}\,dt .
-$$
+```
+
 Let $D$ be the $48\times31$ matrix of these coefficients from
 $t^0$ to $t^{30}$. Set $v=D_0$ for the first column. If $H$ is
 the row matrix of Cartier then $Hv=D_{30}$. The evaluation
@@ -66,16 +74,20 @@ vector is cyclic, meaning that $v,Hv,\ldots,H^{47}v$ have rank 48.
 
 Since $H$ has squarefree characteristic polynomial with irreducible
 degrees 16 and 32, its centralizer over $k=\mathbf F_{31}$ is
+
 $$
- \mathcal A=k[H]\simeq\mathbf F_{31^{16}}\times\mathbf F_{31^{32}}.
+\mathcal A=k[H]\simeq\mathbf F_{31^{16}}\times\mathbf F_{31^{32}}.
 $$
+
 The subalgebra $\mathcal S$ fixed by the $31^{16}$-power map has
 dimension 32. The [calculation](../pivot/theta/point216.py)
 forms $\mathcal S v$ using polynomial arithmetic and finds a
 unique row $u$ with
+
 $$
- u\mathcal S v=0,\qquad uD_j=0\ (0\le j<17),\qquad uHv=1 .
+u\mathcal S v=0,\qquad uD_j=0\ (0\le j<17),\qquad uHv=1 .
 $$
+
 Indeed the first two groups of vectors together have rank 47.
 The resulting $\omega$ has expansion beginning
 $25t^{17}dt+11t^{18}dt+\cdots$, with coefficient 1 at $t^{30}dt$.
@@ -88,7 +100,7 @@ All three predicted rational matrices of D215 give zero here.
 ## 2. Why a nonzero value suffices
 
 Let $q:J_Y\to B$ be the quotient. By D214 and dimension,
-$\operatorname{Hom}_{\overline{\mathbf Q}}(J_C,B)=0$.
+$\mathrm{Hom}_{\overline{\mathbf Q}}(J_C,B)=0$.
 Consequently any geometric $T$ of $J_Y$ induces an actual
 endomorphism $b$ of $B$ by $qT=bq$. It is defined over $F$
 by D214. After reduction, the pullback on the trace-free forms
@@ -97,7 +109,7 @@ larger field. Here $q^*$ identifies the invariant forms as in
 D213. The matrix commutes with Cartier by naturality of
 Verschiebung over the prime field, so $M\in\mathcal A$.
 
-If $[\mathbf Q(b):\mathbf Q]<48$, the degree is at most 24 since
+If $[\mathbf Q(b):\mathbf Q]\lt48$, the degree is at most 24 since
 it divides $[R:\mathbf Q]\mid48$. The reduced monic polynomial
 of $b$ annihilates $M$. In the factor $\mathbf F_{31^{32}}$ the
 component of $M$ therefore has degree at most 24 and dividing
@@ -118,11 +130,13 @@ denominator divisible by a prime $l$, the lattice condition gives
 vanishing of the numerator on $B[l]$ and hence divisibility by
 $l$ via the quotient map. Iterate to cancel denominators.
 
-Let $j:B\to J_Y$ be induced by $3-\pi^*\operatorname{Nm}$, which
+Let $j:B\to J_Y$ be induced by $3-\pi^*\mathrm{Nm}$, which
 kills $\pi^*J_C$. Then $qj=3$ and
+
 $$
-                T=j a_{31} q,\qquad l(T)=3
+T=j a_{31} q,\qquad l(T)=3
 $$
+
 by D215 and the normalization $uHv=1$. This proves 2.
 The action of $T$ on rational homology is zero on the old part
 and $3a_{31}$ on its symplectic orthogonal complement, the
@@ -133,8 +147,9 @@ mutually orthogonal symplectic planes with scalars $3a_i$, where
 the $a_i$ are the conjugates of $a_{31}$. From the leading terms
 $X^{48}+18X^{47}-617X^{46}$ of the
 [Hecke polynomial](../data/computed/levelraise_p2k_charpolys.m),
+
 $$
-                  \sum a_i^2=18^2+2\cdot617=1558 .
+\sum a_i^2=18^2+2\cdot617=1558 .
 $$
 
 The degree-three divisor $\pi^*P_{32}$ of [D181](good-reduction-proof-d181.md)
@@ -155,14 +170,16 @@ $c a_i(\alpha_i\boxtimes\beta_i-\beta_i\boxtimes\alpha_i)$
 by the correspondence action. The cross terms vanish and each
 parenthesis has square $-2$ by the sign rule in cup products.
 
-Twisting by a degree-$d$ divisor from each factor preserves the
+Twisting by a degree-$`d`$ divisor from each factor preserves the
 endomorphism. By [Riemann–Roch on the surface](https://www.math.umd.edu/~pbrosnan/notes/Surfaces/sect0017.html)
 the resulting Euler characteristic is
+
 $$
-              (d+1-64)^2-c^2\cdot1558 .
+(d+1-64)^2-c^2\cdot1558 .
 $$
+
 Here the mixed class is orthogonal to both fibres and the
-canonical class. For $d>126$ the second cohomology vanishes by
+canonical class. For $d\gt126$ the second cohomology vanishes by
 Serre duality, since the dual twist by the canonical class has
 negative degree on a general fibre. For $(c,d)=(3,182)$ the
 Euler characteristic is 139, and for $(9,420)$ it is 1251.

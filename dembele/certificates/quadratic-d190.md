@@ -15,17 +15,21 @@ candidate scalar action. Write $\beta(x,y)$ for the binary exponent
 of the Weil pairing. Let $u_y$ be the normalized Weil value of a
 nonzero vector $y$, and $a_L=\sum_{y\in L,\ y\ne0}u_y$. For $a\ne0$,
 $b\in k$ define
-$$
+
+```math
  H_{a,b}(L)=
  \sum_{\substack{y\notin L\\ z+a y\in L}}
        (-1)^{\beta(b z,y)} u_y u_z.
-$$
+```
+
 Here $z$ is automatically nonzero and outside $L$. There are 256
 choices for $z$ given $y$. These include $z=ay$. Use $\gamma$ of
 mask 156 and form
+
 $$
- h_b(L)=\sum_{j=0}^7 H_{\gamma^{2^j},b^{2^j}}(L).
+h_b(L)=\sum_{j=0}^7 H_{\gamma^{2^j},b^{2^j}}(L).
 $$
+
 When both points lie on $L$, doubling and inversion leave only 20
 distinct quadratic correlations. The new sums provide enough columns
 to complete $1,a_L$ to a basis using just quadratics.
@@ -44,18 +48,22 @@ as in D188.
 
 Use the script-12 field of masks to present $k$. The map back to
 the original labels is
+
 $$
- (x,y)\longmapsto x(1,132)+y^{16}(1,203).
+(x,y)\longmapsto x(1,132)+y^{16}(1,203).
 $$
+
 All arithmetic in this formula is in the binary field. In the
 new coordinates the proposed scalar multiplication acts in the
 ordinary way on both entries. Frobenius acts by $(t,t^{-1})$.
 [quadratic190.py](../pivot/theta/quadratic190.py) constructs
 $\ell(c)=\beta((1,0),(0,c))$ and verifies on every pair of vectors
 of the 16-element binary basis that
+
 $$
- \beta((x,y),(z,w))=\ell(xw+yz).
+\beta((x,y),(z,w))=\ell(xw+yz).
 $$
+
 It checks that $c\mapsto\chi_c$, with
 $\chi_c(r)=(-1)^{\ell(cr)}$, enumerates all 256 additive characters.
 
@@ -63,11 +71,13 @@ Choose $e$ on $L$ and $f$ with $\det(e,f)=1$. For nonzero $s$,
 write $y=(r/s)e+sf$. The admissible $z$ have the form
 $(v/(as))e+as f$. The sign is $\chi_{ab}(r)\chi_{b/a}(v)$.
 Thus, with
+
 $$
  W_L(s,c)=\sum_{r\in k}\chi_c(r)u_{(r/s)e+sf},
  \qquad
  H_{a,b}(L)=\sum_{s\ne0}W_L(s,ab)W_L(as,b/a),
 $$
+
 one Walsh transform of each of 255 rows supplies every needed
 character at once. There is no division by 256 in this convention.
 The grid of 65,280 points is checked to complement the D186 line.
@@ -86,26 +96,32 @@ The trace pairing is nondegenerate, so $B$ is invertible modulo 673.
 ## A second calculation of every quadratic trace
 
 For a scalar $b$, define
+
 $$
  F_b=\sum_{y,z\ne0}(-1)^{\beta(bz,y)}u_yu_z,\quad
  C(a)=\sum_{y\ne0}u_yu_{ay},\quad
  L_2=\sum_L a_L^2.
 $$
+
 A pair of independent vectors contributes for exactly one line,
 the span of $z+ay$. For dependent vectors $z=cy$ with $c\ne a$
 that line contains $y$, so there is no contribution. For $z=ay$
 all 256 lines other than $ky$ contribute. The sign for a dependent
 pair is positive. It follows that
+
 $$
- \sum_L H_{a,b}(L)=F_b-L_2+256 C(a).
+\sum_L H_{a,b}(L)=F_b-L_2+256 C(a).
 $$
+
 The $C(a)$ in this expression are [D188 offsets](../pivot/results/theta_d188/offsets.json).
 Compute $F_b$ without constructing lines. Extend the input array by
 zero at the zero vector solely for this Fourier transform. On the
 whole binary group of 65,536 vectors take
+
 $$
- \widehat u(x)=\sum_z(-1)^{\beta(z,x)}u_z.
+\widehat u(x)=\sum_z(-1)^{\beta(z,x)}u_z.
 $$
+
 The identity for $\ell$ gives
 $F_b=\sum_{y\ne0}u_y\widehat u(by)$. The computation in
 [fourier190.py](../pivot/theta/fourier190.py) uses one coordinate at a
@@ -169,7 +185,7 @@ overlap between the first row of $C$ and the second row of $B$.
 
 For the [D188 ideal generator](grouping-d188.md) $a+b\sqrt 2$ at
 training precision $n$, a coordinate bound $H$ is exhaustive if
-$2H(|a|+2|b|)<673^n$. [bounds190.py](../pivot/theta/bounds190.py)
+$2H(|a|+2|b|)\lt673^n$. [bounds190.py](../pivot/theta/bounds190.py)
 checks this inequality for $H=2^{2252}$ at 480 digits and
 $H=2^{2328}$ at 496 digits. It tests the boundary and rejection of
 changed held-out digits on constructed examples at precision 512.

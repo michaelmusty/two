@@ -9,8 +9,8 @@ Section 1 only needs the polynomial. Sections 2 and 3 use the
 The [real-root calculation](../pivot/theta/signature197.py) works in
 $\mathbf Z[\sqrt2]$. Every root has absolute value below $2^{408}$.
 For each embedding, apply Descartes' rule on the two intervals
-parametrized by $X=\pm 2^{408} t$ for $0<t<1$.
-In the degree-$n$ Bernstein basis with $n=257$ the coefficients of
+parametrized by $X=\pm 2^{408} t$ for $0\lt t\lt1$.
+In the degree-$`n`$ Bernstein basis with $n=257$ the coefficients of
 $t^i$ at positions $j\ge i$ are $\binom ji/\binom ni$ by the binomial
 theorem. Clear the denominators and bisect by de Casteljau's rule,
 adding successive adjacent coefficients and scaling by powers of two.
@@ -50,13 +50,15 @@ The residue field is $\mathbf F_8$ and $v_M(2)=8$. Write an element
 of $Y^-$ as a unit congruent to 1 modulo $\beta$, using invariance
 of the valuation parity and bijectivity of squaring on the residue
 field. If its leading depth $j$ is even and below 16, multiplication
-by a square removes that term. At odd depth $j<16$ a leading term
+by a square removes that term. At odd depth $j\lt16$ a leading term
 cannot be removed, since the first term of $(1+y)^2-1$ below depth
-16 has even valuation. For $j=2h+1<16$, write the class as
+16 has even valuation. For $j=2h+1\lt16$, write the class as
 $1+b\beta^j$ with $b$ a unit. Then
+
 $$
-     t=(\sqrt{1+b\beta^j}-1)/\beta^h
+t=(\sqrt{1+b\beta^j}-1)/\beta^h
 $$
+
 satisfies an Eisenstein polynomial $t^2+(2/\beta^h)t-b\beta=0$.
 Its different exponent, and hence the conductor of the quadratic
 character, is $16-2h=17-j$. At depth 16 or greater the substitution
@@ -67,13 +69,15 @@ Since the last break over $M$ is 15, $X$ contains a character of
 conductor 16, thus of depth 1. Indeed some character is nontrivial
 on the last group and upper numbering respects the quotient.
 Take $\tau$ generating the order-eight inertia subgroup of
-$\operatorname{Gal}(M/\mathbf Q_2)$, acting as cubing on the
+$\mathrm{Gal}(M/\mathbf Q_2)$, acting as cubing on the
 cyclotomic parameter and fixing the unramified cubic subfield.
 Then
+
 $$
  \tau\beta=\beta^3-3\beta,\qquad
  \tau\beta/\beta=1+\beta^2-4 .
 $$
+
 The space $X$ is stable under $\tau$ by normality. For a unit of
 odd leading depth $j\le13$, the quotient of its transform by itself
 has leading depth $j+2$. Expand in powers of $\beta$ with coefficients
@@ -98,13 +102,15 @@ exponent $\sum_{j=1}^8 2j\cdot3\cdot4^{j-1}=1004886$ over $M$.
 The ramification index over $\mathbf Q_2$ is $8\cdot4^8=2^{19}$
 and the residue degree is 3. The field $F$ has discriminant $2^{31}$
 by the tower of quadratic steps of D193. Consequently
+
 $$
- \log_2\operatorname{rd}(L)=
+ \log_2\mathrm{rd}(L)=
  \frac{31}{8}+\frac{1004886}{8\cdot4^8}
  =\frac{1518251}{262144}.
 $$
-This gives $\operatorname{rd}(L)=55.394388728\ldots$ and
-$|\operatorname{disc}(L)|=2^{13041278786884950}$.
+
+This gives $\mathrm{rd}(L)=55.394388728\ldots$ and
+$|\mathrm{disc}(L)|=2^{13041278786884950}$.
 The root discriminant attains the upper bound calculated by
 [Serre](https://arxiv.org/pdf/0811.4379#page=8).
 This is the exact value for the explicit polynomial. The

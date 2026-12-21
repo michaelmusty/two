@@ -3,18 +3,22 @@
 20 December 2026. D209. Proof draft. Put $F=\mathbf Q(\zeta_{32})^+$,
 let $v$ be its dyadic prime, and use the explicit cubic $\pi:Y\to C$
 of [D181](good-reduction-proof-d181.md). Put
+
 $$
- B=J_Y/\pi^*J_C,\qquad K=F(B[2]).
+B=J_Y/\pi^*J_C,\qquad K=F(B[2]).
 $$
+
 Write $D$ for Dembélé's field and $L$ for the splitting field of the
 [degree-514 polynomial](field-d193.md). All fields lie in one
 algebraic closure.
 
 **Conditional theorem.** Suppose there is a unital number field
+
 $$
-                  E\subseteq\operatorname{End}^0_F B,
-                  \qquad [E:\mathbf Q]=48.                 \tag{*}
+                  E\subseteq\mathrm{End}^0_F B,
+                  \qquad [E:\mathbf Q]=48.\qquad (*)
 $$
+
 Equivalently, it suffices to give one rational endomorphism over
 $F$ with irreducible minimal polynomial of degree 48. Then
 
@@ -25,13 +29,13 @@ $F$ with irreducible minimal polynomial of degree 48. Then
 * $D\subseteq K$. Under $(*)$ we have $L=D$ if and only if
   $L\cap K\ne F$.
 
-The connected norm kernel is isogenous to $B$ over $F$, so $(*)$
+The connected norm kernel is isogenous to $B$ over $F$, so $`(*)`$
 can also be checked there. The proof uses the **quotient** to
 produce an actual rational 3-torsion point. Compared with
 [D205, section 6](switch-d205.md#6-a-way-to-apply-this-to-the-explicit-curve),
 the assumption on endomorphisms no longer requires total reality.
 We deduce the dyadic type and the full Frobenius polynomial from it.
-**Both $(*)$ and the intersection remain open.** No modular
+**Both $`(*)`$ and the intersection remain open.** No modular
 interpretation for the explicit curves is used.
 [D210](geometric-d210.md) gives equivalent conditions over the
 algebraic closure using a second count at 97.
@@ -41,15 +45,19 @@ algebraic closure using a second count at 97.
 At every prime $\mathfrak q$ above 31 the residue field is
 $\mathbf F_{31}$. For arithmetic Frobenius on the covariant Tate
 module of $B$, with coefficient prime different from 31, put
-$t_m=\operatorname{Tr}(\mathrm{Frob}_{\mathfrak q}^m)$. The
+$t_m=\mathrm{Tr}(\mathrm{Frob}_{\mathfrak q}^m)$. The
 Jacobian trace formula gives
-$$
- t_m=\#C(\mathbf F_{31^m})-\#Y(\mathbf F_{31^m}).
-$$
+
+```math
+t_m=\#C(\mathbf F_{31^m})-\#Y(\mathbf F_{31^m}).
+```
+
 Without using $(*)$ we obtain
+
 $$
- t_1=50-68=-18,\qquad t_2\le 1954-2798=-844<0.             \tag{1}
+t_1=50-68=-18,\qquad t_2\le 1954-2798=-844<0.\qquad (1)
 $$
+
 The [calculation](../pivot/theta/prym209.py) uses the exact equations
 of D181 and the [saved certificate](../pivot/results/theta_d209/counts.json)
 records the input hashes. We use D181 for smooth good reduction and
@@ -74,10 +82,12 @@ No earlier fibre counts are used.
 
 **Fibres over the prime field.** In a local trivialization the
 equation and discriminant are
+
 $$
  2Z^3+3aZ+b=0,\qquad a=F_4,\quad b=F_7/\ell,\quad
  \Delta_Z=-108(2a^3+b^2).
 $$
+
 We divide the stored integer coefficient vectors by their individual
 contents as specified in [the scale file](../pivot/results/cubic_contents.m).
 Where $\ell\Delta_Z$ is defined and nonzero, enumerate the 31 choices
@@ -122,7 +132,7 @@ The rational Betti homology at a real embedding of $F$ has rank two
 over $E$. Complex conjugation $c$ commutes with $E$ and anticommutes
 with the real complex structure $J$. Thus its two eigenspaces have
 equal dimension, each of rank one over $E$. The centralizer of $E$
-in $\operatorname{End}^0_F B$ acts faithfully on the plus line.
+in $\mathrm{End}^0_F B$ acts faithfully on the plus line.
 Indeed any element vanishing there vanishes also on the minus line
 by commutation with $J$ after extension to $\mathbf R$. The centralizer
 is therefore $E$ itself.
@@ -148,7 +158,7 @@ Weil numbers. In particular $a_{\mathfrak q}$ is integral.
 
 Take $p=3$. The variety $B$ has good reduction at every odd prime
 by D181 and the isogeny decomposition. Each $V_i$ is crystalline at
-3 of labelled weights $\{0,1\}$ with the cyclotomic character of
+3 of labelled weights $`\{0,1\}`$ with the cyclotomic character of
 weight one. Indeed at each real place complex conjugation interchanges
 the Hodge summands while preserving the $E$-idempotents after scalar
 extension. Thus each summand has both Hodge numbers one. These are
@@ -191,12 +201,14 @@ topological generator since $v_2((-31)^{2^n}-1)=5+n$.
 Fix such a prime $\mathfrak q$, write $a=a_{\mathfrak q}$,
 $u=d_{\mathfrak q}/31$ and $s=a^2-62u$. The order of the root
 of unity $u\in E$ therefore equals the order of $\theta_i$. By
-(1) we have $\operatorname{Tr}_{E/\mathbf Q} a=-18$ and
-$\operatorname{Tr}_{E/\mathbf Q}s<0$. At each complex embedding
+(1) we have $`\mathrm{Tr}_{E/\mathbf Q} a=-18`$ and
+$\mathrm{Tr}_{E/\mathbf Q}s\lt0$. At each complex embedding
 the two Frobenius roots have absolute value $\sqrt{31}$, giving
+
 $$
-                    a=u\bar a,\qquad s=u^2\bar s.
+a=u\bar a,\qquad s=u^2\bar s.
 $$
+
 Here conjugation is in $\mathbf C$ at each embedding.
 
 * Order at least eight would put $\mathbf Q(\zeta_8)$ in $E$.
@@ -234,7 +246,7 @@ by taking closures and forgetting coefficients. This is impossible.
 The special fibre of the connected part's torsion is connected,
 as are subquotients, and the unique model of the trivial constituent
 is étale by [Raynaud, Theorem 3.3.3](https://www.numdam.org/article/BSMF_1974__102__241_0.pdf#page=29)
-since $e=1<3-1$. Here a lattice inside the connected Tate module
+since $e=1\lt3-1$. Here a lattice inside the connected Tate module
 can be taken saturated over the coefficient integers, so its
 reduction embeds in a sum of copies of connected torsion after
 forgetting coefficients. The determinant rules out a two-dimensional
@@ -300,8 +312,8 @@ lattice has $T_{31}$ polynomial $X^{10}$. The systems occur in the
 semisimplification of $B[2]$ by independence of lattice under
 isogeny. Hence $D\subseteq K$.
 
-Now suppose $L\cap K\ne F$. Since $\operatorname{Gal}(L/F)=S^2$
-with $S=\mathrm{SL}_2(\mathbf F_{256})$ simple, we obtain a quotient
+Now suppose $L\cap K\ne F$. Since $\mathrm{Gal}(L/F)=S^2$
+with $`S=\mathrm{SL}_2(\mathbf F_{256})`$ simple, we obtain a quotient
 onto $S$ of the action on $B[2]$ cutting out one of the two simple
 subfields of $L/F$. This quotient factors through the semisimplified
 action, since its kernel of semisimplification is a 2-group. Over
