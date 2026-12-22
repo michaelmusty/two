@@ -22,6 +22,11 @@ after setup and a largest peak RSS of 2,033,520 KiB. The
 [audit history](../pivot/results/theta_d187/checkpoints.csv) ends with
 3,855 distinct records in closed batches and zero failed attempts.
 
+The [timing comparison](../../writeup/timings.md) includes the
+pilot batches in the elapsed time and uses Magma's internal CPU
+clock for both precisions. On that basis D187 took 27 h 06 min
+40 s and used 522.09 CPU-hours.
+
 The [complete local archive](../pivot/results/theta_d187/values.jsonl.gz)
 has SHA-256 `597c6e92a63b67b5d571659868601fbab5f621f8372b1f20f13ebd5cc1513ca8`.
 The [offline check](../pivot/theta/verify187.py) passed after the client

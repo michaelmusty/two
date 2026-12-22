@@ -1,5 +1,23 @@
 # Decision log
 
+## Reporting the cost of the original polynomial
+
+**22 December 2026.** Use the [measured intervals and CPU totals](writeup/timings.md)
+in the paper and map. Time the two normalized Weil runs from first
+worker to last exit, including the two D187 pilot batches. Count
+the four later precision trials once, separately. The 512-digit run
+reused two trial values. The controller change preserved eight
+live jobs, so use the last Magma CPU reading per batch for both
+runs. This gives 522.09 and 1,486.40 CPU-hours in about 27 and
+103 elapsed hours respectively.
+
+Keep earlier attempts, the reconstruction timer and later proofs
+separate. D170–171 projected 34 CPU-days for the 852-digit run.
+The [completed point timings](dembele/pivot/results/timings/laurent.csv)
+give 54.93 CPU-days at 852 digits. The failed Laurent ratios and
+the successful normalized Weil functions used the same model at
+different working precisions.
+
 ## Lifting new line sums for issue 3
 
 **22 December 2026.** The [local test](dembele/pivot/height/local.md)
@@ -1690,10 +1708,12 @@ bits (about 7100 bits in all), or p_1 is not in F, or the lifted
 values are not the values of one global function at torsion points
 (the residual checks prove each record solves its own system mod
 673^852; they do not test that). The data do not separate these.
-Factor 4 in precision cost about 34 CPU-days and gave no change in
+We budgeted about 34 CPU-days for four times the precision and saw no change in
 the picture, so another factor 4 (N = 3408; not costed, and about
 14 GB per job if memory scales with N) is not justified without an
 independent estimate of the height or a test of the assumptions.
+*Timing correction, 22 December.* The [per-point records](writeup/timings.md#what-came-before-the-two-runs)
+give 54.93 CPU-days before setup and lost work.
 *Not chosen yet:* the next step. Candidates: (a) a test that does
 not depend on height, e.g. an algebraic relation that the lifted
 values must satisfy if they come from one function on V_b defined

@@ -44,6 +44,11 @@ and paused. Neither theorem depends on it.
   [choice of lines](../../dembele/certificates/grouping-d188.md),
   [quadratic functions](../../dembele/certificates/quadratic-d190.md)
   and [matrix reconstruction](../../dembele/certificates/production-d191.md).
+* [Computation times](../timings.md) give the measurements behind
+  Sections 6.2–6.5. The two runs at 213 and 512 digits took about
+  27 and 103 hours on Châtelet
+  (522 and 1,486 CPU-hours). Reconstruction of the degree-257
+  equation then took about 30 minutes on the program's timer.
 
 ## After the first equation
 

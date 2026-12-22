@@ -14,6 +14,12 @@ checked by their completion markers, full rows and hashes. The two
 pilots complete the count. Restoring from the Mac reproduced the
 uncompressed archive digest.
 
+The [timing record](../../writeup/timings.md) covers both full runs.
+The 512-digit workers ran for 102 h 56 min in parallel and used
+1,486.40 CPU-hours on their Magma clocks, including the eight
+batches that changed controllers. The [reconstruction timer](../pivot/results/timings/milestones.txt)
+reported 1,798.7 seconds through the irreducibility check.
+
 [Both cubes](../pivot/results/theta_d191/cubes.json) and
 [all 66,306 entries](../pivot/results/theta_d191/recognition.json)
 passed the 480, 496 and 512 digit checks. The common scale was $S=4D$.

@@ -1,5 +1,18 @@
 # Session handoff
 
+**22 December 2026 · Timing data for the original discovery.**
+For Sections 6.2–6.5 and [map steps 8–13](writeup/explorer.md#maintaining-the-map),
+see [the timing record](writeup/timings.md) and
+[source notes](REFERENCES.md#original-computation-times). Check
+the totals with `python3 -B dembele/pivot/theta/timings.py`.
+The two main lifts used about 130 elapsed hours across two runs.
+The 1,798.7-second timer ends with the degree-257 equation and
+its checks. No separate runtime was recorded for the degree-514
+norm. The November planning notes estimated 34 CPU-days.
+Use the measured 54.93 CPU-days for the completed
+852-digit point calculations. The PDF and published map have
+not yet incorporated these timings. Issue 3 continues below.
+
 **22 December 2026 · Issue 3, 112-digit run active on Châtelet.**
 Start with [the decisions](DECISIONS.md#lifting-new-line-sums-for-issue-3),
 [sources](REFERENCES.md#sources-for-the-new-line-sums) and

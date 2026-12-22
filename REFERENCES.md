@@ -1,5 +1,23 @@
 # References and attributions
 
+## Original computation times
+
+**22 December 2026.** The [timing note](writeup/timings.md) uses
+the project's own measurements. The [Laurent ratios](dembele/pivot/results/timings/laurent.csv)
+come from script 17, including the completed prefixes saved by
+[full4.sh](dembele/pivot/full4.sh). The [Weil timings](dembele/pivot/results/timings/weil.csv)
+come from [script 55](dembele/pivot/theta/55_Y_batch.m), checked
+against the [D187](dembele/pivot/results/theta_d187/batches.json)
+and [D191](dembele/pivot/results/theta_d191/batches.json) manifests
+and [D192 handover](dembele/pivot/results/theta_d192/complete.json).
+The [milestones](dembele/pivot/results/timings/milestones.txt)
+preserve the controller and watcher excerpts and the dates of
+the original polynomial files. The [reconstruction timer](dembele/pivot/theta/reconstruct191.py)
+covers the local calculation through the irreducibility check.
+The [extraction](dembele/pivot/theta/extract_times.py) and
+[accounting](dembele/pivot/theta/timings.py) scripts record how we
+distinguish CPU time, elapsed time and file dates.
+
 ## Sources for the new line sums
 
 **22 December 2026.** The [revision notes](writeup/reduction.md)

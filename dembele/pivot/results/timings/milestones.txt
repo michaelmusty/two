@@ -1,0 +1,29 @@
+# Châtelet, theta_d187/campaign.log (first two and last lines, then log mtime)
+D187 controller PID 1015211 2026-12-14 17:45:08 UTC
+Initial coverage 4 of 3855, 241 batches, concurrency 20
+DONE|D187
+Last modification 2026-12-15T20:42:31Z
+
+# Châtelet, theta_d191/campaign.log (first line) and campaign192.log (last line)
+2026-12-16T00:47:16Z D191 PID 733481 CPU limit 604800
+2026-12-20T07:43:46Z FULL COVERAGE d3783e0e3781afb199dc2439e68d9cdccde6d247a4ec4a2d3f6366368a9f692b
+
+# Mac, theta_d191/backup/watch.log (final mirror and reconstruction, progress lines abridged)
+2026-12-20T08:48:02Z 3855 distinct checked, including 2 pilots, 3725 in closed batches, 53.31 GiB free locally
+Full archive and batch manifest mirrored.
+Backup complete. Starting the 512-digit analysis.
+All 3855 records checked at 512 digits. Computing direct norms.
+Recognized point and line cubes True True
+Nodes 33 of 33 in 783.37 seconds
+D190 matrices agree through 213 digits. All 258 direct coefficients checked at 512 digits.
+Recognized by degree [1, 2, 257, 511, 32895, 32640] out of [1, 2, 257, 511, 32895, 32640]
+Split primes 8937 of 8937
+Exact determinant quotient checked against all local coefficients.
+Irreducible reduction prime 31
+Verified exact coefficients at 512 digits. Irreducibility witness {'prime': 31, 'sqrt2': 23, 'degrees': [257]}
+Finished in 1798.7 seconds.
+
+# Mac, original local files on 22 December 2026 (UTC birth time to the second, SHA-256, path)
+2026-12-20T10:33:35Z 5cf8054257a8f935076a99f7cc034aab7f150bfac063004dc7b95be7581cf3df theta_d191/polynomial257.json
+2026-12-20T12:42:43Z 0a5abd836531972c706429fae5ea55e654ee26bd7e30a12fbc4347de7cec4591 theta_d193/polynomial514.json
+2026-12-20T12:42:54Z ed1df7c1f9f8875f3aa6fbfe454b076f4c2a0ad1de61bacfd381fadc4dc45e82 theta_d193/norm.json

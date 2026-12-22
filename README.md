@@ -60,6 +60,11 @@ the [degree-257 factor over the quadratic field](dembele/pivot/results/theta_d19
 and explicit integer data. They require no geometric or modularity
 assumptions. See the [offline verification instructions](dembele/pivot/theta/README.md#d195-through-d198).
 
+The [computation log](writeup/timings.md) traces the original
+equation from the torsion points to the integer polynomial.
+The two main lifting runs took about 27 and 103 hours on Châtelet,
+using about 2,008 CPU-hours in parallel.
+
 For smaller defining equations, see the [degree-514 reduction table](dembele/pivot/height/README.md).
 Each equation includes a map back to the original field. Finding
 the canonical `polredabs` equation remains [open](https://github.com/michaelmusty/two/issues/3).

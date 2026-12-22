@@ -38,6 +38,16 @@ underlying project records for the main choices.
 | 14–17 | [Theorem A](explicit-field/opening.md#2-proof-of-theorem-a), [group](explicit-field/group.md) and [local calculation](explicit-field/local.md) |
 | 18 | [Scope of the identification with Dembélé’s extension](explicit-field/opening.md#1-introduction) |
 
+The [timing record](timings.md) covers steps 8–13. For
+[the choice of function](https://michaelmusty.github.io/two/#map/weil),
+the November ratios still failed after 1,318 CPU-hours of point
+calculations at 852 digits. For the
+[quadratic basis](https://michaelmusty.github.io/two/#map/quadratic),
+the 512-digit run took about 103 hours with up to 16 workers.
+The 30-minute reconstruction at
+[step 13](https://michaelmusty.github.io/two/#map/polynomial)
+ends with the degree-257 polynomial and its checks.
+
 For work after step 13, see [the search for a shorter equation](reduction.md).
 It pairs the existing step IDs with the corresponding manuscript
 sections, sources, checks and unresolved questions. A future branch
