@@ -1,5 +1,44 @@
 # Decision log
 
+## Lifting new line sums for issue 3
+
+**22 December 2026.** The [local test](dembele/pivot/height/local.md)
+at 2 gave inconsistent indices. To measure the denominator of a
+line sum directly, use the [known integral basis](dembele/pivot/height/portable.md)
+and solve for one element from 257 traces. The field construction
+needed 512 digits at 673. The [new control](dembele/pivot/height/mixed112.md#control-on-aa)
+recovered the original AA sum with 104 digits and checked eight
+more. We chose 112 digits for the new computation. There is no
+a priori height bound for the new columns.
+
+* **Lift CC and recover AC.** D187 already supplies AA. The sign
+  from the [common pencil modulo 673](dembele/pivot/height/mixed673.md)
+  determines AC by Hensel lifting at every point. A [second
+  determinant calculation](dembele/pivot/height/mixed112.md#a-second-determinant-formula)
+  agreed on the pilots. CC cost slightly less and retained D187's
+  checks. This choice requires one new pass over 3,855 orbits.
+* **Test the scale two ways.** Fit the denominator along with the
+  numerator from [eight pairs of residues](dembele/pivot/height/mixed112.md#finding-the-denominator).
+  Separately supply multiples of the predicted scales. The first
+  test can succeed if a predicted prime or multiplicity is wrong.
+  The AA control found the exact denominator, including
+  $2^{31}3^{24}$, and all 514 coordinates. We also checked that a
+  change to digit 111 is detected.
+* **Compare the full integral spans.** The [degree-17 control](dembele/pivot/height/functions17.md#minimum-for-all-six-products-together)
+  improved after combining two columns and dividing by 8.
+  The [new comparison](dembele/pivot/height/mixed112.md#comparing-the-integral-combinations)
+  allows arbitrary coefficients in $K$ subject to integrality.
+  For AA alone the centered original generator is already optimal
+  up to sign. A separate artificial example recovered the known
+  pass-six generator using a coefficient denominator of 16.
+
+The [replay](dembele/pivot/results/height/mixed112/check.log)
+covers the pilots and controls. The complete AC and CC comparisons
+are pending. The paper still uses D193. See the [revision notes](writeup/reduction.md)
+for how these choices relate to the original discovery and proof.
+
+## Earlier decisions
+
 **2026-12-22. Bound cancellation before lifting new torsion values.**
 We tested the original [D190 quadratic functions](dembele/pivot/height/torsion.md)
 as field elements in the newly certified integral basis. The two

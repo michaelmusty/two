@@ -45,6 +45,14 @@ and paused. Neither theorem depends on it.
   [quadratic functions](../../dembele/certificates/quadratic-d190.md)
   and [matrix reconstruction](../../dembele/certificates/production-d191.md).
 
+## After the first equation
+
+The [notes for revising Sections 6 and 7](../reduction.md) link each
+later decision about smaller generators to the relevant discovery
+step, attribution and calculation. The current draft uses D193.
+The minimal degree in Theorem A and the search for the shortest
+generator of the root field are separate questions.
+
 ## Changes to review
 
 The new arguments below postdate the [review of D193–D199](../../dembele/certificates/review-d193-d199.md#3-what-this-review-does-not-cover).

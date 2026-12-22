@@ -44,6 +44,24 @@ const html = read("index.html");
 for (const [,id] of html.matchAll(/href="#map\/([^"]+)"/g)) {
   assert(order.has(id), "Unknown deep link " + id);
 }
+// Check the connections between the revision notes, map and manuscript.
+const notes = fs.readFileSync(path.join(__dirname, "reduction.md"), "utf8");
+const manuscript = fs.readFileSync(path.join(__dirname, "explicit-field/discovery.md"), "utf8");
+const sections = new Map();
+for (const [,title,number] of manuscript.matchAll(/^### ((\d+\.\d+)\. .+)$/gm)) {
+  sections.set(number, title.toLowerCase().replace(/[.?]/g, "").replaceAll(" ", "-"));
+}
+const links = notes.split("\n").filter(row => row.startsWith("| [§"));
+assert(links.length, "Missing paper and map references in the reduction notes");
+for (const row of links) {
+  const paper = row.match(/\[§([\d.]+)\]\(explicit-field\/discovery\.md#([^)]+)\)/);
+  const map = row.match(/https:\/\/michaelmusty\.github\.io\/two\/#map\/([^)]+)/);
+  assert(paper && map && order.has(map[1]), "Missing section or map step in " + row);
+  assert.equal(sections.get(paper[1]), paper[2], "Stale manuscript heading for " + map[1]);
+  assert(steps[order.get(map[1])].section.split(", ").includes(paper[1]),
+    "The map and revision notes cite different sections for " + map[1]);
+}
+console.log("Checked " + links.length + " manuscript and map references in the reduction notes.");
 const assets = new Set([...html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)].map(m => m[1]));
 assert.deepEqual(fs.readdirSync(dir).sort(), ["index.html", ".nojekyll", ...assets].sort(),
   "Review the files that would be published by Pages");

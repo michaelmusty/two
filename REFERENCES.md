@@ -1,5 +1,42 @@
 # References and attributions
 
+## Sources for the new line sums
+
+**22 December 2026.** The [revision notes](writeup/reduction.md)
+connect these sources to the paper sections and existing map steps.
+The [paper bibliography](writeup/explicit-field/verification.md#references)
+and [map data](docs/research.js) give the original discovery sources.
+
+* **Representation and lifting.** Kamal Khuri-Makdisi's
+  [evaluation representation](https://arxiv.org/abs/math/0409209)
+  and Nicolas Mascot's [torsion lifting strategy](https://arxiv.org/abs/1808.03939)
+  informed Section 6.2. The [new calculation](dembele/pivot/height/mixed_lift.py)
+  reuses the project's Newton solve, D187 batch checks and D190
+  precision changes. The AA input is the [D187 archive](dembele/certificates/trace-d187.md).
+* **Functions and signs.** Jean-Marc Couveignes and Tony Ezome,
+  [Sections 2.5–2.6](https://arxiv.org/pdf/1409.0481#page=7),
+  supplied the determinant method adapted in [D186](dembele/certificates/normalized-weil-d186.md#avoiding-divisor-factorization).
+  For the motivation to change functions see [Derickx, van Hoeij
+  and Zeng, Table 2](https://arxiv.org/pdf/1312.6819#page=8).
+  The [symmetric-square determinant test](dembele/pivot/height/mixed112.md#a-second-determinant-formula)
+  and its use to check signs on the [saved pilots](dembele/pivot/results/height/mixed112/pilot.json)
+  are project calculations.
+* **Two uses of degree 17.** The [17T7 paper, Remark 4.3.13](https://arxiv.org/pdf/2411.07857#page=25)
+  credits Mascot's scalar-sum computation. The [solvable field](dembele/pivot/height/functions17.md#the-control-field)
+  associated with Dembélé's genus-16 example uses [Elkies's equation](https://mathoverflow.net/questions/172148/degree-17-number-fields-ramified-only-at-2).
+  The factor-of-54 comparison and division by 8 are our tests on
+  the latter field.
+* **Recognition and verification.** The [D188 balanced ideal](dembele/certificates/grouping-d188.md#what-the-uniqueness-test-proves)
+  and [two-equation order certificate](dembele/pivot/height/portable.md#the-certificate)
+  supply the inputs for the [relative trace tests](dembele/pivot/height/mixed112.md#why-fewer-digits-suffice).
+  The denominator search uses [LLL, Section 1](https://ir.cwi.nl/pub/9304/9304D.pdf)
+  via PARI/GP. The inverse-row check, the bound for the remaining
+  coordinates and the [comparison over integral spans](dembele/pivot/height/mixed112.md#comparing-the-integral-combinations)
+  are deductions here. The last calculation uses the
+  [certified embedding error](dembele/pivot/height/pair-embeddings.md).
+
+## Earlier attributions
+
 **Cancellation in the original and mixed functions (2026-12-22).**
 The [quadratic basis calculation](dembele/pivot/height/torsion.md)
 uses the [D190 sums](dembele/certificates/quadratic-d190.md),

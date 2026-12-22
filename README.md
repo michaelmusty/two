@@ -63,6 +63,8 @@ assumptions. See the [offline verification instructions](dembele/pivot/theta/REA
 For smaller defining equations, see the [degree-514 reduction table](dembele/pivot/height/README.md).
 Each equation includes a map back to the original field. Finding
 the canonical `polredabs` equation remains [open](https://github.com/michaelmusty/two/issues/3).
+The [reduction notes](writeup/reduction.md) connect this search to
+the authors, methods and decisions in the paper and discovery map.
 
 **Global identification remains open.** A [proof draft for equality
 of the completions at 2](dembele/certificates/dyadic-equality-d200.md)

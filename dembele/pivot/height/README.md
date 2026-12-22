@@ -42,6 +42,13 @@ AC saves four powers of 3 relative to AA. Under the predicted
 odd-prime scales, AC has a smaller denominator if its required
 exponent at 2 is at most 33. The dyadic calculation remains open.
 
+The [112-digit calculation](mixed112.md) recovers the original AA
+denominator and all 514 coordinates from 104 digits. It proves
+that centering the original generator is optimal up to sign in
+$K+K\theta$. A run for AC and CC started on 22 December.
+The [paper and map notes](../../../writeup/reduction.md) connect
+these tests with the earlier choices of functions and lines.
+
 ## Earlier searches and exclusions
 
 The [three-generator calculation](centered.md) gave the old record

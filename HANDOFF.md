@@ -1,5 +1,65 @@
 # Session handoff
 
+**22 December 2026 · Issue 3, 112-digit run active on Châtelet.**
+Start with [the decisions](DECISIONS.md#lifting-new-line-sums-for-issue-3),
+[sources](REFERENCES.md#sources-for-the-new-line-sums) and
+[paper and map revision notes](writeup/reduction.md). The notes
+pair each decision with the relevant paper section, existing map
+step and evidence. Keep those three records and this handoff
+current together when a new result changes the story. The draft
+and the public map still describe the discovery of D193.
+
+**Checked.** The [short replay](dembele/pivot/height/mixed112.md)
+recovered the unscaled AA fraction, including its denominator,
+from 104 digits. All 514 coordinates matched with eight digits
+held back. The centered original generator is optimal up to sign
+in $K+K\theta$. The 112-digit comparisons on two torsion labels
+and the artificial saturation test passed. See the
+[transcript](dembele/pivot/results/height/mixed112/check.log).
+The [best known generator](dembele/pivot/height/followup.md) and
+the $T_2<3190$ bound are unchanged. The AC and CC results are pending.
+
+**Running.** At 18:08 UTC the controller started at 16 workers in
+`two_remote_magma/pivot_lift/theta_ac112`. A check at 18:30 UTC
+found 98 complete records including the pilot. To get live status
+from the repository root, run
+
+```bash
+python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/pivot_lift/theta_ac112 && python3 -B campaign.py --status && tail -n 5 run.log'
+```
+
+The process runs independently of this Mac. Each checked CC row
+can be reused. The watcher on this Mac copies complete rows to
+`dembele/pivot/results/height/mixed112/backup` every four minutes
+while connected. Check `watch.log` there and restart the
+[watcher](dembele/pivot/height/mixed112.md#off-host-recovery) if it
+has stopped. A separate restore recovered both a closed pilot
+and an in-progress batch. The original model and labels are in
+the existing D187 backup. Keep these and the proof archive
+separate from public commits.
+
+**After completion.** Check `run.rc` and `DONE|CC` in `run.log`.
+The detached launcher calls `mixed_check.sh` automatically using
+the checked trace matrices and embedding data. On Châtelet, look
+under `two_remote_magma/paper_reduce/relative514.5mVh1D/control17/mixedLift`
+for `final.rc`, `final.log`, `final/columns.gp` and
+`final/span/minima.gp`. The public [replay commands](dembele/pivot/height/mixed112.md#replay-on-châtelet)
+also work in a fresh directory. If the main controller needs a
+manual restart, run the analysis separately after it finishes.
+
+1. Check both new column names, each training precision, the
+   recovered denominators and the spans actually compared.
+   A missing column is inconclusive. Check the exponent 33
+   comparison against the odd factors actually observed.
+2. Verify any improved generator with the exact field map and
+   embedding tests before changing the record. Preserve the
+   distinction between a finite-precision match, a field identity
+   and global minimality.
+3. Publish the checked replay and update issue 3, the
+   [search table](dembele/pivot/height/README.md) and the linked
+   revision notes. Include unsuccessful experiments when they
+   explain a change of direction.
+
 **22 December 2026 · Issue 3, cancellation in torsion coordinates.**
 The projected record below is unchanged. The
 [exact quadratic-basis calculation](dembele/pivot/height/torsion.md)

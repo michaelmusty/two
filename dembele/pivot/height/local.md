@@ -1,5 +1,9 @@
 # The mixed torsion function at 2 and 3
 
+The [112-digit experiment](mixed112.md) tests the predicted
+scales using the known field. Its first control recovers the
+AA denominator without prescribing its factors.
+
 For the [evaluation points A and C](mixed673.md) the corrected
 calculation at 3 predicts theta intersection lengths **6 and 4**.
 The corresponding pole bounds are $3^{24}$ for AA, $3^{20}$ for

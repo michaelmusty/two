@@ -1,0 +1,73 @@
+# A shorter equation for the same field
+
+22 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
+[Search results](../dembele/pivot/height/README.md) ·
+[Decisions](../DECISIONS.md#lifting-new-line-sums-for-issue-3) ·
+[Attributions](../REFERENCES.md#sources-for-the-new-line-sums)
+
+The [draft](explicit-field/draft.pdf) and the [map](explorer.md)
+follow the route to the first polynomial, D193. The reduction work
+started after we had that equation. Its natural place in the paper is
+a short discussion after Section 6.6, with the reproducible checks
+in Section 7. On the map it can branch from
+[Recover the equation](https://michaelmusty.github.io/two/#map/polynomial).
+The exact proof of the field's properties continues to start from D193.
+
+## Two different questions about size
+
+Section 2 proves that 514 is the smallest degree of a polynomial
+with **this splitting field**. Issue 3 fixes the **root field**
+and asks for its shortest integral generator, using PARI's
+`polredabs` convention. Changing a generator can change the
+coefficients by thousands of bits while preserving both fields.
+
+The [pass-eight generator](../dembele/pivot/height/followup.md#equations-and-maps)
+has $T_2$ between 8,240,444.2666 and 8,240,444.2667. It minimizes
+$T_2$ up to sign among integral generators in the
+[15,354,111 tested pair spans](../dembele/pivot/height/followup.md#the-minimum-over-all-pairs).
+The [absolute bound](../dembele/pivot/height/polredabs-bound.md)
+puts the true minimum below 3,190. The smaller coefficient maximum
+of 3,375 bits belongs to a different translate. Neither is canonical.
+
+## Which choices would a reader want explained?
+
+The links in the first column identify existing steps. The other
+columns describe the later questions those steps raised.
+
+| Paper and map | Influence on the choice | What the project established |
+|---|---|---|
+| [§6.2](explicit-field/discovery.md#62-why-work-at-673) · [Lift the torsion](https://michaelmusty.github.io/two/#map/torsion) | Kamal Khuri-Makdisi's evaluation spaces and Nicolas Mascot's strategy of lifting torsion make it possible to reuse one representative per Frobenius orbit. | The [D187 archive](../dembele/certificates/trace-d187.md) already supplies AA. Computing just CC lets us lift the mixed product AC using the sign at 673. |
+| [§6.3](explicit-field/discovery.md#63-a-common-denominator-and-a-test-in-genus-16) · [A common pole](https://michaelmusty.github.io/two/#map/weil) | Jean-Marc Couveignes and Tony Ezome supplied the determinant method for evaluating functions on Jacobians. Changing the evaluation point has precedents in the [reduction literature](../dembele/pivot/height/ratios.md#where-the-literature-points). | The [common pencil](../dembele/pivot/height/functions17.md#a-mixed-evaluation-on-the-genus-64-curve) fixes signs. A [second determinant formula](../dembele/pivot/height/mixed112.md#a-second-determinant-formula) agrees through 112 digits on two labels. |
+| [§6.3](explicit-field/discovery.md#63-a-common-denominator-and-a-test-in-genus-16) · [A known answer at 31](https://michaelmusty.github.io/two/#map/elkies) | Lassina Dembélé's genus-16 result and Noam Elkies's degree-17 equation gave a field in which we could measure improvements exactly. | On this [solvable control](../dembele/pivot/height/functions17.md#minimum-for-all-six-products-together), combining two centered generators and dividing by 8 lowered $T_2$ by a factor of about 54. This is the reason to allow denominators in the new search. |
+| [§6.4](explicit-field/discovery.md#64-choosing-a-scalar-action) · [Choose 257 lines](https://michaelmusty.github.io/two/#map/lines) | Mascot's calculation in Remark 4.3.13 of the 17T7 paper suggested scalar sums. The 17T7 example and the solvable control play different roles. | We kept the [D188 slopes](../dembele/certificates/grouping-d188.md). All three functions [separate the lines modulo 673](../dembele/pivot/height/mixed673.md). This is a finite-field test. |
+| [§6.5](explicit-field/discovery.md#65-why-quadratic-functions-suffice) · [Why quadratics suffice](https://michaelmusty.github.io/two/#map/quadratic) | The D190 quadratic functions supplied enough coordinates to recover the field. Could a few of them also give a short generator? | [Every possible minimizer uses all 255](../dembele/pivot/height/torsion.md) in that particular basis. A function evaluated at a new point can have all those coordinates at once. |
+| [§6.5](explicit-field/discovery.md#65-why-quadratic-functions-suffice) · [Recover the equation](https://michaelmusty.github.io/two/#map/polynomial) | Once the [integral basis](../dembele/pivot/height/portable.md) is known, we can search for a single element using relative traces. | The [AA control](../dembele/pivot/height/mixed112.md#control-on-aa) recovered the original numerator and denominator using 104 digits and checked eight further digits. The original field construction used 512 digits. These are different computations. |
+
+## Material for the next revision
+
+**Suggested text after Section 6.6.** Once we had a defining
+equation, we could reverse the use of traces in Section 6.5.
+For a second function on the same lines, we computed its traces
+against the first 257 powers of the known generator, beginning
+with 1. Each trace provides a congruence over the quadratic
+subfield. In a test on the original line sum we recovered both
+its denominator and its 514 integral coordinates without prescribing
+the primes of the denominator. We verified uniqueness in an explicit
+size range. The test used the field already constructed.
+
+**Suggested map question.** Why go back to the curve after finding
+the polynomial? Translating the original generator and multiplying
+it by numbers in the quadratic subfield have a
+[provable limit](../dembele/pivot/height/mixed112.md#comparing-the-integral-combinations).
+The degree-17 test suggested changing the evaluation point and
+combining the resulting functions. The puzzle is whether the same
+cancellation occurs in degree 514.
+
+**What remains to report.** The [prediction at 3](../dembele/pivot/height/local.md)
+is conditional. The complete AC and CC values are pending. For each
+column record the denominator found without prescribed primes, any
+agreement with the predicted scale, which digits checked it, and
+the smallest certified $T_2$ in its span. If a column is missing,
+give the size range tested. A shorter generator needs its own field
+map. Canonicality needs a global minimum and the tie comparisons.
+None of these tests identifies the extension with Dembélé's.

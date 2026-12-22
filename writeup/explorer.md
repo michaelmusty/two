@@ -38,6 +38,12 @@ underlying project records for the main choices.
 | 14–17 | [Theorem A](explicit-field/opening.md#2-proof-of-theorem-a), [group](explicit-field/group.md) and [local calculation](explicit-field/local.md) |
 | 18 | [Scope of the identification with Dembélé’s extension](explicit-field/opening.md#1-introduction) |
 
+For work after step 13, see [the search for a shorter equation](reduction.md).
+It pairs the existing step IDs with the corresponding manuscript
+sections, sources, checks and unresolved questions. A future branch
+about changing generators can start at `#map/polynomial` while
+steps 14–17 continue to explain the proof for D193.
+
 Edit [research.js](../docs/research.js) to change the text, sources
 or arrows. Keep the step IDs stable so existing links such as
 `#map/quadratic` and `#map?find=Serre` keep working. The map and the
@@ -55,6 +61,9 @@ After editing `docs/`, run `node writeup/check-explorer.cjs --write-preview`
 and commit `writeup/ramified-at-2.html` with the source changes.
 Run `node writeup/check-explorer.cjs` to check the graph, references,
 root counts and agreement between the standalone copy and the site.
+The same check verifies that each link in the table of
+[revision notes](reduction.md) points to an existing map step and
+the manuscript section cited by that step.
 No package installation is needed.
 
 ## GitHub Pages
