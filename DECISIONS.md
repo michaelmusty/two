@@ -1,5 +1,29 @@
 # Decision log
 
+**2026-12-22. Reduce the 512 projected columns together.**
+The [relative reductions](dembele/pivot/height/relative514.md) and
+the tenth pass had found the same shortest generator. We kept
+the projection away from $1,\sqrt2$ but ran the existing
+[windowed BKZ code](dembele/pivot/reduce/h14_bkz_windows.py) on all
+512 projected rows. We saved the integer changes so that exact checks
+can start after the numerical search. Three passes at block size 62
+and three at 64 lowered the best $T_2$ by 14.39%. The new generator
+is [optimal up to sign over every pair](dembele/pivot/height/projected.md#the-minimum-over-all-pairs)
+from the enlarged list. The [absolute bound](dembele/pivot/height/polredabs-bound.md)
+excludes it as the canonical generator.
+
+**2026-12-22. Recover both the equation and the map from the same embeddings.**
+The [certified embedding calculation](dembele/pivot/height/pair-embeddings.md)
+already gives the images of the basis and the original generator.
+Increasing precision once lets us [recover new candidates](dembele/pivot/height/projected.md#recovering-a-polynomial-directly-from-the-embeddings)
+by enclosing integral polynomial coefficients. For passes three
+and six this agreed byte for byte with reconstruction at 41 primes.
+Keep the [GMP identity check](dembele/pivot/reduce/h11_verify_gmp.py)
+so that checking a field map needs only the public inputs, independently
+of the saved basis. Keep [four equations](dembele/pivot/height/projected.md#equations-for-the-same-field)
+because minimizing the largest coefficient alone raised $T_2$ to
+over 153 million.
+
 **2026-12-21. Check the odd part of PARI's order exactly (reduction session).**
 PARI's order for a reduced equation rests on treating an unfactored
 number of about a million bits as a prime. Alternatives: report only

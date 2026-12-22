@@ -1,5 +1,19 @@
 # References and attributions
 
+**Reducing modulo the quadratic subfield (2026-12-22).**
+The [six passes](dembele/pivot/height/projected.md#how-we-found-the-generator)
+use the projection from the [relative Hunter bound](dembele/pivot/height/polredabs-bound.md#a-bound-for-the-minimum)
+of Godwin and Martinet and the project's [windowed implementation](dembele/pivot/reduce/h14_bkz_windows.py)
+of BKZ with fpylll. See the polynomial reduction entry below for
+Chen and Nguyen and the software versions. The [integral basis](dembele/pivot/height/relative-order.md),
+[embedding error bounds](dembele/pivot/height/pair-embeddings.md)
+and [determinant test](dembele/pivot/height/pairs.md#why-denominators-cannot-help)
+come from the earlier calculations for this field. The new
+[reconstruction from intervals](dembele/pivot/height/projected.md#recovering-a-polynomial-directly-from-the-embeddings)
+uses Lagrange interpolation and the integrality of the conjugate sums.
+The [equations and field maps](dembele/pivot/results/height/projected/pass3/)
+are project computations checked with PARI/GP, GMP and Sage.
+
 **Evaluation points and their Serre duals (2026-12-21).**
 The [survey](dembele/pivot/height/survey.md) extends the
 [base-curve jet calculation](dembele/pivot/height/functions17.md#screening-base-points-with-jets)

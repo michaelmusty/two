@@ -2,20 +2,31 @@
 
 ## The search for the canonical polynomial
 
-The [three-generator calculation](centered.md) gives three choices of generator.
-Each linked file contains the absolute polynomial and a map to the
-original field. Coefficient lengths are in bits.
+The [six passes modulo the quadratic subfield](projected.md) lowered
+the best known $T_2$ by 14.39%. Each file below contains the absolute
+polynomial and a map to the original field. Coefficient lengths are
+in bits.
 
 | Choice | $T_2$ rounded | Largest coefficient | Total |
 |---|---:|---:|---:|
-| [Lowest $T_2$ found](../results/height/center60/pass9/centered.json) | 10,175,660 | 3,487 | 961,524 |
-| [Smallest maximum found](../results/height/center60/col5/height.json) | 31,399,728 | 3,410 | 1,007,705 |
-| [Improves all three measures over the first BKZ-60 equation](../results/height/center60/col1/budget.json) | 10,354,997 | 3,434 | 960,774 |
+| [Lowest $T_2$ found](../results/height/projected/pass6/centered.json) | 8,711,236 | 3,408 | 945,309 |
+| [Smallest total found](../results/height/projected/pass6/total.json) | 8,718,124 | 3,406 | 944,359 |
+| [Smallest maximum in the family below the old $T_2$ record](../results/height/projected/pass6/budget.json) | 8,734,658 | 3,404 | 947,924 |
+| [Smallest maximum found](../results/height/projected/pass6/height.json) | 153,056,260 | 3,402 | 1,085,786 |
 
-We prove the minimum of $T_2$ on the span of these three generators
-and 1 over $K=\mathbf Q(\sqrt2)$. The [absolute bound](polredabs-bound.md)
-places the canonical generator outside that span. The paper continues
-to use the D193 polynomial.
+The first row minimizes $T_2$ over the integral generators in the
+[spans of all 10,226,503 pairs](projected.md#the-minimum-over-all-pairs)
+of 4,523 classes, allowing coefficients and translations in
+$K=\mathbf Q(\sqrt2)$. The other rows optimize coefficient lengths
+within the affine family of this generator. The [absolute minimum](polredabs-bound.md)
+is below 3,190, so the canonical polynomial remains open. The paper
+continues to use D193. See the [replay instructions](projected.md#replaying-the-checks-on-châtelet)
+to verify the equations from the checkout.
+
+## Earlier searches and exclusions
+
+The [three-generator calculation](centered.md) gave the old record
+of $10175660.1245\ldots$ and proved optimality on that span.
 
 Two [reductions over the quadratic subfield](relative514.md)
 recovered the same best generator after centering. Together with

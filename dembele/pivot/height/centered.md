@@ -108,8 +108,10 @@ A zero coefficient of the derivative modulo 64 contributes at least
 $6e$. The [two minima](../results/height/center60/pass9/disc_mod64.log)
 are 3 at $i=2$ for $U$, and $512\cdot5+350=2910$ at $i=351$ for
 $V(1+X)$. Both residue degrees are one. Thus $3+2910=2913$.
-This proof concerns the prime 2. The exclusion of odd primes still
-comes from the D193 field proof.
+This proof concerns the prime 2. The [odd-prime check](../reduce/README.md#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation)
+constructs an order of discriminant $2^{2913}$ from the same
+ninth-pass polynomial. Together the two calculations show that this
+order is maximal.
 
 As an independent check, PARI recomputed every exported norm and
 its polynomial discriminant. The valuations at 2 are
