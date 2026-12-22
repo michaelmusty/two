@@ -1,5 +1,38 @@
 # Session handoff
 
+**22 December 2026 · Issue 3, projected passes seven and eight.**
+The [shortest generator found](dembele/pivot/results/height/projected/pass8/centered.json)
+has $8240444.2666<T_2<8240444.2667$, down 5.40% from the sixth
+pass. Its largest coefficient takes 3,399 bits. The [comparison](dembele/pivot/height/followup.md)
+also gives a 3,375-bit maximum and a separate minimum total of
+937,217 bits among shifts below the previous $T_2$ record. The
+[direct substitution](dembele/pivot/results/height/projected/pass8/h11.log)
+into D193 passed. The [pair proof](dembele/pivot/results/height/portable/pairs8.log)
+now covers 15,354,111 pairs of 5,542 classes. The three-column
+exclusion still applies only to the original 1,474 classes.
+
+The [new replay](dembele/pivot/height/portable.md#replay-from-a-checkout)
+requires only repository files. The two polynomial discriminants
+have gcd $2^{2913}$. This gives an independent certificate for the
+integral basis and makes it possible to restore the projected rows
+and saved states from scratch. The [trace calculation](dembele/pivot/height/portable.md#recovering-an-equation-and-its-field-map)
+recovers new relative equations and maps directly. The old private
+archive is still useful for checking the original construction.
+
+On Châtelet the new work is in `follow.yPL7Q6` inside the projected
+directory listed below. Use `compact/verified` for the checked order,
+`compact/final8` for the restored state, and `col8` for the field
+identity. To resume, [copy all three inputs](dembele/pivot/height/portable.md#continue-a-reduction)
+to a fresh directory. Pass seven used block size 64 and pass eight
+used 66. The new minimum appears in column 1 of pass eight, class
+5032 up to sign.
+
+The [global bound](dembele/pivot/height/polredabs-bound.md) is
+$T_2<3190$ and at most 777 bits per coefficient. Every equation
+here misses it. The paper still uses D193. A separate next step
+is to test cancellation at 2 and 3 for the [mixed torsion functions](dembele/pivot/height/mixed673.md)
+before attempting a full lift.
+
 **22 December 2026 · Six passes modulo the quadratic subfield.**
 The [new degree-514 equation](dembele/pivot/results/height/projected/pass6/centered.json)
 has $8711235.6854<T_2<8711235.6855$, down 14.39% from pass nine

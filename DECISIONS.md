@@ -1,5 +1,25 @@
 # Decision log
 
+**2026-12-22. Verify the integral basis from two equations.**
+The ninth BKZ-60 equation and the sixth projected equation have
+[polynomial discriminants with gcd exactly $2^{2913}$](dembele/pivot/height/portable.md#the-certificate).
+Their orders therefore have coprime indices. We use the sum of
+the two orders as a certificate for the whole ring of integers.
+This lets other readers verify the basis, reconstruct the
+checkpoints and [recover field maps by exact traces](dembele/pivot/height/portable.md#recovering-an-equation-and-its-field-map)
+from a checkout. Keep the separate GMP check against the original
+polynomial.
+
+**2026-12-22. Continue the projected search and compare coefficient objectives.**
+We repeated block size 64 once and then tried 66. [Pass seven](dembele/pivot/height/followup.md#continuing-the-reduction)
+improved the maximum coefficient length even though the shortest
+column was unchanged. Pass eight improved both. Under the pass-six
+$T_2$ ceiling, 26 shifts have maximum coefficient length 3,375 bits.
+We keep [separate choices](dembele/pivot/height/followup.md#equations-and-maps)
+for shortest generator, least total bits, shortest generator at
+3,375 bits, and smallest maximum absolute coefficient. All four
+remain outside the proved bounds for the canonical equation.
+
 **2026-12-22. Reduce the 512 projected columns together.**
 The [relative reductions](dembele/pivot/height/relative514.md) and
 the tenth pass had found the same shortest generator. We kept

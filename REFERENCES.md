@@ -1,5 +1,17 @@
 # References and attributions
 
+**Verifying the integral basis and continuing the search (2026-12-22).**
+The [two-equation certificate](dembele/pivot/height/portable.md#the-certificate)
+combines the discriminant-index formula with the earlier
+[calculation at 2](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2).
+The [two resultants and their gcd](dembele/pivot/results/height/portable/order.log)
+are computations here using Sage and FLINT. We checked the common
+multiplication matrices and trace form in PARI/GP. The
+[recovery of the equation and map](dembele/pivot/height/portable.md#recovering-an-equation-and-its-field-map)
+uses Newton sums and Lagrange interpolation. [Passes seven and eight](dembele/pivot/height/followup.md)
+use the same windowed BKZ method and embedding bounds as the first
+six. The minima on the listed spans are specific to this computation.
+
 **Reducing modulo the quadratic subfield (2026-12-22).**
 The [six passes](dembele/pivot/height/projected.md#how-we-found-the-generator)
 use the projection from the [relative Hunter bound](dembele/pivot/height/polredabs-bound.md#a-bound-for-the-minimum)

@@ -1,8 +1,8 @@
-"""Minimize each coefficient bit count within the previous T2 record, pass six."""
+"""Minimize the two coefficient bit counts under a certified T2 ceiling."""
+import argparse
 from hashlib import sha256
 from math import isqrt
 from pathlib import Path
-import sys
 
 from affine import N
 from affine_reduced import (integral_slopes, load_map, norm_coefficients,
@@ -10,15 +10,16 @@ from affine_reduced import (integral_slopes, load_map, norm_coefficients,
 from bounds import variance, verify_roots
 
 
-def main(folder):
+def main(folder, reference):
     path = folder / "reduced_poly.gp"
     g, psi = load_map(path)
     u, w = integral_slopes(g)
     zs = [verify_roots(g, sign, folder / f"centers{j}.txt", scale=1)
           for j, sign in enumerate((1, -1), 1)]
     start = t2_interval(zs, (0, 0), 0)
-    # The earlier record is between these two endpoints in 1/10000 units.
-    lower, upper = 101756601245, 101756601246
+    # The earlier record is between these endpoints in 1/10000 units.
+    lower, upper = {"original": (101756601245, 101756601246),
+                    "pass6": (87112356854, 87112356855)}[reference]
     limit = (lower-start[1])//10000
     assert 0 <= limit == (upper-start[0])//10000
     assert 4*min(variance(z)[0] for z in zs)*10000 > upper
@@ -49,4 +50,8 @@ def main(folder):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--reference", choices=("original", "pass6"), default="original")
+    args = parser.parse_args()
+    main(args.folder, args.reference)

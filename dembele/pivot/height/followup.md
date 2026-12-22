@@ -1,0 +1,126 @@
+# Passes seven and eight modulo the quadratic subfield
+
+The [first six passes](projected.md) gave $T_2=8711235.6854\ldots$.
+Continuing from that checkpoint lowered $T_2$ by another 5.40%.
+The same generator also yields smaller coefficients under translation.
+The [bound for the canonical equation](polredabs-bound.md) puts the
+true minimum below 3,190, so all the equations here are excluded
+as answers to `polredabs`.
+
+## Equations and maps
+
+Let $K=\mathbf Q(\rho)$, $\rho=\sqrt2$, and $R=\mathbf Z[\rho]$.
+Write $a$ for the centered lift of the first column of pass eight
+in the [raw equation](../results/height/projected/pass8/reduced_poly.gp).
+We use $\alpha=-a$ for the sign chosen in the first JSON file.
+Its relative trace is $74-64\rho$ and
+
+$$
+8240444.2666<T_2(\alpha)<8240444.2667 .
+$$
+
+The table counts the bits of all 515 coefficients including the
+leading 1. The third row minimizes $T_2$ among the shifts that
+reach 3,375 bits below the previous $T_2$ record. The last row
+minimizes the actual largest absolute coefficient within the
+whole affine family.
+
+| Generator | $T_2$ rounded | Max bits | Total bits |
+|---|---:|---:|---:|
+| [$\alpha$](../results/height/projected/pass8/centered.json) | 8,240,444.27 | 3,399 | 941,469 |
+| [$\alpha+3-5\rho$](../results/height/projected/pass8/total.json) | 8,274,218.27 | 3,392 | 937,217 |
+| [$\alpha+16-5\rho$](../results/height/projected/pass8/budget.json) | 8,405,024.27 | 3,375 | 953,488 |
+| [$\alpha+21-2\rho$](../results/height/projected/pass8/height.json) | 8,478,470.27 | 3,375 | 960,713 |
+
+Each JSON file gives the absolute polynomial in `coefficients`
+and the relative equation $g=u+\rho v$ and map numerator
+$\Psi=\psi_u+\rho\psi_v$ in `u`, `v`, `psi_u`, `psi_v`.
+All arrays start with the constant coefficient. At the indicated
+root $\beta$ the original D193 generator is
+$\theta=\Psi(\beta)/g'(\beta)$.
+
+The [interval reconstruction](../results/height/projected/pass8/recover.log)
+and the [calculation at 41 primes](../results/height/projected/pass8/h08.log)
+gave [identical files](../results/height/projected/pass8/match.log).
+The [exact trace method](portable.md#recovering-an-equation-and-its-field-map)
+gave the same equation and numerator again. Independently,
+[direct substitution](../results/height/projected/pass8/h11.log)
+into the original scaled polynomial $f$ gave
+$g'^{257}f(\Psi/g')=0\bmod g$. The [root disks](../results/height/projected/pass8/affine.log)
+prove separability, so the [field map argument](projected.md#equations-for-the-same-field)
+applies. The change of variable in each JSON file is invertible
+over $K$.
+
+## Continuing the reduction
+
+We kept the 85-column windows, 260-bit precision and six workers
+of the [previous search](projected.md#how-we-found-the-generator).
+[Pass seven](../results/height/projected/pass7/reduce.log) used
+block size 64 and retained the shortest generator. Its
+[fourth column](../results/height/projected/pass7/col4/centered.json)
+gave an interim improvement in coefficient height. For that column
+$b$, the [generator $16-b$](../results/height/projected/pass7/col4/height.json)
+has maximum coefficient length 3,394 bits. Its [GMP check](../results/height/projected/pass7/col4/h11.log)
+also passed. [Pass eight](../results/height/projected/pass8/reduce.log)
+used block size 66. The [numerical ranking](../results/height/projected/pass8/post.log)
+suggested testing the first column for both objectives.
+
+## The minimum over all pairs
+
+The [replay](portable.md#replay-from-a-checkout) adds 508 and 511
+classes to the 4,523 from the first six passes. It checks the
+cumulative changes of basis and discards duplicates up to sign.
+Among integral generators belonging to
+
+$$
+\bigcup_{1\le i<j\le5542}(K+Kx_i+Kx_j)
+$$
+
+the minimum is attained exactly at $\pm x_{5032}=\pm\alpha$.
+The [pair comparison](../results/height/portable/pairs8.log)
+uses the [same argument as before](projected.md#the-minimum-over-all-pairs).
+
+* The determinant norms are coprime for all 15,354,111 pairs.
+  Thus the coefficients and translation of an integral element
+  in each span belong to $R$.
+* At both real places of $K$ each projected Gram matrix exceeds
+  $1550000 I$. The smallest lower bound for the determinant after
+  subtracting this matrix is 4,078,974,596,424. Two nonzero
+  coefficients with at least one outside $\{\pm1\}$ therefore
+  give $T_2\ge 6\cdot1550000$. For sums and differences the direct
+  lower bound is 9,592,207.
+* The two individual diagonal lower bounds are 3,956,177 and
+  3,828,743. A single nonzero coefficient outside $\{\pm1\}$
+  gives at least $4\cdot3828743$. For the other classes even
+  the projected squared length is at least 8,711,209. The
+  unique nearest translation for $x_{5032}$ is zero because both
+  relative trace coordinates are strictly inside $(-257/2,257/2)$.
+
+The [three-column exclusion](triples.md) still covers the
+original 1,474 classes only.
+
+## Coefficient choices
+
+For $\alpha+h+k\rho$, with $h,k$ integers, the increase in $T_2$ is
+
+$$
+514(h^2+2k^2)+4(74h-128k).
+$$
+
+The enclosures for passes six and eight give the integer cutoff
+470,791 for this increase. The single-column bound above excludes
+all other slopes up to sign. The [enumeration](../results/height/projected/pass8/budget.log)
+checks 2,036 shifts. Exactly 26 attain the smallest maximum bit
+length of 3,375. The unique minimum total length occurs at
+$(h,k)=(3,-5)$.
+
+To minimize the maximum absolute coefficient without a $T_2$
+cutoff, the [affine search](../results/height/projected/pass8/affine.log)
+uses the [product bounds](centered.md#coefficient-height-in-each-affine-family).
+It excludes all nonunit slopes, restricts the unit exponent to
+$-5,\ldots,5$ and bounds each shift coordinate by 62.
+Of 1,205 shifts surviving the product test, 81 survive the
+constant-term test. All 891 remaining polynomials are compared
+exactly. Multiplying $\alpha+21-2\rho$ by $(1+\rho)^j$ for
+$j=0,-1,1,-2$ gives the same optimal maximum up to sign. We
+choose $j=0$ for the smallest total length among these four.

@@ -1,5 +1,10 @@
 # Six reductions modulo the quadratic subfield
 
+See [passes seven and eight](followup.md) for the current record.
+The [replay from a checkout](portable.md#replay-from-a-checkout)
+now reproduces both pair comparisons and the search checkpoints
+without the original basis archive.
+
 Let $M$ be the [degree-514 D193 field](../../certificates/field-d193.md),
 $K=\mathbf Q(\rho)$ with $\rho=\sqrt 2$, and $R=\mathbf Z[\rho]$.
 Among integral generators of $M$ we want to minimize
