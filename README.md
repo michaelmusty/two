@@ -2,34 +2,34 @@
 
 <!-- D218 current status -->
 
-**Current work.** The [working paper](writeup/explicit-field/draft.pdf)
-gives both proofs, the discovery calculation and a guide to verification.
-See the [sources and review list](writeup/explicit-field/README.md).
-The identification with Dembélé's field is open and paused.
+We found a [degree-514 polynomial](#the-degree-514-polynomial) whose
+nonsolvable splitting field is ramified at exactly one finite prime, 2.
+This gives an explicit example for Gross’s conjecture at 2. Whether
+the splitting field is Dembélé’s extension remains open.
+
+**[Explore the discovery map](https://michaelmusty.github.io/two/)** ·
+[Read the working paper](writeup/explicit-field/draft.pdf) ·
+[Verification guide](dembele/pivot/theta/README.md#reproduction-from-the-repository) ·
+[Sources and review notes](writeup/explicit-field/README.md)
 
 ## Interactive discovery map
 
-1. Open [**ramified-at-2.html**](writeup/ramified-at-2.html) on GitHub.
-   If you see HTML source, that’s expected. Click **Download raw file**
-   (the down arrow above the code).
-2. Open the downloaded file in your browser. If you already have a local
-   checkout, open `writeup/ramified-at-2.html` directly.
+The map connects 18 decisions with the papers and computations that
+informed them. Solid arrows suggest a reading order. Dashed arrows
+show earlier influences.
 
-The whole map works offline in this one file. Only the links to papers
-and software need an internet connection.
+* [Why 514?](https://michaelmusty.github.io/two/#map/degree) explains
+  how Dembélé’s two systems suggested the degree.
+* [Search the sources](https://michaelmusty.github.io/two/#sources)
+  by author or topic. Try [Mascot](https://michaelmusty.github.io/two/#map?find=Mascot)
+  to highlight the steps that drew on his work.
+* [The result](https://michaelmusty.github.io/two/#result) shows the
+  two blocks of 257 roots. Select **Modulo 31** to see a 257-cycle,
+  a 255-cycle and two fixed points.
 
-* **Discovery map** — Select **Why 514?** to see how Dembélé’s two
-  systems suggested the degree. Solid arrows guide you through the
-  decisions. Dashed arrows show earlier influences. Switch to **List**
-  for all 18 steps in order.
-* **Sources** — Search for `Mascot` and press **Enter** to highlight
-  the steps that drew on his work. Select a highlighted step to read
-  the explanation and find the original references.
-* **The result** — Select **Modulo 31** to see how the 514 roots split
-  into a 257-cycle, a 255-cycle and two fixed points.
-
-Each download is a snapshot. Download the file again for updates.
-The [reading guide](writeup/explorer.md) links each step to the project notes.
+The [reading guide](writeup/explorer.md) links the steps to the project
+notes. For offline use, choose **Download raw file** on
+[ramified-at-2.html](writeup/ramified-at-2.html) and open it in a browser.
 
 ## The degree-514 polynomial
 

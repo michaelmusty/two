@@ -1,17 +1,8 @@
 # Exploring the degree-514 polynomial
 
-Open [ramified-at-2.html](ramified-at-2.html) in a browser. On GitHub,
-choose **Download raw file** first. This single file contains the map,
-the root diagrams and the searchable bibliography. Only the links to
-the original papers and software need an internet connection.
-
-Each download is a snapshot. Download it again to see later revisions.
-To preview the source files in `docs/` during development, run this from
-the repository root and open [the local preview](http://127.0.0.1:4173/).
-
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
-```
+[Open the interactive map on GitHub Pages](https://michaelmusty.github.io/two/).
+You can share the address of a particular step, such as
+[the choice of a genus-64 curve](https://michaelmusty.github.io/two/#map/curve).
 
 **Discovery map** connects choices in the search and the proof. Solid
 arrows suggest a reading order and dashed arrows recall an earlier
@@ -22,8 +13,13 @@ Use the list or the previous and next buttons for a complete tour.
 **The result** shows the roots in two blocks of 257. Switch to the
 reduction at 31 to see the cycles of lengths 257, 255, 1 and 1.
 **Sources** searches authors, titles, contributions and associated
-steps. Try `Mascot` and choose **Show steps on map** to highlight the
+steps. Try `Mascot` and press **Enter** to highlight the
 parts of the search that drew on his work.
+
+For offline use, open [ramified-at-2.html](ramified-at-2.html) on GitHub,
+choose **Download raw file** and open the downloaded file in a browser.
+It contains the map, both root diagrams and the searchable bibliography.
+Download it again to see later revisions.
 
 ## Maintaining the map
 
@@ -48,6 +44,13 @@ or arrows. Keep the step IDs stable so existing links such as
 bibliography share the same references. The [drawing code](../docs/art.js)
 and [interface](../docs/app.js) run directly in the browser.
 
+To preview the source files, run this command from the repository
+root and open [the local preview](http://127.0.0.1:4173/).
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
+```
+
 After editing `docs/`, run `node writeup/check-explorer.cjs --write-preview`
 and commit `writeup/ramified-at-2.html` with the source changes.
 Run `node writeup/check-explorer.cjs` to check the graph, references,
@@ -56,13 +59,9 @@ No package installation is needed.
 
 ## GitHub Pages
 
-The publishing source is the `/docs` directory of `main`. See
-[GitHub’s branch publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-The empty `.nojekyll` file lets Pages serve the static files as written.
-
-The site contains the mathematical account and links to public works.
-The draft PDF, coefficient files, computation logs and proof archive
-are outside the site. Review the contents of `docs/` before enabling
-public access. A personal repository can be private while its Pages
-site is public. Private-source Pages availability depends on the
-[GitHub plan](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages).
+GitHub Pages publishes [the live map](https://michaelmusty.github.io/two/)
+from [`docs/`](../docs/) on `main`. The empty `.nojekyll` file lets Pages
+serve the static files as written. After pushing changes, check the
+[deployment status](https://github.com/michaelmusty/two/actions) and
+open the live map. The working paper, polynomial and project notes
+are linked from the public repository.
