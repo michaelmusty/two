@@ -1,5 +1,27 @@
 # Session handoff
 
+**22 December 2026 · Issue 3, degree 256 is necessary.**
+Read the [power basis proof](dembele/pivot/height/power-degree.md),
+[decision](DECISIONS.md#how-far-can-a-polynomial-change-of-generator-go)
+and [sources](REFERENCES.md#sources-for-the-degree-bound). It
+applies separately to D193 and seven reduced equations. For
+pass eight the centered generator is optimal through degree 255.
+Any shorter generator uses power 256 and the odd part of the
+integer denominator of its coefficient exceeds $2^{3339}$.
+For $T_2<3190$ the bound is $2^{3350}$. This still permits elements of the full
+ring of integers. The [replay](dembele/pivot/height/power-degree.md#replay-on-châtelet)
+uses the public inputs, including the existing D193 determinant
+certificate. It took 3 min 23 s on Châtelet.
+
+**Where to resume.** Pass eight remains the record. The next
+measurement is AC and CC on Châtelet. At 20:05 UTC the run had 16
+active workers and all 552 of the 3,855 records completed so far
+were backed up locally. Follow the status command
+and completion checks in the 112-digit entry below. The
+[revision notes](writeup/reduction.md#a-second-use-of-the-ramification-proof)
+connect the proof to Sections 2.3–2.4 and the ramification step
+of the map. The published map and draft have not been revised.
+
 **22 December 2026 · Issue 3, products on a single line.**
 The [new proof](dembele/pivot/height/line-pairs.md) rules out a
 shorter generator in a space of dimension 130 over $\mathbf Q(\sqrt2)$.

@@ -4,7 +4,8 @@
 [Search results](../dembele/pivot/height/README.md) ·
 [New line sums](../DECISIONS.md#lifting-new-line-sums-for-issue-3) ·
 [Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
-[Attributions](../REFERENCES.md#sources-for-products-on-a-single-line)
+[Power bases](../DECISIONS.md#how-far-can-a-polynomial-change-of-generator-go) ·
+[Attributions](../REFERENCES.md#sources-for-the-degree-bound)
 
 The [draft](explicit-field/draft.pdf) and the [map](explorer.md)
 follow the route to the first polynomial, D193. The reduction work
@@ -29,6 +30,28 @@ $T_2$ up to sign among integral generators in the
 The [absolute bound](../dembele/pivot/height/polredabs-bound.md)
 puts the true minimum below 3,190. The smaller coefficient maximum
 of 3,375 bits belongs to a different translate. Neither is canonical.
+
+## A second use of the ramification proof
+
+**Suggested link from [Rule out every odd prime](https://michaelmusty.github.io/two/#map/ramification).**
+[Sections 2.3 and 2.4](explicit-field/opening.md#23-one-check-for-all-odd-primes)
+show that at every odd prime at least 256 of the 257 roots
+remain distinct. This answers another question. How far can we
+get by taking a polynomial in a known generator? If a denominator
+at an odd prime helped, clearing it would give a nonzero polynomial
+vanishing at those 256 roots. A polynomial of degree 255 cannot
+do that.
+
+**For the discussion after Section 6.6.** We repeated this check
+on seven reduced equations. Combining the restriction at odd
+primes with the order index at 2 and interpolation on the complex
+roots gave a [minimum through degree 255](../dembele/pivot/height/power-degree.md)
+in all eight cases. In the power basis of the shortest generator
+found so far, any shorter generator must use the last power, 256.
+The odd part of the integer denominator of its coefficient exceeds
+$2^{3339}$. This is one reason to search in the full ring of
+integers. It says nothing about the coefficient sizes of the
+eventual defining equation. See the [sources](../REFERENCES.md#sources-for-the-degree-bound).
 
 ## Which choices would a reader want explained?
 
@@ -80,9 +103,9 @@ the primes of the denominator. We verified uniqueness in an explicit
 size range. The test used the field already constructed.
 
 **Suggested map question.** Why go back to the curve after finding
-the polynomial? Even allowing quadratic polynomials in the original
+the polynomial? Even allowing powers through 255 of the original
 generator with coefficients in the quadratic subfield gives
-[no further improvement](../dembele/pivot/height/line-pairs.md) over centering.
+[no further improvement](../dembele/pivot/height/power-degree.md) over centering.
 The degree-17 test suggested changing the evaluation point and
 combining the resulting functions. The puzzle is whether the same
 cancellation occurs in degree 514.

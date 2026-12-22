@@ -28,6 +28,17 @@ equations using only repository files. They also show how to
 [resume reduction](portable.md#continue-a-reduction) from a
 reconstructed checkpoint.
 
+## Can a polynomial in the current generator do better?
+
+For the [pass-eight generator](followup.md#equations-and-maps)
+$\alpha$, the shortest integral generator in the $K$-span of
+$1,\alpha,\ldots,\alpha^{255}$ is $\alpha$ up to sign. Every
+shorter one must use $\alpha^{256}$. For $T_2<3190$ the odd part
+of the integer denominator of that last coefficient exceeds
+$2^{3350}$. The [proof for eight power bases](power-degree.md)
+also rules out improving any one of them by searching the order
+it generates over $\mathbf Z[\sqrt2]$, after centering.
+
 ## What can cancel in the torsion functions?
 
 In the [original quadratic basis](torsion.md) a canonical generator

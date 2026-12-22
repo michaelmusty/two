@@ -1,5 +1,29 @@
 # Decision log
 
+## How far can a polynomial change of generator go?
+
+**22 December 2026.** The [square calculation](#quadratic-products-on-a-single-line)
+raised the same question for higher powers and for the current
+record holder. Use the two determinants from the odd ramification
+proof. At least 256 distinct roots survive at every odd prime,
+so a polynomial of degree at most 255 giving an algebraic integer
+cannot have a coefficient denominator there. At 2 use the index of
+the order and the independent shifts of a relation. Bound the
+leading coefficient by interpolation on certified root disks.
+
+The [eight checks](dembele/pivot/height/power-degree.md) include
+D193 and the projected pass-eight generator. In each case,
+centering gives the unique minimum up to sign through degree 255.
+Even in degree 256, to beat pass eight the odd part of the integer
+denominator of the last coefficient in its power basis must exceed
+$2^{3339}$. For a canonical generator it exceeds $2^{3350}$.
+
+Do not spend further search time on polynomials in any one of
+these generators through degree 255, or on its order over
+$\mathbf Z[\sqrt2]$. The full integral basis and the new torsion
+functions can supply elements outside these orders. These
+denominator restrictions depend on the chosen generator.
+
 ## Quadratic products on a single line
 
 **22 December 2026.** Before spending more time on torsion lifts,

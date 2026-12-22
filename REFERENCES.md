@@ -1,5 +1,26 @@
 # References and attributions
 
+## Sources for the degree bound
+
+**22 December 2026.** The [last-power argument](dembele/pivot/height/power-degree.md)
+reuses the discriminant and first principal subresultant of
+[D193, §§2–3](dembele/certificates/field-d193.md#2-exact-certificate-for-the-two-determinants).
+[Section 2.3 of the paper](writeup/explicit-field/opening.md#23-one-check-for-all-odd-primes)
+uses the surviving distinct roots to control inertia. Here they
+bound the degree of a relation modulo any odd prime. For seven
+further equations the [replay](dembele/pivot/height/power_degree.py)
+uses both original implementations, [division](dembele/pivot/theta/subresultants193.c)
+and [FLINT resultants and inverses](dembele/pivot/theta/verify193.c).
+
+The [field discriminant](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2)
+gives the index exponent at 2 by the tower formula. The
+[affine tests](dembele/pivot/height/affine_reduced.py) and
+[root disk verification](dembele/pivot/height/bounds.py) came from
+the earlier reduction experiments. The argument using shifts of
+a polynomial in the local quotient, the application of Lagrange
+interpolation and Cauchy–Schwarz to the root distances, and the
+resulting denominator bounds are project deductions.
+
 ## Sources for products on a single line
 
 **22 December 2026.** Nicolas Mascot's scalar sums, credited in
