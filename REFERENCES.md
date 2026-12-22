@@ -1,5 +1,22 @@
 # References and attributions
 
+**Cancellation in the original and mixed functions (2026-12-22).**
+The [quadratic basis calculation](dembele/pivot/height/torsion.md)
+uses the [D190 sums](dembele/certificates/quadratic-d190.md),
+[D191 trace forms](dembele/certificates/production-d191.md),
+the [earlier odd-index construction](dembele/pivot/height/relative-order.md#the-order-away-from-2)
+and the [two-equation order certificate](dembele/pivot/height/portable.md).
+The coordinate-size bound and its consequence for the support
+are deductions here.
+
+The [local pencil calculation](dembele/pivot/height/local.md)
+uses the [integral cubic at 3](dembele/certificates/good-reduction-proof-d181.md#6-the-prime-3),
+the [cover spaces](dembele/pivot/height/cover.md) and
+the [normalized Weil bound](dembele/certificates/theta-proposal-d186.md#1-normalize-before-summing).
+The correction modulo 9, the elementary divisors and the conditional
+comparison of scales are project calculations. They depend on
+the indicated horizontal section spaces.
+
 **Verifying the integral basis and continuing the search (2026-12-22).**
 The [two-equation certificate](dembele/pivot/height/portable.md#the-certificate)
 combines the discriminant-index formula with the earlier

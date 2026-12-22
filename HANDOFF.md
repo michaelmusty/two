@@ -1,5 +1,36 @@
 # Session handoff
 
+**22 December 2026 · Issue 3, cancellation in torsion coordinates.**
+The projected record below is unchanged. The
+[exact quadratic-basis calculation](dembele/pivot/height/torsion.md)
+shows that a canonical generator uses all 255 D190 quadratic sums.
+Every integral generator with $T_2<3190$ has common odd denominator
+greater than $2^{769}$ in the stated basis. The calculation
+checks the original D191 pencil digest. It does not require
+the geometric identification of those sums. See the
+[replay](dembele/pivot/height/torsion.md#replay-on-châtelet) and
+[transcript](dembele/pivot/results/height/torsion/check.log).
+
+The [mixed-product test](dembele/pivot/height/local.md) gives a
+different direction. With the horizontal section assumptions,
+the integral lattice at 3 predicts pole exponents 24, 20 and
+16 for AA, AC and CC. Both the precision and the pencil were
+changed in a repeat calculation. The base points stay distinct
+at 3. The test at 2 does not determine a pole order. With the
+proposed odd factors, exponent 33 is the last one at which AC
+has a smaller scale than AA. A smaller scale alone gives no
+bound on the archimedean size of AC.
+
+Next investigate the dyadic behavior of AC, or a lower-cost
+way to measure it from torsion sums. Do not infer it from the
+uncorrected indices at 2. No full mixed-product lift was started.
+On Châtelet the local runs are in `control17/localAC` under the
+relative514 directory from the six-pass entry below. The
+quadratic-basis replay is in `follow.yPL7Q6/torsion/cleanout`
+inside the projected directory. Both checks have checkout-only
+instructions. The user authorized pushing checked updates to the
+public repository. The original proof archive stays separate.
+
 **22 December 2026 · Issue 3, projected passes seven and eight.**
 The [shortest generator found](dembele/pivot/results/height/projected/pass8/centered.json)
 has $8240444.2666<T_2<8240444.2667$, down 5.40% from the sixth

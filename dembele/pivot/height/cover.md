@@ -1,5 +1,8 @@
 # A denominator test on the cubic cover
 
+The [follow-up at 3](local.md) explains the correction to the
+trace coordinates and compares the implied scales of AA and AC.
+
 21 December 2026. For A, the trace-free calculation detects
 **2459, 14423 and 5620469**, exactly the three large primes in the
 [D188 scale](../../certificates/grouping-d188.md#a-scale-from-point-sums)

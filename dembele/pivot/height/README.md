@@ -28,6 +28,20 @@ equations using only repository files. They also show how to
 [resume reduction](portable.md#continue-a-reduction) from a
 reconstructed checkpoint.
 
+## What can cancel in the torsion functions?
+
+In the [original quadratic basis](torsion.md) a canonical generator
+must use all 255 quadratic functions. Every integral generator
+with $T_2<3190$ needs an odd coordinate denominator larger than
+$2^{769}$ in that basis. The check recovers both original trace
+forms and measures cancellation at 2 and 3 exactly.
+
+Changing the evaluation point gives a different possibility.
+The [calculation at 3](local.md) predicts that the mixed product
+AC saves four powers of 3 relative to AA. Under the predicted
+odd-prime scales, AC has a smaller denominator if its required
+exponent at 2 is at most 33. The dyadic calculation remains open.
+
 ## Earlier searches and exclusions
 
 The [three-generator calculation](centered.md) gave the old record

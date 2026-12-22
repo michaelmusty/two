@@ -60,6 +60,10 @@ the [degree-257 factor over the quadratic field](dembele/pivot/results/theta_d19
 and explicit integer data. They require no geometric or modularity
 assumptions. See the [offline verification instructions](dembele/pivot/theta/README.md#d195-through-d198).
 
+For smaller defining equations, see the [degree-514 reduction table](dembele/pivot/height/README.md).
+Each equation includes a map back to the original field. Finding
+the canonical `polredabs` equation remains [open](https://github.com/michaelmusty/two/issues/3).
+
 **Global identification remains open.** A [proof draft for equality
 of the completions at 2](dembele/certificates/dyadic-equality-d200.md)
 would give the same exact root discriminant for Dembélé's field. It

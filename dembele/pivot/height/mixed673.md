@@ -1,5 +1,8 @@
 # Three functions on the 257 lines at 673
 
+The [calculation at 3](local.md) tests the possible denominators
+of these functions and applies the separation criterion below.
+
 21 December 2026. The mixed product AC [defined on Y](functions17.md#a-mixed-evaluation-on-the-genus-64-curve)
 separates **all 257 lines** for the [D188 slopes](../../certificates/grouping-d188.md)
 132 and 203. So does CC. The test works over the residue field at

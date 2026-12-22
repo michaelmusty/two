@@ -1,5 +1,23 @@
 # Decision log
 
+**2026-12-22. Bound cancellation before lifting new torsion values.**
+We tested the original [D190 quadratic functions](dembele/pivot/height/torsion.md)
+as field elements in the newly certified integral basis. The two
+trace matrices match D191. Differences cancel by as much as
+$(\sqrt2)^{13}$, but even the full dyadic saturation falls far
+short of what a canonical generator needs. The odd index and
+coordinate bounds exclude every proper subset of these functions.
+This limits searches among the original columns. A new geometric
+function may already involve all of them.
+
+For [the mixed product](dembele/pivot/height/local.md) we used the
+integral cubic at 3 to correct the trace coordinates modulo 9.
+The pencil calculation predicts the factor $3^{20}$ for AC. It
+recovers the known $3^{24}$ for AA. At 2 the pencil and alternating
+index calculations disagree and we have no good-reduction argument.
+Keep the exponent 33 as the comparison threshold for AC under the
+current assumptions. No new full lift has been launched.
+
 **2026-12-22. Verify the integral basis from two equations.**
 The ninth BKZ-60 equation and the sixth projected equation have
 [polynomial discriminants with gcd exactly $2^{2913}$](dembele/pivot/height/portable.md#the-certificate).
