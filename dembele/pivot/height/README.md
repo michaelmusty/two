@@ -36,6 +36,12 @@ with $T_2<3190$ needs an odd coordinate denominator larger than
 $2^{769}$ in that basis. The check recovers both original trace
 forms and measures cancellation at 2 and 3 exactly.
 
+For [products on a single line](line-pairs.md) we recovered 128
+weighted sums from the original evaluations. Even allowing all of
+them together with $1$ and $\theta$ over $K$, the shortest integral
+generator is the centered $\theta$ up to sign. The space includes
+every polynomial of degree at most two in $\theta$ over $K$.
+
 Changing the evaluation point gives a different possibility.
 The [calculation at 3](local.md) predicts that the mixed product
 AC saves four powers of 3 relative to AA. Under the predicted

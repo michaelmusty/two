@@ -1,5 +1,30 @@
 # References and attributions
 
+## Sources for products on a single line
+
+**22 December 2026.** Nicolas Mascot's scalar sums, credited in
+[Remark 4.3.13 of the 17T7 paper](https://arxiv.org/pdf/2411.07857#page=25),
+motivated the initial grouping into lines. The
+[products on a single line](dembele/pivot/height/line-pairs.md)
+draw on the following project calculations.
+
+* [D187](dembele/certificates/trace-d187.md) supplied all the normalized
+  evaluations. [D188](dembele/certificates/grouping-d188.md#cross-check-using-scalar-multiplication)
+  gave the scalar action and the 255 offset traces used as checks.
+* [D189](dembele/certificates/precision-d189.md#local-reconstruction-from-the-matrices)
+  used 20 sums on a line in the first trace matrices. For comparison,
+  [D190](dembele/certificates/quadratic-d190.md#coordinates-and-fast-sums)
+  used pairs of points off the line to obtain 255 columns.
+* [D202](dembele/certificates/oriented-traces-d202.md#1-recovering-the-quartic-sums-over-f)
+  distinguished fourth powering from its inverse for quartic sums.
+  We used its choice of place at 673 to predict weights for quadratic
+  products, then tested both directions on the D188 data.
+
+The 128 weighted columns, the exact identity for $\theta^2$ and the
+[length bound](dembele/pivot/height/line-pairs.md#why-cancellation-cannot-suffice)
+are new calculations in this project. They use the same integral basis,
+embedding bounds and trace tests as the [AA control](dembele/pivot/height/mixed112.md#control-on-aa).
+
 ## Original computation times
 
 **22 December 2026.** The [timing note](writeup/timings.md) uses

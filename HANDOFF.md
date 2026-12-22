@@ -1,5 +1,31 @@
 # Session handoff
 
+**22 December 2026 · Issue 3, products on a single line.**
+The [new proof](dembele/pivot/height/line-pairs.md) rules out a
+shorter generator in a space of dimension 130 over $\mathbf Q(\sqrt2)$.
+It contains $1,\theta$ and 128 weighted products, including $\theta^2$
+in their span. An integral element with a nonzero quadratic term
+has $T_2>2^{1502}$. In the remaining two dimensions the centered
+$\theta$ wins up to sign. This concerns explicit elements of the
+verified field. Interpreting the 128 columns geometrically in
+characteristic zero remains conditional.
+
+The [replay](dembele/pivot/height/line-pairs.md#replay-on-châtelet)
+took 5 min 27 s on Châtelet with the order and embeddings already
+verified. The [log](dembele/pivot/results/height/linepairs/check.log)
+includes the digest of the recovered vectors. See the
+[decision](DECISIONS.md#quadratic-products-on-a-single-line),
+[sources](REFERENCES.md#sources-for-products-on-a-single-line)
+and [notes for the paper and map](writeup/reduction.md#products-on-a-single-line).
+The record and global bound are unchanged.
+
+**Next.** AC and CC use a second evaluation point. At 19:53 UTC
+16 workers were active and 493 of 3,855 records had been checked
+and copied to this Mac. Follow the [112-digit instructions](dembele/pivot/height/mixed112.md#off-host-recovery)
+and the live status and completion checks below. Check the recovered
+denominators and the lengths in the saturated spans before deciding
+whether another precision increase would be useful.
+
 **22 December 2026 · Timing data for the original discovery.**
 For Sections 6.2–6.5 and [map steps 8–13](writeup/explorer.md#maintaining-the-map),
 see [the timing record](writeup/timings.md) and

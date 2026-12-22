@@ -1,5 +1,28 @@
 # Decision log
 
+## Quadratic products on a single line
+
+**22 December 2026.** Before spending more time on torsion lifts,
+test how much cancellation is possible with the original values.
+[D188](dembele/certificates/grouping-d188.md#cross-check-using-scalar-multiplication)
+retained 255 scalar offsets. D189 used 20 sums. The
+[D202 orientation](dembele/certificates/oriented-traces-d202.md#1-recovering-the-quartic-sums-over-f)
+suggested weighting each orbit under fourth powers by a basis of
+its coefficient field. This gives 128 columns after accounting for
+inversion. All 128 relative traces fit in this orientation and 72
+fit in the reverse orientation. Use 192 of the original 213 digits
+for the coordinates and check the remaining 21.
+
+**Stop searching this span.** In the [recovered space](dembele/pivot/height/line-pairs.md)
+of dimension 130 over $K=\mathbf Q(\sqrt2)$, all integral elements
+have coordinate denominators dividing 8 in the stated basis.
+Any nonzero quadratic contribution forces $T_2>2^{1502}$. The
+exact square identity includes every $a+b\theta+c\theta^2$ over
+$K$ in this exclusion when $c\ne0$. Centering the original $\theta$
+therefore gives the minimum among generators here, up to sign.
+Continue [AC and CC](dembele/pivot/height/mixed112.md). Changing
+the evaluation point can take us outside this space.
+
 ## Reporting the cost of the original polynomial
 
 **22 December 2026.** Use the [measured intervals and CPU totals](writeup/timings.md)

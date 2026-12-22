@@ -2,8 +2,9 @@
 
 22 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
 [Search results](../dembele/pivot/height/README.md) ·
-[Decisions](../DECISIONS.md#lifting-new-line-sums-for-issue-3) ·
-[Attributions](../REFERENCES.md#sources-for-the-new-line-sums)
+[New line sums](../DECISIONS.md#lifting-new-line-sums-for-issue-3) ·
+[Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
+[Attributions](../REFERENCES.md#sources-for-products-on-a-single-line)
 
 The [draft](explicit-field/draft.pdf) and the [map](explorer.md)
 follow the route to the first polynomial, D193. The reduction work
@@ -43,6 +44,29 @@ columns describe the later questions those steps raised.
 | [§6.5](explicit-field/discovery.md#65-why-quadratic-functions-suffice) · [Why quadratics suffice](https://michaelmusty.github.io/two/#map/quadratic) | The D190 quadratic functions supplied enough coordinates to recover the field. Could a few of them also give a short generator? | [Every possible minimizer uses all 255](../dembele/pivot/height/torsion.md) in that particular basis. A function evaluated at a new point can have all those coordinates at once. |
 | [§6.5](explicit-field/discovery.md#65-why-quadratic-functions-suffice) · [Recover the equation](https://michaelmusty.github.io/two/#map/polynomial) | Once the [integral basis](../dembele/pivot/height/portable.md) is known, we can search for a single element using relative traces. | The [AA control](../dembele/pivot/height/mixed112.md#control-on-aa) recovered the original numerator and denominator using 104 digits and checked eight further digits. The original field construction used 512 digits. These are different computations. |
 
+## Products on a single line
+
+**Suggested branch from [Choose 257 lines](https://michaelmusty.github.io/two/#map/lines).**
+What happens if we keep track of which two points on a line we
+multiply? The 255 possible scalar ratios give 128 products after
+we exchange the two points and sum over the line. The first
+calculation grouped these into 20 sums. The action on scalar
+ratios suggested by [D202](../dembele/certificates/oriented-traces-d202.md)
+let us recover [128 separate columns](../dembele/pivot/height/line-pairs.md)
+by weighting the sums. This used the same data as the original search.
+
+**For Sections 6.4 and 6.5.** The 128 columns, the original generator
+and the constants span 130 dimensions over $\mathbf Q(\sqrt2)$.
+Their span contains the square of the original generator. Even
+allowing fractions that give algebraic integers, the shortest generator
+here is still the original one after centering, up to sign. The
+[proof](../dembele/pivot/height/line-pairs.md#why-cancellation-cannot-suffice)
+uses the recovered elements. Their geometric interpretation is
+conditional. Distinguish these products from the 255 sums over pairs
+**outside** a line in [Why quadratics suffice](https://michaelmusty.github.io/two/#map/quadratic).
+The [source notes](../REFERENCES.md#sources-for-products-on-a-single-line)
+trace the two constructions.
+
 ## Material for the next revision
 
 **Suggested text after Section 6.6.** Once we had a defining
@@ -56,14 +80,15 @@ the primes of the denominator. We verified uniqueness in an explicit
 size range. The test used the field already constructed.
 
 **Suggested map question.** Why go back to the curve after finding
-the polynomial? Translating the original generator and multiplying
-it by numbers in the quadratic subfield have a
-[provable limit](../dembele/pivot/height/mixed112.md#comparing-the-integral-combinations).
+the polynomial? Even allowing quadratic polynomials in the original
+generator with coefficients in the quadratic subfield gives
+[no further improvement](../dembele/pivot/height/line-pairs.md) over centering.
 The degree-17 test suggested changing the evaluation point and
 combining the resulting functions. The puzzle is whether the same
 cancellation occurs in degree 514.
 
-**What remains to report.** The [prediction at 3](../dembele/pivot/height/local.md)
+**What remains to report.** The [choice of new functions](../REFERENCES.md#sources-for-the-new-line-sums)
+uses a second evaluation point. The [prediction at 3](../dembele/pivot/height/local.md)
 is conditional. The complete AC and CC values are pending. For each
 column record the denominator found without prescribed primes, any
 agreement with the predicted scale, which digits checked it, and
