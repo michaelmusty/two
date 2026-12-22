@@ -1,5 +1,41 @@
 # Decision log
 
+**2026-12-21. Check the odd part of PARI's order exactly (reduction session).**
+PARI's order for a reduced equation rests on treating an unfactored
+number of about a million bits as a prime. Alternatives: report only
+the agreement with D193, or check the ring property directly. Choice:
+the direct check, since it costs one squaring modulo the equation. For
+$N=N(g)$ with $\operatorname{disc}N=2^eM^2$ it gives one element
+$U(\alpha)/M$ and proves that this element and $\mathbf Z[\alpha]$
+span an order of discriminant $2^e$. Outcome in the
+[reduction note](dembele/pivot/reduce/README.md#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation):
+it passes for the three reduced equations and for the ninth-pass
+equation of the height search, in PARI and in an independent Python
+implementation. This is a second proof that no odd prime ramifies in
+the root field, next to section 3 of D193. For the ninth-pass equation
+$e=2913$. With the [check modulo 64](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2)
+of that equation this gives the ring of integers and the discriminant
+$2^{2913}$ from one polynomial. It removes the dependence on D193 at
+odd primes that the entry on canonical objective and coefficient sizes
+records below.
+
+**2026-12-21. Run PARI's relative `polredbest` and correct the reason given for its failure (reduction session).**
+The user asked whether `polredbest` had been tried on the degree-257
+polynomial. It had been run on the degree-514 norm only, because the
+command takes polynomials over $\mathbf Q$. The relative command
+`rnfpolredbest` forms that norm and calls `polredbest` on it, so it is
+the same computation. Choice: run it all the same with PARI's trace,
+on $f$ and on two reduced equations, and time the maximal-order step
+alone. Outcome in the [reduction note](dembele/pivot/reduce/README.md#why-the-literal-approach-fails):
+no result on $f$ in 90 minutes. From a reduced equation PARI finds an
+order of discriminant $2^{2913}$ in 13 minutes and then exceeds 16 GB
+before its lattice reduction begins. The entry of the
+reduction session below had given a wrong reason for the failure on
+$f$. The 407,981-bit number belongs to the D196 lattice. The odd part
+of the index of $\mathbf Z[\theta]$ has 52,765,040 bits. That sentence
+is corrected in place. The reduced equations and their proofs do not
+depend on it.
+
 **2026-12-21. Keep A and C for tests of cancellation.**
 In the [survey of evaluation points](dembele/pivot/height/survey.md),
 F comes close to C on the base curve. Even the better of F and
@@ -104,13 +140,17 @@ directly. This leaves the proof at odd primes dependent on D193.
 The user asked whether the polynomial can be simplified and whether
 `polredabs` is feasible. Literal calls are not. On Chatelet
 `polredbest(H)` and `polredabs(H)` gave nothing in an hour each and
-`nfbasis([H,[2]])` nothing in four hours. A basis of the maximal order
-in powers of $\theta$ would take hundreds of gigabytes, the odd part
-of the index is a 407,981-bit number of unknown factorization, and the
-last step of `polredabs` enumerates short vectors in dimension 514.
+`nfbasis([H,[2]])` nothing in four hours. The index of
+$\mathbf Z[\theta]$ in the maximal order is $2^{35577}$ times an odd
+number of 52,765,040 bits with unknown factorization. A basis in powers
+of $\theta$ has a denominator of that size, and its reduction would
+need more than a terabyte. The last step of `polredabs` enumerates
+short vectors in dimension 514. (This passage was corrected later on
+21 December. It had named a 407,981-bit number, which belongs to the
+D196 lattice.)
 Choice: work in the coordinates of the D196 basis, where the maximal
 order differs from $\bigoplus\mathbf Z[\pi] l_i$ by one congruence
-modulo that number and by conditions at 2. Reduce the dual lattice in
+modulo a 407,981-bit number and by conditions at 2. Reduce the dual lattice in
 stages with PARI's `qflll`, then the basis of the maximal order, then
 improve it by block reduction in windows. Compute the new polynomial
 $g$ and the map $\Psi$ exactly by the Chinese remainder theorem, and

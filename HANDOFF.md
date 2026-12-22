@@ -1,5 +1,41 @@
 # Session handoff
 
+**21 December 2026 · PARI's `polredbest` on the degree-257 polynomial, and an exact check at odd primes (reduction session).**
+The user asked whether `polredbest` had been tried on the polynomial
+itself. The answer and the new runs are in the
+[reduction note](dembele/pivot/reduce/README.md#why-the-literal-approach-fails).
+
+* `polredbest` takes polynomials over $\mathbf Q$. The relative command
+  `rnfpolredbest(K, f)` forms the degree-514 norm and calls it. It gave
+  no result in 90 minutes and was still in the maximal order at 2.
+* From a reduced equation PARI finds an order of discriminant
+  $2^{2913}$ in 13 minutes, without the D196 matrices. PARI treats a
+  1,096,433-bit factor of the index as a prime, so this alone is an
+  agreement. The lattice reduction that follows needs embeddings to a
+  million bits. It exceeded 16 GB before it began, for block sizes 40
+  and 60.
+* New exact check, [no odd prime ramifies](dembele/pivot/reduce/README.md#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation).
+  For each reduced equation one explicit element gives an order of
+  discriminant $2^e$, with $e$ = 4701, 3937 and 6873. Nothing is
+  assumed about the unfactored number. `n06_odd_order.gp` and the
+  independent `n07_odd_order_check.py` both pass. The certificates
+  are the files `odd_order.json` next to each equation.
+* The same check passes for the ninth-pass equation of the height
+  search with $e=2913$ (`dembele/pivot/reduce/results/center60_pass9`).
+  With that session's
+  [check modulo 64](dembele/pivot/height/centered.md#a-short-discriminant-check-at-2)
+  this gives the ring of integers and the discriminant $2^{2913}$
+  from one polynomial, without section 3 of D193. The sentence in
+  `centered.md` that the odd primes still come from D193 can now
+  point to this check. This session did not edit that file.
+* Correction: $\operatorname{disc}H=2^{74067}m^2$ with $m$ odd of
+  52,765,040 bits. The note and the DECISIONS entry had named the
+  407,981-bit number of the D196 lattice in its place.
+* Nothing of this session is running. The inputs and full logs of
+  these runs are on Chatelet in `two_remote_magma/reduce_poly/lit`
+  and next to it. The saved logs abbreviate one line that holds a
+  number of about 300,000 digits.
+
 **21 December 2026 · Choosing evaluation points on Y.**
 The [survey](dembele/pivot/height/survey.md) screened 57 divisors
 on the base curve. We took the five smallest determinants, the

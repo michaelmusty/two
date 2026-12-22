@@ -146,6 +146,8 @@ with independent code in `dembele/pivot/review` and found no error.
 It also [reduced the polynomial](dembele/pivot/reduce/README.md):
 `polredabs` is not feasible, but verified equations with coefficients
 up to sixty times shorter are in `dembele/pivot/reduce/results`.
+The same note has an [exact check](dembele/pivot/reduce/README.md#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation)
+that no odd prime ramifies, from one reduced equation and without D193.
 Local Magma is not
 licensed on host `otto`; use Chatelet (V2.30-1 since December 2026). The D157 replay cannot pass on
 `otto` and is not required.

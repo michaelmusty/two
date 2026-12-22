@@ -120,7 +120,16 @@ The paper is Ryan and Heninger, *Fast practical lattice reduction
 through iterated compression*, [ePrint 2023/237](https://eprint.iacr.org/2023/237),
 cited from memory because the page refused an automated fetch.
 PARI's [`polredbest` and `polredabs`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
-define the objective. Block reduction uses [fplll and fpylll](https://github.com/fplll/fpylll)
+define the objective. The relative command
+[`rnfpolredbest`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#rnfpolredbest)
+was run as well. How it passes to the absolute polynomial, the bound
+500,000 for trial division, the treatment of an unfactored part of the
+discriminant and the precision of the embeddings were read in the
+source of PARI/GP 2.17.4, files `src/basemath/base1.c` and `base2.c`.
+The exact check that no odd prime ramifies takes its element from
+Dedekind's criterion as PARI applies it there (`ZX_Dedekind`, `dbasis`);
+its proof is written out in the note and uses no reference. The second
+implementation takes the resultant from FLINT through Sage. Block reduction uses [fplll and fpylll](https://github.com/fplll/fpylll)
 inside our own windowing script; its method is BKZ 2.0 of Chen and
 Nguyen (ASIACRYPT 2011), also from memory. The Gaussian heuristic and
 root Hermite factors are standard. Inputs from the first session, read

@@ -2,6 +2,7 @@
 
 Work of a separate session (20–21 December 2026), in answer to: can the polynomial be simplified, and is
 `polredabs` feasible? Nothing here modifies the files of D186–D216; the trace matrices of D196 are read only.
+Log times are UTC, so the last runs are stamped 22 December.
 
 Notation: $K=\mathbf Q(\pi)$ with $\pi=\sqrt2$; $f\in\mathbf Z[\pi][X]$ is the monic polynomial of degree 257
 of D192 (coefficients up to 102,736 bits), $\theta$ a root, $E=K(\theta)$, and $H=N_{K/\mathbf Q}(f)$ of degree
@@ -32,6 +33,12 @@ with $K[X]/(g)\cong K[T]/(f)$, proved exactly, whose coefficients are up to sixt
 - $\operatorname{disc}N(g)$ is $2^{4701}$ (LLL), $2^{3937}$ (block size 40) and $2^{6873}$ (block size 60)
   times an odd square, as it must be for a generator of a field of discriminant $2^{2913}$; $N(g)$ and $H$
   have the same factorization degrees modulo every prime below 400 that divides neither discriminant.
+- PARI's own `polredbest` does not get there. It takes polynomials over $\mathbf Q$; the relative command
+  `rnfpolredbest(K, f)` passes to $H$ and gave no result in 90 minutes. Started from a reduced $g$ it finds
+  an order of discriminant $2^{2913}$ in 13 minutes and then runs out of 16 GB before its lattice reduction
+  begins ([below](#why-the-literal-approach-fails)).
+- A by-product: each reduced equation gives a short exact proof that no odd prime ramifies in $E$
+  ([below](#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation)).
 - The LLL row is the kind of result `polredbest` returns: the characteristic polynomial of an element of an
   LLL-reduced basis of the maximal order. `polredabs` in addition needs all shortest vectors of a lattice of
   dimension 514. By the Gaussian heuristic the shortest generators have conjugates of size about 1.7 (root
@@ -63,19 +70,25 @@ splitting of small primes, and the identity modulo ten primes. `h09_verify.gp` i
 
 ## Why the literal approach fails
 
-`polredbest` and `polredabs` first need a basis of $\mathcal O$ (or of an order maximal at the primes one
-supplies), written in powers of $\theta$, and then reduce a lattice of dimension 514.
+`polredbest` and `polredabs` accept polynomials over $\mathbf Q$ only. For the polynomial of degree 257 over
+$K$ the command is `rnfpolredbest(K, f)`. It forms the absolute polynomial of degree 514, which here is $H$
+itself (the script checks this), and calls `polredbest` on it (PARI 2.17.4, `src/basemath/base1.c`, function
+`rnfpolred_i`). `polredbest` has two steps: a basis of $\mathcal O$ written in powers of the root, and the
+reduction of the lattice of dimension 514 given by the complex embeddings of that basis.
 
-- The index of $\mathbf Z[\pi][\theta]$ in $\mathcal O$ has norm about $2^{26.3\cdot10^6}$, and
-  $\operatorname{disc}H$ has about $1.05\cdot10^8$ bits. A basis of $\mathcal O$ in powers of $\theta$ would
-  occupy hundreds of gigabytes.
-- The odd part of the index is not smooth: it is the number $n$ below (407,981 bits), whose cofactor after
-  removing $7^2\cdot47\cdot223\cdot271$ has 407,954 bits and unknown factorization. PARI cannot be told the
-  primes at which to make the order maximal.
+- $\operatorname{disc}H$ has 105,604,147 bits. It is $2^{74067}m^2$ with $m$ odd of 52,765,040 bits
+  (`n05_disc_shape.gp`), so the index of $\mathbf Z[\theta]$ in $\mathcal O$ is $2^{35577}m$. The primes below
+  500,000 in $m$ are 71, 1759, 9521 and 32257; the rest has 52,764,995 bits and unknown factorization.
+- First step. `polredbest` removes the primes below 500,000 and treats the rest as if it were prime (this is
+  seen in the runs on the reduced equations below). For $H$ that means arithmetic modulo a number of 52.8
+  million bits in degree 514 and a basis with a denominator of that size. The runs did not get that far: at
+  the prime 2 alone the step was still running after four hours.
+- Second step. The embeddings of the basis are needed to a precision beyond the size of that denominator, for
+  each of the $514^2$ entries of the lattice: more than a terabyte for $H$.
 - `polredabs` then enumerates short vectors in dimension 514, which is out of reach in any case.
 
-Measured on Chatelet with the system PARI/GP 2.15.5 (`n01_literal_plain.gp`, `n02_literal_two.gp`; logs in
-`results/logs/`):
+Measured on Chatelet (`n01_literal_plain.gp`, `n02_literal_two.gp` with the system PARI/GP 2.15.5;
+`n03_literal_relative.gp` with PARI/GP 2.17.4, four threads, 16 GB; logs in `results/logs/`):
 
 | Call | Outcome |
 |---|---|
@@ -83,6 +96,97 @@ Measured on Chatelet with the system PARI/GP 2.15.5 (`n01_literal_plain.gp`, `n0
 | `polredabs(H)` | no result after 3600 s |
 | `nfbasis([H,[2]])` (order maximal at 2 only) | no result after 14,400 s; the stack had grown to 8.2 GB |
 | `polredbest([H,[2]])` | stopped by hand after about 50 minutes without result |
+| `rnfpolredbest(K, f)` | no result after 5400 s: the discriminant took 4,070 s of processor time (about 17 minutes), and the rest was spent in the maximal order at 2, with the stack at 8 GB |
+
+An earlier version of this note said that the odd part of the index is the number $n$ of 407,981 bits. That
+was wrong: $n$ belongs to the lattice $\Lambda$ of the next section, and the odd part of the index of
+$\mathbf Z[\theta]$ is the number $m$ above, about 130 times longer.
+
+### The same commands on the reduced equations
+
+From a reduced $g$ the first step is quick and the second is not (PARI/GP 2.17.4, 16 GB each;
+`n03_literal_relative.gp`, `n04_stage_order.gp`):
+
+| Call | Outcome |
+|---|---|
+| `nfbasis([N(g), 500000])`, block size 40 (the first step as `polredbest` runs it) | finished in 777 s: an order of discriminant exactly $2^{2913}$, with a basis whose denominator has 1,096,495 bits |
+| `rnfpolredbest(K, g)`, block size 60 | stack overflow at 16 GB after 4,791 s, before the lattice reduction began |
+| `rnfpolredbest(K, g)`, block size 40 | stack overflow at 16 GB after 8,631 s, before the lattice reduction began |
+
+- For the root $\alpha$ of $N(g)$ (block size 40) the index of $\mathbf Z[\alpha]$ is
+  $2^{512}\cdot7\cdot167\cdot569\cdot1117\cdot15101\cdot79901$ times a number of 1,096,433 bits. PARI treats
+  that number as a prime, and Dedekind's criterion is enough there. The discriminant $2^{2913}$ of the order
+  it finds is the value of D193 and D197, obtained here from $N(g)$ alone, without the trace matrices of
+  D196. The part at 2 is PARI's complete algorithm for a prime. The treatment of the unfactored number is
+  not a proof, so this is an agreement. The
+  [next section](#no-odd-prime-ramifies-an-exact-check-on-a-reduced-equation) turns the odd part into an
+  exact check.
+- The second step then asks for the embeddings of 514 basis elements to about a million bits each, the size
+  of the denominator: more than 30 GB for each of the two matrices PARI builds, about $514^3\approx10^8$
+  multiplications of such numbers to fill them, and after that the reduction of a lattice of dimension 514
+  whose entries all have a million bits. These sizes are read from the source
+  (`make_M_G` and `get_red_G` in `base1.c`); the measurement is the overflow at 16 GB, and PARI's line
+  "starting LLL" never appeared. The staged reduction of step 4 below avoids exactly this: there the numbers
+  get shorter as the dimension grows.
+- Had the command finished, its result would be the characteristic polynomial of an element of an
+  LLL-reduced basis, or of a sum or difference of two of them: the kind of equation in the LLL row of the
+  summary. `polredbest` keeps its input unless one of these has a smaller discriminant (`polred_aux`,
+  `ZX_is_better`).
+
+## No odd prime ramifies: an exact check on a reduced equation
+
+PARI's first step suggests a check that needs no factorization. Let $N=N(g)$ for a reduced $g$ and $\alpha$
+a root of $g$. As $g$ is irreducible over $K$ and differs from its conjugate, $N$ is the minimal polynomial
+of $\alpha$ over $\mathbf Q$ and $E=\mathbf Q(\alpha)$. Three exact facts are checked:
+
+1. $\operatorname{disc}N=2^eM^2$ with $M$ odd.
+2. An integer $r$ satisfies $N(r)\equiv0\pmod M$. Let $U$ be the quotient of $N$ by $X-r$ modulo $M$, monic
+   of degree 513 with coefficients in $[0,M)$. Then $N=(X-r)U+MW$ with $W\in\mathbf Z[X]$.
+3. An integer $s$ satisfies $U^2\equiv sMU$ modulo $(M^2,N)$.
+
+Put $\gamma=U(\alpha)/M$. By 2, $(\alpha-r)\gamma=-W(\alpha)$. By 3, $\gamma^2-s\gamma\in\mathbf Z[\alpha]$.
+So $\mathbf Z[\alpha]+\mathbf Z\gamma$ is a ring. As $U$ is monic of degree 513, $k\gamma\in\mathbf Z[\alpha]$
+only if $M$ divides $k$. This ring is therefore an order of $E$ in which $\mathbf Z[\alpha]$ has index $M$,
+and its discriminant is $2^e$. Hence the discriminant of $E$ divides $2^e$, and no odd prime ramifies in $E$.
+
+Nothing is assumed about $M$, a number of about a million bits. The integer $r$ is found as PARI finds
+it: $N$ has a double root modulo each prime in $M$, and Euclid's algorithm for $N$ and $N'$ modulo the
+unfactored part of $M$ runs through without meeting a divisor of zero. The proof does not depend on how
+$r$ was found.
+
+| Equation | $e$ | $M$ (bits) | Primes below 500,000 in $M$ | `n06_odd_order.gp` (PARI, Chatelet) | `n07_odd_order_check.py` (Python, `otto`) |
+|---|---:|---:|---|---|---|
+| LLL | 4701 | 1,844,713 | 17, 105401 | pass, 22 minutes | pass, 7 minutes |
+| block size 40 | 3937 | 1,096,493 | 7, 167, 569, 1117, 15101, 79901 | pass, 12 minutes | pass, 3.5 minutes |
+| block size 60 | 6873 | 949,541 | 4129 | pass, 10 minutes | pass, 3 minutes |
+| ninth pass of `../height` | 2913 | 953,299 | 313 | pass, 10 minutes | pass, 2.5 minutes |
+
+`n06_odd_order.gp` finds $r$ and $s$, checks the three facts and writes $r$ and $s$ to `odd_order.json` next
+to each equation (`results/lll`, `results/bkz40`, `results/bkz60`, `results/center60_pass9`).
+`n07_odd_order_check.py` checks the same facts from that file without PARI: the discriminant by FLINT, the
+rest in Python integers. It rejects a changed $r$ or $s$ on a small example. Logs: `n06.log` and `n07.log`
+next to each equation. To repeat the second check from this directory:
+
+```sh
+sage -python -B n07_odd_order_check.py results/bkz60
+```
+
+This is a second proof of section 3 of [D193](../../certificates/field-d193.md), by another argument.
+D193 bounds the common divisor of two reductions by a determinant and then excludes a transposition in
+the inertia group. Here one element $\gamma$ of $E$ is shown to be integral. The check uses that $N(g)$
+defines $E$, which is step 7 below. By itself it says nothing at 2.
+
+The last row closes that gap. It is the other session's
+[ninth-pass equation](../height/centered.md#a-short-discriminant-check-at-2), with generator $\beta$;
+`n08_centered_to_gp.py` copies its coefficients into the input format. It defines $E$ by
+[that session's field maps](../height/centered.md#field-maps-and-the-three-output-files): an affine change
+over $K$ of an equation checked by the identity of step 7. That session proves from the same
+coefficients modulo 64 that $\mathbf Z_2[\beta]$ is the maximal order at 2 and that the exponent of 2 in
+the discriminant of $E$ is 2913, and notes that the odd primes still rest on D193. Here $e=2913$ for this
+equation, so the order $\mathbf Z[\beta]+\mathbf Z\gamma$ with $\gamma=U(\beta)/M$ has discriminant
+$2^{2913}$. Together: this order is the ring of integers of $E$, with basis
+$1,\beta,\dots,\beta^{512},\gamma$, and the discriminant of $E$ is $2^{2913}$. Both arguments start from
+the 515 coefficients of one irreducible polynomial, and neither uses section 3 of D193.
 
 ## The route taken
 
@@ -98,7 +202,8 @@ $\mathcal O$:
    equals $\mathcal O$ at every odd prime, and an element $\xi=\sum y_il_i^*$ of the dual of $\Lambda$
    ($y_i=y_{0,i}+y_{1,i}\pi$) lies in the dual of $\mathcal O$ away from 2 exactly when
    $$\sum_i w_i (y_{0,i}+r y_{1,i})\equiv0\pmod n,\qquad r^2\equiv2 .$$
-   One congruence modulo a 407,981-bit number replaces the unusable index $2^{26.3\cdot10^6}$. Exact tests:
+   One congruence modulo a 407,981-bit number takes the place of the 52.8-million-bit denominator that a
+   basis in powers of $\theta$ has. Exact tests:
    `k01_check_congruence.gp`, `k02_check_known_elements.gp`.
 2. **The prime 2** (`t01_dyadic_basis.py`, `t02_dyadic_lattice.gp`). The other session's routine
    (`theta/dyadic193.py`, imported read-only) gives a $\mathbf Z_2[\pi]$-basis of $\mathcal O\otimes\mathbf Z_2$
@@ -207,7 +312,11 @@ dimension and hardly on the number of new vectors, so one jump (400 → 514) is 
 | File | Role |
 |---|---|
 | `chat.py` | helper for the Chatelet directory `two_remote_magma/reduce_poly` (put, get, sh, bg) |
-| `n01_literal_plain.gp`, `n02_literal_two.gp` | literal `polredbest`/`polredabs`/`nfbasis` attempts |
+| `n01_literal_plain.gp`, `n02_literal_two.gp` | literal `polredbest`/`polredabs`/`nfbasis` attempts on $H$ |
+| `n03_literal_relative.gp` | `rnfpolredbest` over $K$ on $f$ or on a reduced $g$, with PARI's trace of the stages |
+| `n04_stage_order.gp`, `n05_disc_shape.gp` | the maximal-order step alone on $N(g)$; the power of 2 and the odd part of $\operatorname{disc}H$ |
+| `n06_odd_order.gp`, `n07_odd_order_check.py` | exact check that no odd prime ramifies, from a reduced equation; two implementations |
+| `n08_centered_to_gp.py` | input for that check from a `centered.json` of `../height` |
 | `m02_export.py` | exports $B$, $C$ from `theta_d196/cache/input.bin` to `BC.gp` |
 | `m03_eig.gp` | local exploration at 1500 digits (roots, values of the basis functions); its last test did not run |
 | `m04_exact.gp`, `m05_structure.gp` | exact $\det B$, adjugate columns, structure of the odd quotient, `knap1.gp` |
