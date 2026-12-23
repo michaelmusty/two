@@ -31,6 +31,36 @@ Consequently searching the entire order $R[\alpha]$ cannot improve
 the record. The last-power condition leaves a search in the full
 ring of integers. It does not prove global minimality.
 
+## The last rational power for pass eight
+
+**23 December 2026.** The [new integral basis](pari_long/README.md#the-pass-eight-order)
+gives a corresponding statement over $\mathbf Q$ for pass eight.
+Write the same integral generator uniquely as
+
+$$
+ x=P(\alpha)=\sum_{j=0}^{513}q_j\alpha^j,\qquad q_j\in\mathbf Q.
+$$
+
+**Any improvement must have $q_{513}\ne0$.** The odd part of its
+denominator must exceed $2^{3339}$, and must exceed $2^{3350}$ if
+$T_2(x)<3190$.
+
+Indeed, the computed triangular integral basis begins with
+$1,\alpha,\ldots,\alpha^{511}$. The next element is an integer
+polynomial in $\alpha$ divided by 2, of degree 512. The last
+element has degree 513. By uniqueness of rational power coordinates,
+an integral element of degree at most 512 uses only the first 513
+basis elements. Doubling it puts it in $\mathbf Z[\alpha]$.
+
+Take $m$ to be the positive denominator of $q_{513}$ in lowest terms,
+with $m=1$ for zero. The integral element
+$m x-(m q_{513})\alpha^{513}$ has degree at most 512. Consequently
+$2m x\in\mathbf Z[\alpha]$. Reducing an integer polynomial for
+$2m x$ modulo the monic relative equation of $\alpha$ over $R$
+shows that $2m c_{256}\in R$. So $d(c_{256})$ divides the odd part
+of $m$, and the two bounds above follow from the relative result.
+This still leaves the elements involving the last power to search.
+
 ## Eight choices of starting generator
 
 The same conclusion about degree holds separately for every $z$

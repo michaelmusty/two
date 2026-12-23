@@ -31,7 +31,9 @@ reconstructed checkpoint.
 The [long PARI trial](pari_long/README.md) starts both `polredbest`
 and `polredabs` from the centered pass-eight equation. It separates
 the computation of an integral basis in this generator from the
-time spent on embeddings, reduction and enumeration.
+time spent on embeddings, reduction and enumeration. The resulting
+basis [forces degree 513 in rational coordinates](power-degree.md#the-last-rational-power-for-pass-eight)
+for any generator shorter than the pass-eight one.
 
 ## Can a polynomial in the current generator do better?
 

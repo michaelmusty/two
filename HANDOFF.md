@@ -3,25 +3,35 @@
 **23 December 2026 · Issue 3, long PARI trials.**
 The detached controller started at 14:09:34 UTC in
 `two_remote_magma/paper_reduce/pari8.PSJlkL` on Châtelet.
-The first process (PID 2105322, controller 2105319) computes
-`nfbasis` in the [pass-eight generator](dembele/pivot/results/height/projected/pass8/centered.json).
-The queue runs `polredbest`, then `polredabs`, with up to 24 hours
-each and an 80 GiB combined limit for GP and its controller.
+The [order stage](dembele/pivot/results/height/pari8/order.json)
+finished in 591.2 seconds. At 14:19:25 UTC the controller (2105319)
+started `polredbest` (2105846) on the [pass-eight generator](dembele/pivot/results/height/projected/pass8/centered.json).
+It loaded the checked basis. Next comes `polredabs`. Each command
+has up to 24 hours and an 80 GiB combined limit for GP and its controller.
 See the [protocol and interpretation](dembele/pivot/height/pari_long/README.md),
 [decision](DECISIONS.md#a-longer-pari-trial-on-pass-eight),
 [sources](REFERENCES.md#pari-on-the-pass-eight-equation) and
 [revision notes](writeup/reduction.md#why-a-smaller-equation-can-still-be-difficult-to-reduce).
 The canonical equation remains open.
 
+The [basis shape](dembele/pivot/results/height/pari8/precision.log)
+implies that a shorter generator needs [degree 513 in rational
+coordinates](dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-eight).
+Compare the first LLL message, if reached, with the estimate of
+935,040 bits. The 28.76 GiB figure is for one dense matrix at that
+precision and cannot predict peak memory on its own.
+
 ```sh
 python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/paper_reduce/pari8.PSJlkL && tail -12 controller.log && for d in order.*/ polredbest.*/ polredabs.*/; do test -d "$d" || continue; echo "$d"; tail -6 "$d/run.log" | cut -c1-160; tail -1 "$d/usage.jsonl"; done'
 ```
 
 **Recovery.** The Mac watcher started at 14:12 UTC (PID 91816).
-It copies completed outputs and log tails into the ignored directory
+At 14:21 UTC the 120,541,193-byte basis, log and memory samples were
+copied to the Mac and independently verified against the remote hashes.
+The watcher copies completed outputs and log tails into the ignored directory
 `dembele/pivot/results/height/pari8/backup/pari8.PSJlkL`. Read
 `watch.log` there and compare the local receipts to Châtelet's.
-If it is down, restart it from the checkout with
+If the watcher is down, restart it from the checkout with
 `python3 -B dembele/pivot/height/pari_long/backup.py pari8.PSJlkL --watch`.
 The remote controller runs independently. Only if the controller and
 GP have both stopped with stages outstanding, check the reason, then

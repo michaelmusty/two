@@ -5,6 +5,12 @@ data0=read("basis.bin");
 if(data0[1]!=H || data0[2]!=D0 || #data0[3]!=n0,error("wrong checkpoint"));
 B=data0[3];
 den=apply(z->denominator(content(z)),B);
+checkcol(j)=poldegree(B[j])==j-1 && pollead(B[j])*den[j]==1;
+if(!vecmin(vector(n0,j,checkcol(j))),error("expected triangular basis with reciprocal leading coefficients"));
+idx=prod(j=1,n0,den[j]);
+first=1; while(first<=n0 && B[first]==x^(first-1),first++);
+print("initial powers ",first-1," index bits ",exponent(idx)+1," index v2 ",valuation(idx,2));
+for(j=1,n0,if(den[j]>1,print("degree ",j-1," denominator bits ",exponent(den[j])+1," v2 ",valuation(den[j],2))));
 eBD=1+vecmax(vector(n0,j,exponent(B[j]*den[j])));
 \\ Fujiwara bound for a monic polynomial with nonzero constant term.
 logtwo(z)=log(abs(z))/log(2);

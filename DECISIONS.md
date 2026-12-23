@@ -1,5 +1,23 @@
 # Decision log
 
+## What the pass-eight order tells us
+
+**23 December 2026.** Keep the [basis](dembele/pivot/height/pari_long/README.md#the-pass-eight-order)
+from the first stage. The discriminant matched $2^{2913}$ and
+`polredbest` loaded the checkpoint. Computing the order took
+591.2 seconds and 2.72 GiB peak resident memory. The first
+embedding precision is [estimated](dembele/pivot/results/height/pari8/precision.log)
+at 935,040 bits. Compare it with the first LLL message if reached.
+
+Use the triangular basis also to restrict the search. Its first
+512 elements are powers and the degree-512 element has denominator
+2. Combined with the earlier relative denominator bound, this
+[forces the degree-513 term](dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-eight)
+in any rational expression for an improvement reduced modulo the
+pass-eight polynomial. This applies to the centered pass-eight
+generator. We have only the relative result for the other seven
+equations.
+
 ## A longer PARI trial on pass eight
 
 **23 December 2026.** The [earlier tests](dembele/pivot/reduce/README.md#why-the-literal-approach-fails)

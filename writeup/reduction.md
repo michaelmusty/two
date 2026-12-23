@@ -46,6 +46,16 @@ D193. A checked change of generator would explain how we know the
 root field is unchanged. The claim of a global minimum requires
 the additional comparison in [issue 3](https://github.com/michaelmusty/two/issues/3).
 
+**A consequence of the timing experiment.** On pass eight the
+[order step](../dembele/pivot/results/height/pari8/order.json) took
+under ten minutes. PARI returned the first 512 powers unchanged.
+Only its last two basis elements have denominators, and the first
+of those has denominator 2. Thus doubling any integral element of
+degree at most 512 puts it in the power order. The earlier relative
+denominator bound now [forces degree 513 over the rationals](../dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-eight)
+for every improvement. This inference can be included independently
+of the outcome of either reduction.
+
 ## A second use of the ramification proof
 
 **Suggested link from [Rule out every odd prime](https://michaelmusty.github.io/two/#map/ramification).**

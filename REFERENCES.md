@@ -28,6 +28,12 @@ motivated separating the order step from the reductions. The
 index measurement and [bound on coefficients](dembele/pivot/height/polredabs-bound.md)
 are work of this project.
 
+The [absolute degree argument](dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-eight)
+combines the [basis computation](dembele/pivot/results/height/pari8/order.json)
+and [triangularity check](dembele/pivot/results/height/pari8/precision.log)
+with the [relative denominator inequality](dembele/pivot/height/power-degree.md#how-large-must-the-last-denominator-be).
+The deduction for degree 513 is specific to the pass-eight data.
+
 ## Evidence for the completed line sums
 
 **23 December 2026.** The [sources for the new functions](#sources-for-the-new-line-sums)

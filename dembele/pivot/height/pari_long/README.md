@@ -42,6 +42,29 @@ The four outputs are `1861461 2925 929274 6`. This measures the
 index. Individual basis denominators depend on the basis. The first
 stage records their actual maximum bit length.
 
+## The pass-eight order
+
+The [order computation](../../results/height/pari8/order.log)
+finished on 23 December after **591.2 seconds** on Châtelet.
+It gave discriminant $2^{2913}$. The [receipt](../../results/height/pari8/order.json)
+records 710.39 CPU seconds, peak resident memory of 2,856,424 KiB
+and a 120,541,193-byte checkpoint. The [samples](../../results/height/pari8/usage.jsonl)
+use KiB for memory sizes. The published log abbreviates one large
+cofactor and omits a private path. The receipt hashes refer to the
+original files. The binary can be regenerated with `--order-only`.
+
+The [basis check](../../results/height/pari8/precision.log) verifies
+triangularity and reciprocal leading coefficients. There are 512
+initial powers of the generator. The elements of degrees 512 and 513
+have denominators $2$ and $I/2$, respectively. The latter denominator
+has 929,273 bits. Their product has 929,274 bits and valuation 6 at 2,
+as in the independent resultant calculation. This implies a
+[new restriction on rational changes of generator](../power-degree.md#the-last-rational-power-for-pass-eight).
+
+`polredbest` loaded this basis at the start of its run at 14:19 UTC.
+The two reductions have independent time budgets. The order computation
+alone gives no new equation.
+
 ## Estimating the first embedding precision
 
 The [precision check](precision.gp) reads a completed basis. Write
@@ -54,6 +77,11 @@ rounding each term up to a multiple of 64. This is an estimate
 until the first LLL message confirms the precision. The script
 also reports the size of $n^2$ real mantissas at that precision.
 Peak memory depends on retained precision, temporaries and copies.
+
+For pass eight the [measurement](../../results/height/pari8/precision.log)
+gives $b=929272$ and $r$ about 10.0604. We therefore expect 935,040
+bits at the first step, including 934,464 guard bits. One dense
+matrix of real mantissas at that precision would occupy 28.76 GiB.
 
 ## What the controller does
 
