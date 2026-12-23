@@ -1,5 +1,29 @@
 # Decision log
 
+## A longer PARI trial on pass eight
+
+**23 December 2026.** The [earlier tests](dembele/pivot/reduce/README.md#why-the-literal-approach-fails)
+left two questions open. Can PARI evaluate the integral basis
+at all embeddings given more memory? If it can,
+how far does the search for a shortest generator get? Two direct
+`polredabs` runs on earlier equations reached a 30-minute deadline.
+Two `rnfpolredbest` runs exhausted a 16 GB stack before LLL.
+
+Use the [centered pass-eight equation](dembele/pivot/results/height/projected/pass8/centered.json)
+for both new calls. Its coefficients are much smaller than those of
+D193, but the index of its power order still has 929,274 bits.
+Compute a basis once in these coordinates. Accept it only if its
+discriminant equals the independently proved $2^{2913}$. Save it
+before either reduction so a failure in the first call leaves the
+second a clean starting point.
+
+Give [each command](dembele/pivot/height/pari_long/README.md) a day,
+in sequence, within an 80 GiB budget. Track the first LLL message,
+any later enumeration and peak memory. `polredbest` can suggest a
+new generator. Only a complete minimum and tie comparison can settle
+[issue 3](https://github.com/michaelmusty/two/issues/3). A timeout
+or memory failure provides no lower bound on $T_2$.
+
 ## Closing the AA, AC and CC comparison
 
 **23 December 2026.** [All 3,855 records](dembele/pivot/height/mixed112.md#completed-comparison)

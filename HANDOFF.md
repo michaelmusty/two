@@ -1,5 +1,40 @@
 # Session handoff
 
+**23 December 2026 · Issue 3, long PARI trials.**
+The detached controller started at 14:09:34 UTC in
+`two_remote_magma/paper_reduce/pari8.PSJlkL` on Châtelet.
+The first process (PID 2105322, controller 2105319) computes
+`nfbasis` in the [pass-eight generator](dembele/pivot/results/height/projected/pass8/centered.json).
+The queue runs `polredbest`, then `polredabs`, with up to 24 hours
+each and an 80 GiB combined limit for GP and its controller.
+See the [protocol and interpretation](dembele/pivot/height/pari_long/README.md),
+[decision](DECISIONS.md#a-longer-pari-trial-on-pass-eight),
+[sources](REFERENCES.md#pari-on-the-pass-eight-equation) and
+[revision notes](writeup/reduction.md#why-a-smaller-equation-can-still-be-difficult-to-reduce).
+The canonical equation remains open.
+
+```sh
+python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/paper_reduce/pari8.PSJlkL && tail -12 controller.log && for d in order.*/ polredbest.*/ polredabs.*/; do test -d "$d" || continue; echo "$d"; tail -6 "$d/run.log" | cut -c1-160; tail -1 "$d/usage.jsonl"; done'
+```
+
+**Recovery.** The Mac watcher started at 14:12 UTC (PID 91816).
+It copies completed outputs and log tails into the ignored directory
+`dembele/pivot/results/height/pari8/backup/pari8.PSJlkL`. Read
+`watch.log` there and compare the local receipts to Châtelet's.
+If it is down, restart it from the checkout with
+`python3 -B dembele/pivot/height/pari_long/backup.py pari8.PSJlkL --watch`.
+The remote controller runs independently. Only if the controller and
+GP have both stopped with stages outstanding, check the reason, then
+[resume](dembele/pivot/height/pari_long/README.md#replay-and-recovery)
+in that same directory. Use `remote_magma/cocalc.py --timeout 604800 exec`
+for the detached launch and set `GP` as in the protocol.
+
+**Follow up.** Record each stage's wall time, peak resident memory,
+last PARI messages and output hashes. A saved candidate can precede
+the exact map check. Review its receipt before reporting it, and
+certify its length independently before changing the record. Keep
+bulk checkpoints and private paths out of any public transcripts.
+
 **23 December 2026 · Issue 3, 112-digit run complete.**
 All 3,855 CC records passed. Both the controller and the automatic
 analysis exited successfully. The watcher finished after copying

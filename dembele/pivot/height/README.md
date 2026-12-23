@@ -28,6 +28,11 @@ equations using only repository files. They also show how to
 [resume reduction](portable.md#continue-a-reduction) from a
 reconstructed checkpoint.
 
+The [long PARI trial](pari_long/README.md) starts both `polredbest`
+and `polredabs` from the centered pass-eight equation. It separates
+the computation of an integral basis in this generator from the
+time spent on embeddings, reduction and enumeration.
+
 ## Can a polynomial in the current generator do better?
 
 For the [pass-eight generator](followup.md#equations-and-maps)

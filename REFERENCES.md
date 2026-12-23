@@ -1,5 +1,33 @@
 # References and attributions
 
+## PARI on the pass-eight equation
+
+**23 December 2026.** The PARI Group documents
+[`nfbasis`](https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#nfbasis),
+[`polredbest`](https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#polredbest)
+and [`polredabs`](https://pari.math.u-bordeaux.fr/dochtml/html/General_number_fields.html#polredabs).
+The routine for an order can return a proper suborder with a trial
+division bound. The [discriminant proof](dembele/pivot/height/relative-order.md)
+supplies an independent test for maximality in this field.
+
+In the [PARI 2.17.4 source](https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.4.tar.gz)
+see `src/basemath/base1.c`. The trial bound 500,000 comes from
+`nfinit_basic_partial`. The pair of a polynomial and its integral
+basis enters `nfinit_basic` directly. The first LLL message in
+`get_red_G` follows construction of the embedding matrix.
+`polredabs_i` calls `polred_init` before Fincke–Pohst enumeration.
+See also `nfbasis` in `src/basemath/base2.c`. The
+[precision estimate](dembele/pivot/height/pari_long/precision.gp)
+follows `get_bas_den` and `make_M_G` in `base1.c`,
+`fujiwara_bound` in `rootpol.c` and the rounding to machine
+words in `src/headers/pariinl.h`.
+
+The [older experiments](dembele/pivot/reduce/README.md#why-the-literal-approach-fails)
+motivated separating the order step from the reductions. The
+[pass-eight protocol](dembele/pivot/height/pari_long/README.md),
+index measurement and [bound on coefficients](dembele/pivot/height/polredabs-bound.md)
+are work of this project.
+
 ## Evidence for the completed line sums
 
 **23 December 2026.** The [sources for the new functions](#sources-for-the-new-line-sums)
