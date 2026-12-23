@@ -53,16 +53,12 @@ them together with $1$ and $\theta$ over $K$, the shortest integral
 generator is the centered $\theta$ up to sign. The space includes
 every polynomial of degree at most two in $\theta$ over $K$.
 
-Changing the evaluation point gives a different possibility.
-The [calculation at 3](local.md) predicts that the mixed product
-AC saves four powers of 3 relative to AA. Under the predicted
-odd-prime scales, AC has a smaller denominator if its required
-exponent at 2 is at most 33. The dyadic calculation remains open.
-
-The [112-digit calculation](mixed112.md) recovers the original AA
-denominator and all 514 coordinates from 104 digits. It proves
-that centering the original generator is optimal up to sign in
-$K+K\theta$. A run for AC and CC started on 22 December.
+The [112-digit calculation](mixed112.md#completed-comparison)
+recovered both new functions from a second evaluation point.
+AC saves the [predicted four powers of 3](local.md) but needs
+$2^{34}$, one power above the cutoff for a smaller denominator.
+The centered original generator is shortest up to sign among
+all integral generators in the span of 1, AA, AC and CC over $K$.
 The [paper and map notes](../../../writeup/reduction.md) connect
 these tests with the earlier choices of functions and lines.
 
@@ -99,7 +95,8 @@ torsion. In degree 17 a mixed product and a division by 8 give a
 On Y, [AC and CC separate all 257 lines](mixed673.md) at 673.
 The calculation gives inverse changes of generator in the residue
 algebra and an exact test for which linear combinations separate
-the lines. Their heights in degree 514 are unknown.
+the lines. The [comparison of lengths](mixed112.md#completed-comparison)
+rules out a similar improvement from these three columns in degree 514.
 
 The [cubic-cover calculation](cover.md) recovered the three large
 primes missed by the base-curve test for A. For C it predicted an

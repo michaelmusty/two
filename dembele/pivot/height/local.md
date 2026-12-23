@@ -1,8 +1,9 @@
 # The mixed torsion function at 2 and 3
 
-The [112-digit experiment](mixed112.md) tests the predicted
-scales using the known field. Its first control recovers the
-AA denominator without prescribing its factors.
+The [completed 112-digit experiment](mixed112.md#completed-comparison)
+recovers the predicted odd parts for all three columns without
+prescribing their factors. The exponents at 2 are 31, 34 and 37
+for AA, AC and CC respectively.
 
 For the [evaluation points A and C](mixed673.md) the corrected
 calculation at 3 predicts theta intersection lengths **6 and 4**.
@@ -25,9 +26,9 @@ A smaller scale than D193 therefore requires an exponent **at most
 already exceeds one. For exponents 31, 33 and 34 the differences
 of the scaled AA and AC still [separate the lines modulo 673](mixed673.md#which-combinations-separate-the-lines).
 The fixed-line differences are 631, 276 and 27, respectively.
-This is a test of a possible choice of scale. The archimedean
-size, actual denominator at 2 and amount of cancellation in the
-sums remain unknown.
+The recovered AC denominator is $1.5078549\ldots$ times the
+AA denominator. Even combining the three recovered columns gives
+no improvement over centering AA.
 
 ## Which lattice to use at 3
 
@@ -196,8 +197,9 @@ At 2 the uncorrected calculation gives pencil sums 68 and 84,
 whereas the two alternating sums are 60 and 74. Even the
 multiplication spaces need saturation. The good-reduction
 argument at 3 does not apply there. **We do not use these
-numbers as dyadic pole orders.** The next question for AC is
-whether the line sums can clear the threshold of 33 above.
+numbers as dyadic pole orders.** The observed exponent 34 comes
+from the recovered AC sum. It does not determine the individual
+pole orders.
 The [exact tests for D190](torsion.md) concern different
 functions.
 

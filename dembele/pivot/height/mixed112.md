@@ -1,18 +1,71 @@
 # Recovering a line sum in the known degree-514 field
 
-**22 December 2026.** We can recover all 514 integral coordinates of
+**23 December 2026.** The 112-digit run recovered both new columns.
+**Centering the original generator still gives the shortest integral
+generator up to sign in the full span of AA, AC and CC over
+$\mathbf Q(\sqrt2)$, including translations.** The
+[pass-eight record](followup.md#equations-and-maps) is unchanged.
+
+We can recover all 514 integral coordinates of
 the original generator $\theta$ and the denominator of its unscaled
 line sum AA from **104 digits at 673**. The denominator search takes
 no list of candidate primes. The same answer passes the remaining
 eight digits. This is a test using the [known root field](portable.md)
 and the [original AA archive](../../certificates/trace-d187.md).
 
-We started a 112-digit computation on Châtelet to apply this test to
-the [two other sums AC and CC](mixed673.md). Their actual
-denominators and lengths remain open. The [calculation at 3](local.md)
-predicts that AC saves four powers of 3 relative to AA. With the
-proposed odd parts, the exponent at 2 must be at most 33 for AC to have a smaller
-denominator than AA. Even then its complex size matters.
+## Completed comparison
+
+For each [line sum](mixed673.md), write the recovered fraction as
+$z/d$ in the verified integral basis, with $d$ the least positive
+integer clearing all 514 coordinates. The [full transcript](../results/height/mixed112/final.log)
+gives the first successful precision for finding $d$ without any
+prescribed factors and the number of additional digits checked at
+673. Use the [products $q_A,q_C$](cover.md#implication-for-the-mixed-sum)
+from the cover calculation.
+
+| Sum | First recovery | Extra digits | Denominator $d$ | Minimum $T_2$ in the individual span, rounded |
+|---|---:|---:|---|---:|
+| AA | 104 | 8 | $2^{31}3^{24}q_A^4$ | $3.044918\cdot10^{244}$ |
+| AC | 104 | 8 | $2^{34}3^{20}(q_Aq_C)^2$ | $1.091492\cdot10^{248}$ |
+| CC | 108 | 4 | $2^{37}3^{16}q_C^4$ | $3.364812\cdot10^{256}$ |
+
+The numerator of CC has 460-bit coordinates, outside the 450-bit
+box at 104 digits. When supplied with multiples of the predicted
+denominators, the separate rounding test succeeded for all three
+at 104 digits. After reduction the two methods agreed exactly.
+
+All odd parts match the prediction. AC saves four powers of 3 but
+needs one more power of 2 than the [cutoff of 33](local.md).
+Indeed $d_{AC}/d_{AA}=8(q_C/q_A)^2/81=1.5078549\ldots$ and
+$d_{CC}/d_{AA}=(d_{AC}/d_{AA})^2$. The denominator comparison alone
+would leave open cancellation in a combination.
+
+For the three numerators and 1, together with their multiples by
+$\rho=\sqrt2$, **all eight Smith factors are 1**. Thus every integral
+combination already has coefficients in $\mathbf Z[\rho]$ in this
+basis. The [minimum calculation](#comparing-the-integral-combinations)
+tests the three individual spans, AA with AC, and all three together,
+always including the quadratic subfield. In both joint comparisons
+the centered AA numerator wins up to sign. In the CC span alone
+the winning multiplier is $\rho-1$ up to sign, followed by centering.
+The proof is exact for the recovered elements. Equality with the
+geometric sums in characteristic zero is still conditional.
+
+### Run and verification
+
+The [242 batch receipts](../results/height/mixed112/batches.json)
+cover all 3,855 CC records. With 16 workers on Châtelet the main
+run took 13 h 30 min, from 18:08 UTC on 22 December to 07:38 UTC
+on 23 December. Including the one-record pilot gives 13 h 32 min
+elapsed and 211.66 CPU-hours summed over the batches. These times
+belong to the later reduction search. The [original discovery](../../../writeup/timings.md)
+used different runs.
+
+A fresh replay from the [CC values](../results/height/mixed112/values.jsonl.gz)
+and the prepared order, traces and embeddings took 31 seconds.
+All 3,855 labels, signs and square identities passed. The moments,
+recovered columns and minimum certificates matched the automatic
+analysis byte for byte.
 
 ## Why fewer digits suffice
 
@@ -301,12 +354,20 @@ bash replay_torsion.sh "$work/order" "$work/torsion"
   echo 'All short-lift controls passed'
 ) > "$work/check.log"
 cmp "$work/check.log" ../results/height/mixed112/check.log
+
+data=../results/height/mixed112
+echo "43ec9ca6937f47c6f1ac230cf504b73f2b8d2089ce5fe6331b6a493903ef9aef  $data/values.jsonl.gz" | sha256sum -c -
+bash mixed_check.sh "$work/prep" "$work/full" "$data/values.jsonl.gz" > "$work/full.log"
+cmp "$work/full.log" "$data/final.log"
+echo "4b1373839a8ff014bc58132615ab5f3dd0d0425865b054774b8b33d74a63e1a9  $work/full/columns.gp" | sha256sum -c -
 ```
 
 The [pilot records](../results/height/mixed112/pilot.json) contain
 unscaled CC and quotient coefficients in increasing powers of the
 degree-17 generator. The replay checks them against the AA archive
-and all three residues. It does not need the original model.
+and all three residues. The full replay uses the saved CC values
+and lifts AC from the three residues and AA. Neither check needs
+the original model.
 
 ### Recomputing the pilots and lifting all points
 

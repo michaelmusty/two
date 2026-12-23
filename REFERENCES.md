@@ -1,5 +1,20 @@
 # References and attributions
 
+## Evidence for the completed line sums
+
+**23 December 2026.** The [sources for the new functions](#sources-for-the-new-line-sums)
+explain the choice of evaluation points and the degree-17 comparison.
+The predicted odd factors came from the [cover calculation](dembele/pivot/height/cover.md#implication-for-the-mixed-sum)
+and the [local test at 3](dembele/pivot/height/local.md). The
+exponents at 2 and the minima are results of this project.
+
+The [CC values](dembele/pivot/results/height/mixed112/values.jsonl.gz)
+and [batch timings](dembele/pivot/results/height/mixed112/batches.json)
+are from the 112-digit run. The [replay](dembele/pivot/height/mixed112.md#checks-using-the-public-repository)
+combines these values with the D187 archive and the [signs at 673](dembele/pivot/height/mixed673.md).
+The [transcript](dembele/pivot/results/height/mixed112/final.log)
+records both recovery methods and all five minimum comparisons.
+
 ## Sources for the degree bound
 
 **22 December 2026.** The [last-power argument](dembele/pivot/height/power-degree.md)

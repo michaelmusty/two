@@ -7,9 +7,9 @@ of these functions and applies the separation criterion below.
 separates **all 257 lines** for the [D188 slopes](../../certificates/grouping-d188.md)
 132 and 203. So does CC. The test works over the residue field at
 $\sqrt 2=283\bmod 673$. The [cubic-cover test](cover.md) gives
-candidate denominator factors. The exact denominators, complex
-sizes and global identification of the new functions in degree
-514 remain open.
+candidate denominator factors. The later [112-digit comparison](mixed112.md#completed-comparison)
+gives exact denominators and bounds on the lengths of the recovered
+elements. Their global geometric identification remains open.
 
 ## Which combinations separate the lines?
 

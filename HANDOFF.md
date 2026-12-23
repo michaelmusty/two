@@ -1,5 +1,30 @@
 # Session handoff
 
+**23 December 2026 · Issue 3, 112-digit run complete.**
+All 3,855 CC records passed. Both the controller and the automatic
+analysis exited successfully. The watcher finished after copying
+all 242 batches, including the pilot. Their hashes and exit receipts
+agree with the [manifest](dembele/pivot/results/height/mixed112/batches.json).
+No workers remain on this run. The restart instructions below are
+historical.
+
+**Result.** [AC and CC](dembele/pivot/height/mixed112.md#completed-comparison)
+were recovered without prescribed denominators at 104 and 108 digits,
+respectively, then verified through 112. The AC exponent at 2 was
+34, one above the threshold. In the full span over $\mathbf Q(\sqrt2)$
+of 1 and the three recovered columns, the shortest integral generator
+is centered AA up to sign. Pass eight remains the record. The global
+minimum and the geometric interpretation of the new columns remain open.
+
+**Resume here.** The [public replay](dembele/pivot/height/mixed112.md#checks-using-the-public-repository)
+uses the saved CC values. On Châtelet the original outputs remain in
+the mixedLift directory below. A separate replay matched the transcript,
+moments, columns and minima. No precision increase is needed for this
+comparison. Further searches should target elements outside this span.
+See the [decision](DECISIONS.md#closing-the-aa-ac-and-cc-comparison),
+[sources](REFERENCES.md#evidence-for-the-completed-line-sums) and
+[revision notes](writeup/reduction.md#material-for-the-next-revision).
+
 **22 December 2026 · Issue 3, degree 256 is necessary.**
 Read the [power basis proof](dembele/pivot/height/power-degree.md),
 [decision](DECISIONS.md#how-far-can-a-polynomial-change-of-generator-go)

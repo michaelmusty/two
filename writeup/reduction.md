@@ -1,8 +1,8 @@
 # A shorter equation for the same field
 
-22 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
+23 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
 [Search results](../dembele/pivot/height/README.md) ·
-[New line sums](../DECISIONS.md#lifting-new-line-sums-for-issue-3) ·
+[New line sums](../DECISIONS.md#closing-the-aa-ac-and-cc-comparison) ·
 [Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
 [Power bases](../DECISIONS.md#how-far-can-a-polynomial-change-of-generator-go) ·
 [Attributions](../REFERENCES.md#sources-for-the-degree-bound)
@@ -107,15 +107,21 @@ the polynomial? Even allowing powers through 255 of the original
 generator with coefficients in the quadratic subfield gives
 [no further improvement](../dembele/pivot/height/power-degree.md) over centering.
 The degree-17 test suggested changing the evaluation point and
-combining the resulting functions. The puzzle is whether the same
-cancellation occurs in degree 514.
+combining the resulting functions. In degree 17 a division by 8
+helped. In degree 514 the three recovered columns together with 1
+already give every integral combination over $\mathbf Z[\sqrt2]$
+in their span. Centering AA still wins up to sign.
 
-**What remains to report.** The [choice of new functions](../REFERENCES.md#sources-for-the-new-line-sums)
-uses a second evaluation point. The [prediction at 3](../dembele/pivot/height/local.md)
-is conditional. The complete AC and CC values are pending. For each
-column record the denominator found without prescribed primes, any
-agreement with the predicted scale, which digits checked it, and
-the smallest certified $T_2$ in its span. If a column is missing,
-give the size range tested. A shorter generator needs its own field
-map. Canonicality needs a global minimum and the tie comparisons.
-None of these tests identifies the extension with Dembélé's.
+**Result for the paper.** We [recovered AC and CC](../dembele/pivot/height/mixed112.md#completed-comparison)
+at 104 and 108 digits, respectively, and checked both through 112.
+The predicted odd factors agreed. AC saved four powers of 3 but
+required three more powers of 2 than AA. Its denominator was about
+1.51 times as large. The [table and proof](../dembele/pivot/height/mixed112.md)
+give the scales and minima. The full comparison concerns the recovered
+elements. The geometric interpretation remains conditional.
+
+The [run records](../REFERENCES.md#evidence-for-the-completed-line-sums)
+give 13 h 32 min elapsed and 211.66 CPU-hours including the pilot.
+Keep these separate from the [cost of discovering D193](timings.md).
+The canonical generator, its tie comparisons and identification
+with Dembélé's extension remain open.

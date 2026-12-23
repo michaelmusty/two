@@ -1,5 +1,23 @@
 # Decision log
 
+## Closing the AA, AC and CC comparison
+
+**23 December 2026.** [All 3,855 records](dembele/pivot/height/mixed112.md#completed-comparison)
+were sufficient at 112 digits. Finding the denominator and numerator
+together worked for AC at 104 digits and for CC at 108. Both passed
+the remaining digits and agreed exactly with the separate test using
+the predicted odd factors. The AC denominator saved four powers of 3
+but required $2^{34}$ against a cutoff of $2^{33}$.
+
+The [degree-17 example](dembele/pivot/height/functions17.md#minimum-for-all-six-products-together)
+motivated checking division after combining the columns. All eight
+Smith factors are 1 in this degree-514 experiment. The
+[minimum comparison](dembele/pivot/results/height/mixed112/final.log)
+proves that centering AA is optimal up to sign even in the full
+span. Stop this comparison at 112 digits. Extra precision cannot
+improve the minimum for these recovered elements. The identification
+with the geometric functions remains conditional.
+
 ## How far can a polynomial change of generator go?
 
 **22 December 2026.** The [square calculation](#quadratic-products-on-a-single-line)
@@ -98,8 +116,8 @@ a priori height bound for the new columns.
   pass-six generator using a coefficient denominator of 16.
 
 The [replay](dembele/pivot/results/height/mixed112/check.log)
-covers the pilots and controls. The complete AC and CC comparisons
-are pending. The paper still uses D193. See the [revision notes](writeup/reduction.md)
+covers the pilots and controls. The [full comparison](#closing-the-aa-ac-and-cc-comparison)
+followed on 23 December. The paper still uses D193. See the [revision notes](writeup/reduction.md)
 for how these choices relate to the original discovery and proof.
 
 ## Earlier decisions
