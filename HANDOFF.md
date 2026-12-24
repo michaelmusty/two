@@ -1,5 +1,21 @@
 # Session handoff
 
+**24 December 2026 · Issue 3, `polredabs` running.**
+At 01:53:36 UTC the controller recorded [the first reduction's
+failure](dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)
+and started `polredabs` (2111873) in `polredabs.6yp23qom` under
+the run directory below. At 12:01 UTC it had loaded the basis and
+was using 22.71 GiB, with no LLL message yet. The status and recovery
+commands below apply. The Mac copy of the completed `polredbest`
+receipt, log and memory samples matches the remote hashes.
+
+The [first LLL message](dembele/pivot/results/height/pari8/polredbest.log)
+confirmed 935,040 bits. `polredbest` hit `e_STACK` with no candidate
+after 41,650.62 seconds. Check whether `polredabs` passes the same
+stage. Compare the peak from its receipt with the minute samples,
+which missed the first run's peak. See the
+[decision](DECISIONS.md#the-first-lll-attempt-exhausted-the-pari-stack).
+
 **23 December 2026 · Issue 3, long PARI trials.**
 The detached controller started at 14:09:34 UTC in
 `two_remote_magma/paper_reduce/pari8.PSJlkL` on Châtelet.

@@ -1,6 +1,6 @@
 # A shorter equation for the same field
 
-23 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
+24 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
 [Search results](../dembele/pivot/height/README.md) ·
 [New line sums](../DECISIONS.md#closing-the-aa-ac-and-cc-comparison) ·
 [Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
@@ -55,6 +55,12 @@ degree at most 512 puts it in the power order. The earlier relative
 denominator bound now [forces degree 513 over the rationals](../dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-eight)
 for every improvement. This inference can be included independently
 of the outcome of either reduction.
+
+The [first reduction](../dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)
+reached LLL at 935,040 bits and exhausted a 76 GiB PARI stack
+after 11 h 34 min in total. This measures the cost of working in
+these coordinates. It gives no lower bound on the shortest length
+or the time required for the subsequent enumeration.
 
 ## A second use of the ramification proof
 

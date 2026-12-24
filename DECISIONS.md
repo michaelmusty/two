@@ -1,5 +1,20 @@
 # Decision log
 
+## The first LLL attempt exhausted the PARI stack
+
+**24 December 2026.** The [pass-eight trial](dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)
+reached LLL at the predicted 935,040 bits. After 11 h 34 min
+`polredbest` hit the 76 GiB stack limit. No candidate was saved.
+Use the operating system's peak memory figure for capacity planning.
+The minute samples missed a rise from 29.28 GiB to a peak of
+76.24 GiB near exit.
+
+Let `polredabs` continue under the agreed limits. It shares the
+initial LLL computation, so the same failure is plausible. A longer
+deadline alone would leave the `polredbest` failure unresolved.
+Before attempting a larger run, identify which high-precision
+matrices are simultaneously live at the point of failure.
+
 ## What the pass-eight order tells us
 
 **23 December 2026.** Keep the [basis](dembele/pivot/height/pari_long/README.md#the-pass-eight-order)

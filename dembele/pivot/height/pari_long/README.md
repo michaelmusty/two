@@ -61,10 +61,6 @@ has 929,273 bits. Their product has 929,274 bits and valuation 6 at 2,
 as in the independent resultant calculation. This implies a
 [new restriction on rational changes of generator](../power-degree.md#the-last-rational-power-for-pass-eight).
 
-`polredbest` loaded this basis at the start of its run at 14:19 UTC.
-The two reductions have independent time budgets. The order computation
-alone gives no new equation.
-
 ## Estimating the first embedding precision
 
 The [precision check](precision.gp) reads a completed basis. Write
@@ -73,15 +69,35 @@ denominator. Let $b$ be the largest bit length among the numerator
 coefficients and $r$ the nonnegative part of the base-two logarithm
 of Fujiwara's root bound for $H$. For $n=514$, PARI starts with
 $n+32$ bits and adds $\lfloor nr+b+\log_2 n\rfloor$ guard bits,
-rounding each term up to a multiple of 64. This is an estimate
-until the first LLL message confirms the precision. The script
+rounding each term up to a multiple of 64. The script
 also reports the size of $n^2$ real mantissas at that precision.
 Peak memory depends on retained precision, temporaries and copies.
 
 For pass eight the [measurement](../../results/height/pari8/precision.log)
-gives $b=929272$ and $r$ about 10.0604. We therefore expect 935,040
-bits at the first step, including 934,464 guard bits. One dense
+gives $b=929272$ and $r$ about 10.0604. The first LLL message confirmed
+the prediction of 935,040 bits, including 934,464 guard bits. One dense
 matrix of real mantissas at that precision would occupy 28.76 GiB.
+
+## The first LLL attempt
+
+On 24 December 2026, `polredbest` [reported `e_STACK`](../../results/height/pari8/polredbest.log)
+after announcing the start of LLL and growing the PARI stack to
+76 GiB. It returned no equation. The [receipt](../../results/height/pari8/polredbest.json)
+records 41,650.62 seconds of wall time and 79,939,112 KiB
+(76.24 GiB) peak resident memory. The log omits file handling
+messages. Its receipt gives the hashes of the original files.
+
+The [last one-minute sample](../../results/height/pari8/polredbest-usage.jsonl)
+showed only 29.28 GiB at 01:53:15 UTC, about 21 seconds before the
+controller recorded the exit. The peak reported by the operating
+system captures a spike that the samples missed. Use that peak
+when planning memory for another run. Extending the time limit
+alone would leave the same stack ceiling.
+
+`polredabs` loaded the same basis after the first run ended at
+01:53 UTC. Both commands [share the initial LLL step](../../../../REFERENCES.md#pari-on-the-pass-eight-equation).
+The log does not identify the allocation that failed or establish
+how much memory would suffice to finish.
 
 ## What the controller does
 

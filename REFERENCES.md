@@ -15,7 +15,11 @@ see `src/basemath/base1.c`. The trial bound 500,000 comes from
 `nfinit_basic_partial`. The pair of a polynomial and its integral
 basis enters `nfinit_basic` directly. The first LLL message in
 `get_red_G` follows construction of the embedding matrix.
-`polredabs_i` calls `polred_init` before Fincke–Pohst enumeration.
+Both `polred_aux` (used by `polredbest`) and `polredabs_i` call
+`polred_init`, which calls `set_LLL_basis`. For this field the latter
+uses `get_red_G`. Its [first LLL message](dembele/pivot/results/height/pari8/polredbest.log)
+appears immediately before the call to `lllfp`. In `polredabs_i`
+this initialization precedes Fincke–Pohst enumeration.
 See also `nfbasis` in `src/basemath/base2.c`. The
 [precision estimate](dembele/pivot/height/pari_long/precision.gp)
 follows `get_bas_den` and `make_M_G` in `base1.c`,
