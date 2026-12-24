@@ -1,5 +1,23 @@
 # References and attributions
 
+## PARI memory probe
+
+**24 December 2026.** The [source trace](dembele/pivot/height/pari_long/probe/README.md#reading-the-source)
+uses the same [PARI Group 2.17.4 release](#pari-on-the-pass-eight-equation).
+See `get_red_G` in `base1.c`, `lllfp` in `lll.c`, `RgM_rescale_to_int`
+in `polarit2.c`, `gmul2n` in `gen1.c` and `shiftr` in the kernel.
+These routines explain why a full shifted copy can coexist with
+both embedding matrices.
+
+The earlier [stack instrumentation](dembele/pivot/reduce/d03_patch_lll.py)
+in this repository suggested recording live PARI stack bytes at call
+boundaries. The [new experiment](dembele/pivot/height/pari_long/probe/instrument.py)
+keeps PARI's common scale and integer LLL implementation. The
+[allocation measurements](dembele/pivot/results/height/pari8/probe/storage.log),
+[small-field comparisons](dembele/pivot/results/height/pari8/probe/controls.log)
+and [root recovery test](dembele/pivot/results/height/pari8/probe/restore.log)
+are project results.
+
 ## PARI on the pass-eight equation
 
 **23 December 2026.** The PARI Group documents

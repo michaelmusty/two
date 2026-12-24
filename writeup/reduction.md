@@ -57,10 +57,14 @@ for every improvement. This inference can be included independently
 of the outcome of either reduction.
 
 The [first reduction](../dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)
-reached LLL at 935,040 bits and exhausted a 76 GiB PARI stack
-after 11 h 34 min in total. This measures the cost of working in
-these coordinates. It gives no lower bound on the shortest length
-or the time required for the subsequent enumeration.
+prepared the embedding matrix at 935,040 bits and exhausted a 76 GiB
+PARI stack after 11 h 34 min in total. For the map, the distinction
+between constructing the matrix and using it matters. A
+[controlled reproduction](../dembele/pivot/height/pari_long/probe/README.md#reproducing-the-allocation)
+failed while making a scaled copy, before integer LLL started. Releasing
+temporary matrices earlier gave identical integer entries at the test
+precision. These measurements give no lower bound on the shortest
+length or the time required for the subsequent enumeration.
 
 ## A second use of the ramification proof
 

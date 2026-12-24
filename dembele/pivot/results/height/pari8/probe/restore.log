@@ -1,0 +1,30 @@
+save
+PARI [2, 17, 4] dimension 514 mode compact stack limit 503316480
+ROOTS saved at 5760 bits
+STACK roots 3109504 bytes
+STACK complex-M 201784904 bytes
+STACK real-G 397221520 bytes
+STACK discard-M 199301256 bytes
+get_red_G: starting LLL, prec = 5760 (576 + 5184)
+SHIFT 5755
+STACK before-shift 199301256 bytes
+STACK integer-Z 452755176 bytes
+STACK discard-G 256563424 bytes
+SAVED BEFORE ZM_lll
+STORAGE ONLY
+load
+PARI [2, 17, 4] dimension 514 mode compact stack limit 503316480
+ROOTS restored at 5760 bits
+STACK roots 2856640 bytes
+STACK complex-M 201532040 bytes
+STACK real-G 396968656 bytes
+STACK discard-M 199048392 bytes
+get_red_G: starting LLL, prec = 5760 (576 + 5184)
+SHIFT 5755
+STACK before-shift 199048392 bytes
+STACK integer-Z 452502312 bytes
+STACK discard-G 256310560 bytes
+SAVED BEFORE ZM_lll
+STORAGE ONLY
+EQUAL save/integer.bin
+EQUAL load/integer.bin

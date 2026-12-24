@@ -1,5 +1,39 @@
 # Session handoff
 
+**24 December 2026 · Issue 3, PARI memory investigation.**
+At 12:50 UTC the stock `polredabs` was still running. Its `starting
+LLL` message, if reached, precedes the integer conversion. The
+[scaled reproduction](dembele/pivot/height/pari_long/probe/README.md)
+locates a failure during that conversion. The compact build passed
+the same test, including an exact comparison of 264,196 entries.
+Read the [decision](DECISIONS.md#release-temporary-matrices-before-integer-lll)
+and [source trace](REFERENCES.md#pari-memory-probe).
+
+**Two separate workspaces.** Under `two_remote_magma/paper_reduce`
+on Châtelet, the original job remains in `pari8.PSJlkL`. A read-only
+observer (2116624) writes `inspect.pkXOfS/polredabs-observe.jsonl`
+there. The compact controller (2117214) in `pari8.H4IATj` waits for
+the original queue's lock. It will start one full `polredbest`
+only if both stock commands report `e_STACK` without saving a
+candidate. The controller checks the order and the private build
+before the run. The installed PARI was left unchanged.
+
+```sh
+python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/paper_reduce && tail -n 5 pari8.PSJlkL/controller.log && tail -n 4 pari8.PSJlkL/inspect.pkXOfS/polredabs-observe.jsonl && cd pari8.H4IATj && tail -n 8 controller.log && for d in polredbest.*/; do test -d "$d" || continue; tail -n 14 "$d/run.log" | cut -c1-140; tail -n 1 "$d/usage.jsonl"; done'
+```
+
+**Follow up.** Record the stock outcome first. In the compact log,
+`STACK discard-G` means the integer matrix is ready. `STACK
+returned-from-LLL` means integer LLL returned. Check the receipt
+and map before accepting a candidate. Watcher 2359 copies the
+second workspace into the ignored `pari8/backup/pari8.H4IATj` next
+to the original backup. To restart that watcher use
+`python3 -B dembele/pivot/height/pari_long/backup.py pari8.H4IATj --compact --watch`.
+See [root recovery](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry).
+The two witness directories on Châtelet are
+`pari8.PSJlkL/inspect.pkXOfS/storage.zt69Fo` for the first build and
+`pari8.H4IATj/restart.nYs9X2` for the save and restore check.
+
 **24 December 2026 · Issue 3, `polredabs` running.**
 At 01:53:36 UTC the controller recorded [the first reduction's
 failure](dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)

@@ -97,7 +97,10 @@ alone would leave the same stack ceiling.
 `polredabs` loaded the same basis after the first run ended at
 01:53 UTC. Both commands [share the initial LLL step](../../../../REFERENCES.md#pari-on-the-pass-eight-equation).
 The log does not identify the allocation that failed or establish
-how much memory would suffice to finish.
+how much memory would suffice to finish. A [separate build](probe/README.md)
+reproduced the failure in the conversion to integers with a smaller
+precision budget. It also tested a change that preserves the resulting
+integer matrix and reduces the number of simultaneous copies.
 
 ## What the controller does
 
@@ -132,8 +135,9 @@ and hashes of the outputs.
 ## Reading a result
 
 * `BASIS LOADED` confirms reuse. Each command still has to evaluate
-  the embeddings. The first `get_red_G: starting LLL` message marks
-  that transition. Later `chk_gen_init` messages in `polredabs`
+  the embeddings. The first `get_red_G: starting LLL` message precedes
+  the [conversion to integers](probe/README.md#reading-the-source).
+  Later `chk_gen_init` messages in `polredabs`
   concern the generator search. See the [source notes](../../../../REFERENCES.md#pari-on-the-pass-eight-equation).
 * GP writes `polynomial.gp` and `candidate.bin` before checking the
   map. If verification is interrupted, retain both files for review.

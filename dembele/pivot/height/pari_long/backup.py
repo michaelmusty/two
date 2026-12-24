@@ -76,7 +76,24 @@ def transfer(folder, dest, rel, checksum):
     print(utc(), "copied", rel, size, flush=True)
 
 
-def sync(folder, dest, key=INPUT):
+def copy_roots(folder, dest, info):
+    """The private build atomically renames the completed file to roots.bin."""
+    work = info["work"]
+    if not re.fullmatch(r"polredbest\.[a-z0-9_]{8}", work):
+        raise ValueError("Unexpected roots directory")
+    rel = work + "/roots.bin"
+    out = fetch(folder, f"if test -f {rel}; then sha256sum {rel}; fi")
+    if not out.strip():
+        return
+    checksum, name = out.split()
+    if name != rel or not re.fullmatch("[0-9a-f]{64}", checksum):
+        raise ValueError("Unexpected root checksum")
+    (dest / work).mkdir(exist_ok=True)
+    transfer(folder, dest, rel, checksum)
+    save(dest / work / "roots.json", {"input": info["input"], "sha256": checksum})
+
+
+def sync(folder, dest, key=INPUT, compact=False):
     state = json.loads(fetch(folder, "python3 -B - <<'PYEND'\n" + SNAPSHOT + "\nPYEND"))
     active = state.get("active", {})
     if active and active["input"] != key:
@@ -84,6 +101,8 @@ def sync(folder, dest, key=INPUT):
     save(dest / "status.json", state)
     print(utc(), active.get("stage", "idle"), "finished", list(state["receipts"]), flush=True)
     pending = False
+    if compact and active:
+        copy_roots(folder, dest, active)
     for stage, info in state["receipts"].items():
         work = info["work"]
         if (
@@ -95,6 +114,8 @@ def sync(folder, dest, key=INPUT):
         ):
             raise ValueError("Invalid receipt")
         (dest / work).mkdir(exist_ok=True)
+        if compact:
+            copy_roots(folder, dest, info)
         copied = True
         for name, checksum in sorted(
             info["sha256"].items(), key=lambda item: item[0].endswith(".bin")
@@ -109,13 +130,16 @@ def sync(folder, dest, key=INPUT):
             save(dest / (stage + ".json"), info)
     if pending:
         raise RuntimeError("Missing files, inspect the copy log")
-    return set(state["receipts"]) == set(STAGES)
+    return set(state["receipts"]) == ({"polredbest"} if compact else set(STAGES))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", help="run directory name under two_remote_magma/paper_reduce")
     parser.add_argument("--watch", action="store_true")
+    parser.add_argument(
+        "--compact", action="store_true", help="single retry with a roots checkpoint"
+    )
     args = parser.parse_args()
     if not re.fullmatch(r"pari8\.[a-zA-Z0-9]{6}", args.folder):
         parser.error("expected pari8.XXXXXX")
@@ -127,7 +151,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         while time.monotonic() < deadline:
             try:
-                if sync(args.folder, dest) or not args.watch:
+                if sync(args.folder, dest, compact=args.compact) or not args.watch:
                     return
             except (OSError, RuntimeError, json.JSONDecodeError) as exc:
                 if not args.watch:

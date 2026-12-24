@@ -1,5 +1,28 @@
 # Decision log
 
+## Release temporary matrices before integer LLL
+
+**24 December 2026.** The [source trace](REFERENCES.md#pari-memory-probe)
+changes how we read the first failure. PARI prints `starting LLL`
+before creating the integer input. At 935,040 bits the complex
+matrix, the real matrix and a shifted copy could together exceed the
+76 GiB stack before the integer reduction routine even starts.
+
+Keep the same polynomial and signature for a [storage test](dembele/pivot/height/pari_long/probe/README.md).
+Use the powers as a basis for the suborder to make the test affordable
+at 5,760 bits. At a 480 MiB stack limit the reference path failed
+during the shift. Releasing the complex matrix earlier and shifting
+one column at a time passed. All integer entries agreed with the
+reference under a larger limit. This localizes the scaled failure.
+The stock full-precision log leaves the precise failure site open.
+
+If both stock runs hit `e_STACK` without a candidate, repeat only
+`polredbest` on the verified maximal order with the original
+precision and limits. Use a private build and save the roots for
+recovery. Check whether the integer conversion finishes, then
+whether integer LLL itself returns. The result of this experiment
+has no bearing on D193's field certificate.
+
 ## The first LLL attempt exhausted the PARI stack
 
 **24 December 2026.** The [pass-eight trial](dembele/pivot/height/pari_long/README.md#the-first-lll-attempt)
