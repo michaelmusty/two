@@ -1,5 +1,23 @@
 # Session handoff
 
+**25 December 2026 UTC · Issue 3, full-precision retry running.**
+The [stock queue finished](dembele/pivot/height/pari_long/README.md#the-stock-polredabs-result).
+Both commands reported `e_STACK` without a candidate. The compact
+`polredbest` started at 13:28:11 UTC on 24 December in
+`two_remote_magma/paper_reduce/pari8.H4IATj/polredbest.qnxju7qx`
+on Châtelet (GP 2117520, controller 2117214). At 00:49 UTC it
+was building the complex embedding matrix. A second read-only
+observer (2122533) records `polredbest-observe.jsonl` in the
+controller directory. Use the status command below and check for
+`STACK discard-G` followed by `STACK returned-from-LLL`.
+
+The roots file and `roots.json` are in the ignored
+`dembele/pivot/results/height/pari8/backup/pari8.H4IATj/polredbest.qnxju7qx`.
+The local and remote files both have SHA-256
+`e09cee36a9d4c29c098ea53ef3482bd0d47f8516efa7e23c2eb118d7963222cf`.
+See [recovery](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry).
+The original watcher finished and the compact watcher remains active.
+
 **24 December 2026 · Issue 3, PARI memory investigation.**
 At 12:50 UTC the stock `polredabs` was still running. Its `starting
 LLL` message, if reached, precedes the integer conversion. The

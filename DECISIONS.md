@@ -1,5 +1,16 @@
 # Decision log
 
+## Both stock reductions exhausted the stack
+
+**24 December 2026.** The [second stock run](dembele/pivot/height/pari_long/README.md#the-stock-polredabs-result)
+met the condition for the compact retry. Peak resident memory rose
+from 57.93 to 76.24 GiB in roughly four seconds after the LLL
+message. This fits the allocation seen in the scaled experiment.
+The precise failing call in the stock build remains uncertain.
+Keep the original precision and memory ceiling for the retry. The
+saved roots make it possible to repeat the matrix step without
+recomputing nearly ten hours of setup.
+
 ## Release temporary matrices before integer LLL
 
 **24 December 2026.** The [source trace](REFERENCES.md#pari-memory-probe)

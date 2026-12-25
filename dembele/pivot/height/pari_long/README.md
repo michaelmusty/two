@@ -102,6 +102,32 @@ reproduced the failure in the conversion to integers with a smaller
 precision budget. It also tested a change that preserves the resulting
 integer matrix and reduces the number of simultaneous copies.
 
+## The stock polredabs result
+
+On 24 December 2026, [`polredabs`](../../results/height/pari8/polredabs.log)
+also exhausted its 76 GiB PARI stack. The [receipt](../../results/height/pari8/polredabs.json)
+records 41,675.36 seconds of wall time, 24.74 seconds longer than
+`polredbest`. Neither stock command returned a polynomial.
+
+The [one-minute samples](../../results/height/pari8/polredabs-usage.jsonl)
+ended at 29.28 GiB. The [faster sampling](../../results/height/pari8/polredabs-observe.jsonl)
+captured the short spike. Times are UTC when the observer noticed
+each log message, and memory is for the whole GP process.
+
+| Message | Time | Peak resident memory so far |
+|---|---|---:|
+| `starting LLL` at 935,040 bits | 13:28:04.082 | 57.93 GiB |
+| Stack grew to its ceiling | 13:28:04.887 | 61.35 GiB |
+| `e_STACK` | 13:28:08.411 | 76.24 GiB |
+
+This is consistent with the [matrix copy observed in the smaller
+test](probe/README.md#reproducing-the-allocation). The stock logs
+do not identify the failing C call. At 13:28:11 UTC the controller
+started the [compact retry](probe/README.md#full-precision-retry)
+on the same maximal order. It saved the 935,040-bit roots at
+23:05 UTC. Their 60,224,969-byte checkpoint was copied to the Mac
+and verified by SHA-256.
+
 ## What the controller does
 
 [driver.py](driver.py) starts a fresh PARI/GP 2.17.4 process for

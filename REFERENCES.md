@@ -2,6 +2,13 @@
 
 ## PARI memory probe
 
+The [stock polredabs receipt](dembele/pivot/results/height/pari8/polredabs.json)
+and [short-interval observations](dembele/pivot/results/height/pari8/polredabs-observe.jsonl)
+agree on the peak of 79,938,932 KiB. The [observer](dembele/pivot/height/pari_long/probe/observe.py)
+reads Linux process memory counters and GP log messages independently
+of the controller. It switches to 50 ms sampling above 27 GiB and
+records log events and memory changes of at least 64 MiB.
+
 **24 December 2026.** The [source trace](dembele/pivot/height/pari_long/probe/README.md#reading-the-source)
 uses the same [PARI Group 2.17.4 release](#pari-on-the-pass-eight-equation).
 See `get_red_G` in `base1.c`, `lllfp` in `lll.c`, `RgM_rescale_to_int`
