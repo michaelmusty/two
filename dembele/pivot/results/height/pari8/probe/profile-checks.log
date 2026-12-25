@@ -1,0 +1,56 @@
+Small fields, 24 checks per mode
+00d5ca28ae6b544172efeff4f171eb1eeab38f8b42534f53d317ea141fac2abb  stock.out
+00d5ca28ae6b544172efeff4f171eb1eeab38f8b42534f53d317ea141fac2abb  reference.out
+reference 104 QR comparisons
+00d5ca28ae6b544172efeff4f171eb1eeab38f8b42534f53d317ea141fac2abb  compact.out
+compact 104 QR comparisons
+Quartic profile control
+Missing or invalid root checksum
+BASIS LOADED
+ROOTS restored at 128 bits
+MAP VERIFIED
+QR checks on the power order and test slices
+checked 128 columns 576 bits, status 0 elapsed ms 1
+checked 64 columns 32768 bits, status 1 elapsed ms 4839
+checked 514 columns 1600 bits, status 1 elapsed ms 28000
+checked 514 columns 5760 bits, status 1 elapsed ms 194940
+checked 7 columns 935040 bits, status 1 elapsed ms 576
+checked 514 columns 576 bits, status 1 elapsed ms 7818
+checked 514 columns 512 bits, status 0 elapsed ms 439
+P8 1798216327 qr-begin n=128 a=576 b=8 stack=133544
+P8 1798216327 qr-end n=128 a=576 b=0 stack=282088
+P8 1798216327 qr-checked n=128 a=576 b=0 stack=282088
+P8 1798216327 qr-begin n=64 a=32768 b=8 stack=6313384
+P8 1798216327 qr-end n=64 a=32768 b=1 stack=25060400
+P8 1798216331 qr-checked n=64 a=32768 b=1 stack=25060400
+P8 1798216332 qr-begin n=514 a=1600 b=8 stack=253454264
+P8 1798216335 qr-end n=514 a=1600 b=1 stack=316619432
+P8 1798216360 qr-checked n=514 a=1600 b=1 stack=316619432
+P8 1798216360 qr-begin n=514 a=5760 b=8 stack=253454264
+P8 1798216386 qr-end n=514 a=5760 b=1 stack=455869192
+P8 1798216555 qr-checked n=514 a=5760 b=1 stack=455869192
+P8 1798216555 qr-begin n=7 a=935040 b=7 stack=74264
+P8 1798216555 qr-end n=7 a=935040 b=1 stack=10830184
+P8 1798216556 qr-checked n=7 a=935040 b=1 stack=10830184
+P8 1798216556 qr-begin n=514 a=576 b=7 stack=253454256
+P8 1798216557 qr-end n=514 a=576 b=1 stack=282342560
+P8 1798216563 qr-checked n=514 a=576 b=1 stack=282342560
+P8 1798216564 qr-begin n=514 a=512 b=7 stack=253031360
+P8 1798216564 qr-end n=514 a=512 b=0 stack=260181024
+P8 1798216564 qr-checked n=514 a=512 b=0 stack=260181024
+Seven workers without serial comparison
+1600 bits, 7 workers, elapsed ms 4289
+5760 bits, 7 workers, elapsed ms 30059
+P8 1798216482 qr-begin n=514 a=1600 b=7 stack=1696
+P8 1798216486 qr-end n=514 a=1600 b=1 stack=63166864
+P8 1798216486 qr-begin n=514 a=5760 b=7 stack=1696
+P8 1798216516 qr-end n=514 a=5760 b=1 stack=202416624
+128 columns, exact integer transformations
+P8 1798216516 flat-done n=128 a=1 b=127 stack=1587288
+P8 1798216517 flat-done n=128 a=2 b=63 stack=2451568
+P8 1798216517 flat-done n=128 a=3 b=0 stack=3315848
+P8 1798216517 fast-end n=128 a=0 b=0 stack=2718880
+P8 1798216517 dpe-end n=128 a=0 b=0 stack=3391296
+e8ac51d6950cd9449926865c5d07d7b410ae2a71fe7108ad0f628c3d56f5ccfe  stock.out
+e8ac51d6950cd9449926865c5d07d7b410ae2a71fe7108ad0f628c3d56f5ccfe  private.out
+e8ac51d6950cd9449926865c5d07d7b410ae2a71fe7108ad0f628c3d56f5ccfe  seven.out

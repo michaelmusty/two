@@ -70,6 +70,13 @@ expired after about 12 h 26 min in integer LLL. The run produced
 no candidate. These measurements give no lower bound on the
 shortest length or the time required for the subsequent enumeration.
 
+The [next experiment](../dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
+separates the cost of evaluating the basis, choosing a precision for
+QR and reducing the lattice. The saved roots replace about 9 h 37 min
+of preparation. For the discovery map, distinguish a completed QR
+pass from a completed basis reduction. Only a verified change of
+generator would add a new equation to the comparison.
+
 ## A second use of the ramification proof
 
 **Suggested link from [Rule out every odd prime](https://michaelmusty.github.io/two/#map/ramification).**

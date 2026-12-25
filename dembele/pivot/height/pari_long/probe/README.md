@@ -7,7 +7,8 @@ this conversion and avoided it by changing which matrices stay in
 memory. **The reproduction uses the degree-514 power order at 5,760
 bits.** The [full-precision retry](#full-precision-retry) also completed
 the conversion on the maximal order at 935,040 bits. The 24-hour
-limit expired during integer LLL.
+limit expired during integer LLL. The [next trial](#monitoring-the-72-hour-trial)
+records progress inside the call.
 
 ## Reading the source
 
@@ -109,7 +110,7 @@ previous="$HOME/two_remote_magma/paper_reduce/pari8.PSJlkL"
 work=$(mktemp -d "$HOME/two_remote_magma/paper_reduce/pari8.XXXXXX")
 mkdir "$work/src"
 cp dembele/pivot/height/pari_long/{driver.py,stage.gp} "$work/src/"
-cp dembele/pivot/height/pari_long/probe/*.{sh,py,gp} "$work/src/"
+cp dembele/pivot/height/pari_long/probe/*.{sh,py,gp,inc} "$work/src/"
 cp dembele/pivot/results/height/projected/pass8/centered.json "$work/"
 cd "$work"
 bash src/build.sh "$stock"
@@ -222,3 +223,131 @@ does not save a partially completed LLL computation.
 For a future run, `STACK returned-from-LLL` will mark the return
 from integer LLL. The field map and global minimum would still
 need separate checks.
+
+## Monitoring the 72-hour trial
+
+On 25 December the [monitored trial](../../../results/height/pari8/probe/profile-start.json)
+started on Châtelet at 16:36:19 UTC, with a deadline of
+16:36:19 UTC on 28 December. GP reported `BASIS LOADED` and
+`ROOTS restored at 935040 bits`. See the
+[build hashes](../../../results/height/pari8/probe/profile-build.sha256)
+and [source notes](../../../../../REFERENCES.md#pari-reduction-progress).
+
+The 24-hour run did not tell us which part of `ZM_lll` was using the
+time. The [additional instrumentation](profile.py) separates the
+rank computation, the initial QR decision, the successive precision
+requests in FLATTER and PARI's later reduction passes. We use
+`ZM_lll(z,0.99,LLL_KEEP_FIRST)` as before. The reduction still starts
+from the maximal order with the full 935,040-bit root data.
+
+The [QR implementation](qr.inc) streams the integer input one column
+per worker, avoiding a second dense matrix of floating-point inputs.
+Workers use PARI's `RgC_gtofp` and `ApplyQ` in the original order for
+each column. The main thread consumes completed columns in order,
+forms each reflector and publishes it to the waiting workers. It
+reclaims temporary sums in the norm calculation and releases the
+initial QR data as soon as PARI chooses the reduction path. The
+triangular result of a large dynamic QR stays on the PARI stack
+during compaction to avoid a second allocation on the heap.
+
+GP still has one ordinary thread. For square QR inputs of dimension
+at least 128 the private build uses up to seven additional threads,
+with fixed PARI stacks totalling at most 1.5 GiB. The worker count
+falls at high precision. If even one worker would exceed that budget,
+the call falls back to PARI's original QR path. GP's 79 GiB address
+limit includes the workers. The main stack ceiling remains 76 GiB.
+The controller retains the 12 GiB available RAM and 20 GiB free
+disk guards.
+
+### Checks before launch
+
+The [comparison script](check_qr.sh) checks the success flag,
+squared norms, reflectors and triangular factors against the
+original `QR_init`. It compares every nonzero mantissa. A real
+zero must have the same length and exponent. PARI leaves its
+unused mantissa words unwritten. A test of the entire reduction on
+128 orthogonal columns with unequal lengths then checks the
+unimodular transformation against stock GP.
+
+The [recorded checks](../../../results/height/pari8/probe/profile-checks.log)
+include 514-column comparisons at 576, 1,600 and 5,760 bits on
+the power order. The zero matrix and a matrix with a zero column
+gave the expected failure flags. The 935,040-bit comparison used
+only seven columns. The quartic trial rejected an invalid root hash
+and verified the field map after a correct restore. The small-field
+suite again produced 24 exact matches.
+
+On the 514-column test matrix, seven workers took 4.289 seconds
+at 1,600 bits and 30.059 seconds at 5,760 bits. These timings exclude
+input and the reference check. The separate eight-worker comparison
+at 5,760 bits took about 26 seconds for QR followed by 169 seconds
+for the serial reference and comparison. The smaller order and the
+changing precisions limit what this says about a full run.
+
+### Reading progress
+
+Each `P8` line gives Unix time in seconds, the event, dimension
+`n`, two event-specific integers and main stack bytes. The following
+table explains the most useful pairs.
+
+| Event | `a` | `b` |
+|---|---|---|
+| `embedding` | Rows evaluated | Number of real places and conjugate pairs |
+| `rank-end` | Rank | Unused |
+| `flatter-selected` | 1 if selected | Rank |
+| `flat-start`, `flat-done` | Iteration | Previous or current drop |
+| `dynamic-qr` | Requested bits | Bits rounded to a word |
+| `qr-begin` | Bits | Worker count |
+| `qr-column` | Columns completed in this QR | Bits |
+| `qr-end` | Bits | PARI success flag |
+| `precision` | Current bit budget | Estimated bits required |
+| `column` | Furthest column reached in the current reduction pass | Zero vectors so far |
+| `fast-end`, `heuristic-end`, `dpe-end`, `proved-end` | Precision parameter when applicable | Return code |
+
+The dimension can change during recursion. Columns take unequal
+time, a precision increase can restart QR, and a reduction pass can
+revisit columns. A count out of 514 measures one pass only. The
+controller also samples cumulative CPU seconds across all threads,
+resident memory and swap use once a minute.
+
+### Repeating the monitored trial
+
+Use the [fresh workspace setup](#replay-on-châtelet) through the
+`cd "$work"` step. Set `roots` to the absolute path of the trusted
+pass-eight `roots.bin` and `test_matrix` to an `integer.bin` from
+the smaller [storage experiment](#reproducing-the-allocation).
+Build and check the private library on Châtelet.
+
+```sh
+bash src/build.sh "$stock" --profile
+PARI8_PROGRESS=1 PARI8_QR=7 PARI8_QR_CHECK=1 bash src/controls.sh
+PARI8_PROGRESS=1 PARI8_QR=7 PARI8_QR_CHECK=1 bash src/roots.sh
+bash src/check_qr.sh "$test_matrix"
+```
+
+For the launch use a CoCalc request with `timeout=2100000` and a
+separate short socket timeout. The inherited CPU allowance counts
+all threads together. The controller uses a separate monotonic
+deadline of 259,200 seconds. It only launches `polredbest`. The
+stock queue and its receipts must still be available at `previous`.
+
+```sh
+digest=e09cee36a9d4c29c098ea53ef3482bd0d47f8516efa7e23c2eb118d7963222cf
+nohup nice -n 10 python3 -B -u src/retry.py "$previous" --profile \
+    --restore "$roots" --sha256 "$digest" </dev/null >>controller.log 2>&1 &
+echo "$!" >controller.pid
+```
+
+After `active.json` appears, start the [observer](observe.py) in
+the same directory.
+
+```sh
+nohup nice -n 15 python3 -B -u src/observe.py </dev/null >polredbest-observe.jsonl 2>observe.err &
+echo "$!" >observe.pid
+```
+
+On the Mac run the [backup client](../backup.py)
+with the new directory name and `--compact --watch`. It copies
+diagnostics while the job is active and checks completed files
+against their hashes. Keep the original roots backup. The QR and
+LLL progress messages do not contain enough data to resume a pass.

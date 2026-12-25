@@ -67,6 +67,7 @@ def monitor(proc, work, info):
     (work / "usage.jsonl").touch()
     start = time.monotonic()
     deadline = start + info["limit_s"]
+    ticks = os.sysconf("SC_CLK_TCK")
     next_sample = start
     while True:
         pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
@@ -82,10 +83,14 @@ def monitor(proc, work, info):
             return
         if now >= next_sample:
             fields = {}
-            for line in Path(f"/proc/{proc.pid}/status").read_text().splitlines():
+            stats = Path(f"/proc/{proc.pid}")
+            for line in (stats / "status").read_text().splitlines():
                 key = line.split(":")[0]
-                if key in ("VmRSS", "VmHWM", "VmSize", "Threads"):
+                if key in ("VmRSS", "VmHWM", "VmSize", "VmSwap", "Threads"):
                     fields[key] = int(line.split()[1])
+            # Fields 14 and 15 count CPU ticks across the process's threads.
+            procstat = (stats / "stat").read_text().rsplit(")", 1)[1].split()
+            fields["cpu_s"] = sum(map(int, procstat[11:13])) / ticks
             sample = dict(utc=utc(), elapsed=info["wall_s"], **fields)
             with (work / "usage.jsonl").open("a") as out:
                 print(json.dumps(sample), file=out)
@@ -101,7 +106,9 @@ def monitor(proc, work, info):
         time.sleep(min(0.1 if now - start < 1 else 3, max(0.05, deadline - now)))
 
 
-def run(stage, lock, key, gp_input, basis):
+def run(stage, lock, key, gp_input, basis, *, profile=None):
+    if profile and stage != "polredbest":
+        raise ValueError("The 72-hour profile is for the single polredbest retry")
     work = Path(tempfile.mkdtemp(dir=".", prefix=stage + ".")).resolve()
     (work / "input.gp").write_text(gp_input)
     if basis is not None:
@@ -144,11 +151,13 @@ def run(stage, lock, key, gp_input, basis):
         "started": utc(),
         "input": key,
         "basis": str(basis) if basis else None,
-        "limit_s": 7200 if stage == "order" else 86400,
+        "limit_s": 7200 if stage == "order" else (72 if profile else 24) * 3600,
         "command": cmd,
         "script_sha256": digest(GP_SCRIPT),
         "driver_sha256": digest(Path(__file__)),
     }
+    if profile:
+        info["profile"] = profile
     log = work / "run.log"
     with (
         log.open("xb") as out,

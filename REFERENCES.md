@@ -1,5 +1,24 @@
 # References and attributions
 
+## PARI reduction progress
+
+**25 December 2026.** The [monitored build](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
+uses the [PARI Group's 2.17.4 source](#pari-on-the-pass-eight-equation)
+on Châtelet. In `src/basemath/lll.c` see `ZM_lll_norms` for the
+rank and reduction choices, `get_gramschmidt` for the first QR call
+and `gramschmidt_dynprec` for later precision decisions. The source
+credits Keegan Ryan and Nadia Heninger for FLATTER and Damien
+Stehlé for the code adapted in the floating-point LLL routines.
+
+The [column workers](dembele/pivot/height/pari_long/probe/qr.inc)
+use PARI's thread interface as in `examples/thread.c` and the
+Householder routines in `src/basemath/bibli1.c` (`QR_init`,
+`ApplyQ`, `FindApplyQ`). The [source patch](dembele/pivot/height/pari_long/probe/profile.py)
+checks the stock files before modification. For the comparison of
+real zeros see `affir` in `src/kernel/gmp/mp.c`, `affrr` in
+`src/kernel/none/mp_indep.c` and `identicalrr` in
+`src/basemath/gen2.c`.
+
 ## PARI memory probe
 
 The [full-precision trace](dembele/pivot/results/height/pari8/probe/full-conversion.jsonl)

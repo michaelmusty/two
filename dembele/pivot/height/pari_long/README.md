@@ -128,6 +128,13 @@ on the same maximal order. It saved the 935,040-bit roots at
 23:05 UTC. Their 60,224,969-byte checkpoint was copied to the Mac
 and verified by SHA-256.
 
+The [compact trial](probe/README.md#full-precision-retry) passed the
+conversion and timed out during integer LLL. The separate
+[72-hour trial](probe/README.md#monitoring-the-72-hour-trial) reuses
+the same basis and roots. It adds progress reports and shares work
+on QR factorizations across CPU cores. The stock limits below still
+apply to the original three-stage driver.
+
 ## What the controller does
 
 [driver.py](driver.py) starts a fresh PARI/GP 2.17.4 process for
@@ -233,7 +240,8 @@ The optional [local watcher](backup.py) takes the private run directory
 name under `two_remote_magma/paper_reduce`. It copies diagnostic tails
 every four minutes and checks SHA-256 on completed files, including
 the binary basis and any returned maps. Transfers resume from partial
-files. The watcher has a 72-hour limit, a 2 GiB limit per file and
+files. The watcher runs for up to 72 hours for the stock queue and
+96 hours with `--compact`. It sets a 2 GiB limit per file and
 keeps 15 GiB free locally. It requires the existing CoCalc connection
 and an awake client. The ignored directory
 `dembele/pivot/results/height/pari8/backup/<run>` holds the copies.

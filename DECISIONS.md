@@ -1,5 +1,26 @@
 # Decision log
 
+## Share the QR work while preserving PARI's precision decisions
+
+**25 December 2026 UTC.** For the [72-hour trial](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
+reuse the pass-eight basis and saved roots. Keep the 935,040-bit
+evaluation, common integer scale, fixed first vector and verification
+of the map. PARI chooses the working precisions for QR independently.
+
+During QR, columns can apply the published Householder reflectors
+independently. Form new reflectors on the main thread in the original
+order. Limit the worker stacks to 1.5 GiB together, and use fewer
+workers at higher precision. Record each pass and column milestones
+so that a timeout can be attributed to a particular computation.
+The 72 hours cover the whole attempt, including the embeddings.
+
+The [comparison](dembele/pivot/height/pari_long/probe/check_qr.sh)
+exposed a false mismatch on a zero component of a reflector. The
+zero signs, exponents and lengths agreed. PARI leaves the remaining
+words of such a zero unwritten. Exclude only those unused words in
+the test. Keep the full mantissa comparison for every nonzero entry
+and require the same final integer transformation as stock GP.
+
 ## Measure progress inside integer LLL
 
 **25 December 2026 UTC.** The [compact run](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)

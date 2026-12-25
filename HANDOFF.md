@@ -1,5 +1,35 @@
 # Session handoff
 
+**25 December 2026 UTC · Issue 3, monitored 72-hour trial.**
+At 16:36:19 UTC the new [private build](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
+started one `polredbest` on Châtelet. The [launch record](dembele/pivot/results/height/pari8/probe/profile-start.json)
+gives a deadline of 16:36:19 UTC on 28 December. It loaded the
+verified integral basis and restored the 935,040-bit roots from
+the previous trial. At 16:36:28 the first embedding row was ready.
+The cutoff applies to the whole attempt. There is no follow-on
+`polredabs` job.
+
+Use `two_remote_magma/paper_reduce/pari8.nhfx1V` on Châtelet.
+GP 2136088 writes into `polredbest.ryif87dq`. Controller 2136085
+tracks wall time and resource guards. Observer 2136091 records
+memory and events in `polredbest-observe.jsonl`. The Mac watcher
+13353 has a 96-hour window and stores snapshots under the ignored
+`dembele/pivot/results/height/pari8/backup/pari8.nhfx1V`. If it
+exits early, restart with
+`python3 -B dembele/pivot/height/pari_long/backup.py pari8.nhfx1V --compact --watch`.
+The roots backup remains in `pari8.H4IATj`.
+
+```sh
+python3 -B remote_magma/cocalc.py exec 'cd two_remote_magma/paper_reduce/pari8.nhfx1V && tail -5 controller.log && grep -v "^I/O:" polredbest.*/run.log | tail -12 && tail -1 polredbest.*/usage.jsonl && tail -2 polredbest-observe.jsonl'
+```
+
+Read the [progress events](dembele/pivot/height/pari_long/probe/README.md#reading-progress)
+before estimating a remaining time. A completed QR can lead to a
+higher precision request. Check the receipt and `MAP VERIFIED`
+before comparing any candidate with pass eight. See the
+[decision](DECISIONS.md#share-the-qr-work-while-preserving-paris-precision-decisions)
+and [test results](dembele/pivot/results/height/pari8/probe/profile-checks.log).
+
 **25 December 2026 UTC · Issue 3, full-precision retry timed out.**
 The [stock queue finished](dembele/pivot/height/pari_long/README.md#the-stock-polredabs-result).
 Both commands reported `e_STACK` without a candidate. The compact

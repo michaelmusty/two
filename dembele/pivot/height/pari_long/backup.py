@@ -25,6 +25,9 @@ def tail(path):
         f.seek(max(0, path.stat().st_size - 32768))
         return f.read().decode(errors="replace")
 out = {"controller":tail(Path("controller.log")), "receipts":{}}
+observer = Path("polredbest-observe.jsonl")
+if observer.is_file():
+    out["observer"] = tail(observer)
 for stage in ("order", "polredbest", "polredabs"):
     path = Path(stage + ".json")
     if path.exists():
@@ -99,7 +102,10 @@ def sync(folder, dest, key=INPUT, compact=False):
     if active and active["input"] != key:
         raise ValueError("Unexpected active input")
     save(dest / "status.json", state)
-    print(utc(), active.get("stage", "idle"), "finished", list(state["receipts"]), flush=True)
+    last = next((line for line in reversed(state.get("log", "").splitlines())
+                 if line.startswith(("P8 ", "STACK ", "ROOTS "))), "")
+    print(utc(), "active", active.get("stage", "idle"), "completed",
+          list(state["receipts"]), last, flush=True)
     pending = False
     if compact and active:
         copy_roots(folder, dest, active)
@@ -146,7 +152,9 @@ def main():
     os.umask(0o077)
     dest = PIVOT / "results" / "height" / "pari8" / "backup" / args.folder
     dest.mkdir(parents=True, exist_ok=True)
-    deadline = time.monotonic() + 72 * 3600
+    # Leave time to collect the final receipt after a 72-hour run.
+    hours = 96 if args.compact else 72
+    deadline = time.monotonic() + hours * 3600
     with (dest / "copy.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         while time.monotonic() < deadline:
@@ -158,7 +166,7 @@ def main():
                     raise
                 print(utc(), "retrying in four minutes", type(exc).__name__, flush=True)
             time.sleep(240)
-    raise SystemExit("Three-day watch expired")
+    raise SystemExit(f"{hours}-hour watch expired")
 
 
 if __name__ == "__main__":
