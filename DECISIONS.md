@@ -1,5 +1,13 @@
 # Decision log
 
+## Full precision reached integer LLL
+
+**25 December 2026 UTC.** The [full conversion](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)
+completed within the existing limits. Keep the current run going.
+The live stack fell from 57.64 to 28.88 GiB before PARI built the
+integer matrix. Its peak resident memory through conversion was
+57.99 GiB. Treat the cost and outcome of integer LLL separately.
+
 ## Both stock reductions exhausted the stack
 
 **24 December 2026.** The [second stock run](dembele/pivot/height/pari_long/README.md#the-stock-polredabs-result)

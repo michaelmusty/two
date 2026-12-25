@@ -5,7 +5,8 @@ Both `polredbest` and `polredabs` convert a real embedding matrix to
 integers before integer LLL starts. We reproduced a stack failure during
 this conversion and avoided it by changing which matrices stay in
 memory. **The reproduction uses the degree-514 power order at 5,760
-bits.** The full ring of integers needs a separate test at 935,040 bits.
+bits.** The [full-precision retry](#full-precision-retry) also completed
+the conversion on the maximal order at 935,040 bits.
 
 ## Reading the source
 
@@ -163,6 +164,27 @@ GP
 
 ## Full-precision retry
 
+**25 December 2026 UTC.** The modified `polredbest` completed the
+conversion on the pass-eight integral basis at the original precision.
+The [observer trace](../../../results/height/pari8/probe/full-conversion.jsonl)
+ends just before integer LLL. Times are when the observer first saw
+the messages. The two memory columns distinguish live PARI stack data
+from the resident memory of the whole GP process.
+
+| UTC | Step | Live stack, GiB | Resident, GiB |
+|---|---|---:|---:|
+| 01:02:07 | Complex embeddings ready | 29.05 | 29.40 |
+| 01:02:17 | Real matrix ready | 57.64 | 57.98 |
+| 01:02:19 | Complex matrix released | 28.88 | 57.99 |
+| 01:02:28 | Integer matrix ready | 57.69 | 57.99 |
+| 01:02:30 | Real matrix released | 28.98 | 57.99 |
+
+Releasing the complex matrix made its stack space available for the
+integer matrix. The process kept those pages resident. The peak
+through conversion was 57.99 GiB under the same limits that stopped
+[both stock runs](../README.md#the-stock-polredabs-result). This
+measurement covers only the preparation of the integer input.
+
 [retry.py](retry.py) waits for the stock queue's lock, then requires
 two checked stock logs reporting `e_STACK` without a candidate or
 timeout. It verifies the input, order file and private build. Only
@@ -187,7 +209,6 @@ digest from `roots.json`. The loader also checks the polynomial, real
 signature, requested precision and number of roots. A root checkpoint
 does not save a partially completed LLL computation.
 
-The key next observation is whether the full run prints `STACK discard-G`
-and later `STACK returned-from-LLL`. The first means the conversion
-finished. The second means the call to integer LLL returned. Neither
-establishes a new equation or a global minimum.
+The observed `STACK discard-G` marks the end of conversion.
+The next milestone is `STACK returned-from-LLL`. The field map and
+global minimum would still need separate checks.

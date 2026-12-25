@@ -2,6 +2,11 @@
 
 ## PARI memory probe
 
+The [full-precision trace](dembele/pivot/results/height/pari8/probe/full-conversion.jsonl)
+contains the first 253 observations of the modified run through
+`STACK discard-G`. The process counters come from Linux and the
+live stack counts from the [instrumented build](dembele/pivot/height/pari_long/probe/instrument.py).
+
 The [stock polredabs receipt](dembele/pivot/results/height/pari8/polredabs.json)
 and [short-interval observations](dembele/pivot/results/height/pari8/polredabs-observe.jsonl)
 agree on the peak of 79,938,932 KiB. The [observer](dembele/pivot/height/pari_long/probe/observe.py)

@@ -63,8 +63,11 @@ between constructing the matrix and using it matters. A
 [controlled reproduction](../dembele/pivot/height/pari_long/probe/README.md#reproducing-the-allocation)
 failed while making a scaled copy, before integer LLL started. Releasing
 temporary matrices earlier gave identical integer entries at the test
-precision. These measurements give no lower bound on the shortest
-length or the time required for the subsequent enumeration.
+precision. At [full precision](../dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)
+the modified build completed the conversion with peak resident
+memory of 57.99 GiB through that step. These measurements give
+no lower bound on the shortest length or the time required for
+the subsequent enumeration.
 
 ## A second use of the ramification proof
 

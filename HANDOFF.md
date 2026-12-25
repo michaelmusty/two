@@ -5,11 +5,13 @@ The [stock queue finished](dembele/pivot/height/pari_long/README.md#the-stock-po
 Both commands reported `e_STACK` without a candidate. The compact
 `polredbest` started at 13:28:11 UTC on 24 December in
 `two_remote_magma/paper_reduce/pari8.H4IATj/polredbest.qnxju7qx`
-on Châtelet (GP 2117520, controller 2117214). At 00:49 UTC it
-was building the complex embedding matrix. A second read-only
-observer (2122533) records `polredbest-observe.jsonl` in the
-controller directory. Use the status command below and check for
-`STACK discard-G` followed by `STACK returned-from-LLL`.
+on Châtelet (GP 2117520, controller 2117214). At 01:02:30 UTC on
+25 December the [full conversion](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)
+finished at 935,040 bits. Peak resident memory through this step
+was 57.99 GiB. At 01:14 UTC integer LLL was still running.
+Observer 2122533 records `polredbest-observe.jsonl` in the controller
+directory. The first 253 records are archived. Check next for
+`STACK returned-from-LLL` and inspect the exit receipt and map.
 
 The roots file and `roots.json` are in the ignored
 `dembele/pivot/results/height/pari8/backup/pari8.H4IATj/polredbest.qnxju7qx`.
