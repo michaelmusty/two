@@ -65,9 +65,10 @@ failed while making a scaled copy, before integer LLL started. Releasing
 temporary matrices earlier gave identical integer entries at the test
 precision. At [full precision](../dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)
 the modified build completed the conversion with peak resident
-memory of 57.99 GiB through that step. These measurements give
-no lower bound on the shortest length or the time required for
-the subsequent enumeration.
+memory of 57.99 GiB through that step. The [24-hour limit](../dembele/pivot/results/height/pari8/probe/polredbest.json)
+expired after about 12 h 26 min in integer LLL. The run produced
+no candidate. These measurements give no lower bound on the
+shortest length or the time required for the subsequent enumeration.
 
 ## A second use of the ramification proof
 

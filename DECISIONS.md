@@ -1,5 +1,15 @@
 # Decision log
 
+## Measure progress inside integer LLL
+
+**25 December 2026 UTC.** The [compact run](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)
+hit its 24-hour limit about 12 h 26 min after the conversion.
+We know how long `ZM_lll` ran, but the log gives no estimate of
+the work left. For a longer trial, record which phase of LLL is
+running and how far it has advanced. Reuse the checked roots and
+keep the memory limits in place. The peak of 64.82 GiB only covers
+the work completed before the timeout.
+
 ## Full precision reached integer LLL
 
 **25 December 2026 UTC.** The [full conversion](dembele/pivot/height/pari_long/probe/README.md#full-precision-retry)

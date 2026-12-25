@@ -6,7 +6,8 @@ integers before integer LLL starts. We reproduced a stack failure during
 this conversion and avoided it by changing which matrices stay in
 memory. **The reproduction uses the degree-514 power order at 5,760
 bits.** The [full-precision retry](#full-precision-retry) also completed
-the conversion on the maximal order at 935,040 bits.
+the conversion on the maximal order at 935,040 bits. The 24-hour
+limit expired during integer LLL.
 
 ## Reading the source
 
@@ -167,7 +168,7 @@ GP
 **25 December 2026 UTC.** The modified `polredbest` completed the
 conversion on the pass-eight integral basis at the original precision.
 The [observer trace](../../../results/height/pari8/probe/full-conversion.jsonl)
-ends just before integer LLL. Times are when the observer first saw
+continues through the timeout. Times are when the observer first saw
 the messages. The two memory columns distinguish live PARI stack data
 from the resident memory of the whole GP process.
 
@@ -184,6 +185,15 @@ integer matrix. The process kept those pages resident. The peak
 through conversion was 57.99 GiB under the same limits that stopped
 [both stock runs](../README.md#the-stock-polredabs-result). This
 measurement covers only the preparation of the integer input.
+
+The [GP log](../../../results/height/pari8/probe/polredbest.log)
+records `STACK discard-G` before the call to `ZM_lll`. The call
+had yet to return when the controller sent SIGTERM at 13:28:11 UTC,
+about 12 h 26 min later. The [receipt](../../../results/height/pari8/probe/polredbest.json)
+reports a 24-hour timeout, peak resident memory of 64.82 GiB and
+no candidate. PARI raised its stack capacity to 76 GiB at 11:58 UTC
+without reporting a stack error. The trace gives no estimate of
+the remaining work inside LLL.
 
 [retry.py](retry.py) waits for the stock queue's lock, then requires
 two checked stock logs reporting `e_STACK` without a candidate or
@@ -209,6 +219,6 @@ digest from `roots.json`. The loader also checks the polynomial, real
 signature, requested precision and number of roots. A root checkpoint
 does not save a partially completed LLL computation.
 
-The observed `STACK discard-G` marks the end of conversion.
-The next milestone is `STACK returned-from-LLL`. The field map and
-global minimum would still need separate checks.
+For a future run, `STACK returned-from-LLL` will mark the return
+from integer LLL. The field map and global minimum would still
+need separate checks.

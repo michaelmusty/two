@@ -3,9 +3,12 @@
 ## PARI memory probe
 
 The [full-precision trace](dembele/pivot/results/height/pari8/probe/full-conversion.jsonl)
-contains the first 253 observations of the modified run through
-`STACK discard-G`. The process counters come from Linux and the
-live stack counts from the [instrumented build](dembele/pivot/height/pari_long/probe/instrument.py).
+records `STACK discard-G` at observation 253 and the last sample
+at 358. Linux provided the process counters. The
+[instrumented build](dembele/pivot/height/pari_long/probe/instrument.py)
+wrote the stack counts to the [GP log](dembele/pivot/results/height/pari8/probe/polredbest.log).
+The [controller receipt](dembele/pivot/results/height/pari8/probe/polredbest.json)
+identifies the timeout and confirms the observed peak of 67,964,108 KiB.
 
 The [stock polredabs receipt](dembele/pivot/results/height/pari8/polredabs.json)
 and [short-interval observations](dembele/pivot/results/height/pari8/polredabs-observe.jsonl)
