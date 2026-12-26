@@ -6,6 +6,12 @@ use the same [centered equation](../../results/height/projected/pass8/centered.j
 $H$ of degree 514. This lets us see whether PARI reaches LLL and how
 much further it gets with a larger memory budget.
 
+**26 December.** The [comparison in two other bases](conditioning.md)
+explains the repeated increases in QR precision. In the coordinates
+of the portable order both integer LLL calls took under two minutes.
+The [candidate checks](conditioning.md#what-the-two-reductions-tried)
+give the same best $T_2$ as pass eight.
+
 | Earlier attempt | Input | Observation |
 |---|---|---|
 | `polredabs` | [Dual](../../results/height/dual/try_abs.rc) and [primal](../../results/height/primal/try_abs.rc) LLL equations | Both reached the [30-minute deadline](../run.sh) with an 8 GiB address limit and a [4 GB PARI stack limit](../gprc). |

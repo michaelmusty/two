@@ -1,5 +1,32 @@
 # Session handoff
 
+**26 December 2026 UTC · Issue 3, same ring in different coordinates.**
+The [72-hour trial](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial) below is still running with
+its original limits. At 11:54 UTC it was on column 116 of the
+1,122,560-bit QR. The [timing and memory estimates](dembele/pivot/height/pari_long/conditioning.md#time-and-memory-in-the-monitored-trial)
+leave little time for a further precision increase. The bound
+uses exact embeddings. The rounded input may lead PARI to a
+different precision decision.
+
+Two separate tests in `two_remote_magma/paper_reduce/condition.Sa9rpK`
+on Châtelet finished integer LLL in 101 and 103 seconds. Both used
+the certified portable order. [Replaying the saved changes](dembele/pivot/height/pari_long/conditioning.md#replay-on-châtelet)
+in `published.lH9aQy/check` took 114 seconds with stock GP including
+the cutoff check. Both length logs and all six values in each GP
+input matched. No shorter generator emerged. The record stays
+at [pass eight](dembele/pivot/height/followup.md#equations-and-maps).
+
+**Next.** Check the live receipt and any field map as described
+below. The [certified cutoff](dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
+covers every possible canonical generator. Its squared length in
+the dyadic coordinates is below 3,190.04. Keep the larger threshold
+of the current record when checking intermediate improvements.
+For a new search use the portable basis and compare with the
+[known pair spans](dembele/pivot/height/followup.md#the-minimum-over-all-pairs).
+Reserve equation recovery and exact substitution for candidates that
+improve the certified length. The tests here did not run the
+discriminant comparison of `polredbest` or certify a global minimum.
+
 **25 December 2026 UTC · Issue 3, monitored 72-hour trial.**
 At 16:36:19 UTC the new [private build](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
 started one `polredbest` on Châtelet. The [launch record](dembele/pivot/results/height/pari8/probe/profile-start.json)

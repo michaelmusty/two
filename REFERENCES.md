@@ -1,5 +1,26 @@
 # References and attributions
 
+## Comparing integral bases for the same field
+
+**26 December 2026.** In the [PARI Group's 2.17.4 source](#pari-on-the-pass-eight-equation),
+`src/basemath/lll.c` gives `spread`, `condition_bound`,
+`GS_extraprec` and `gramschmidt_dynprec`. The comment on
+`condition_bound` credits Algorithm 8.13 of Nicholas J. Higham,
+*Accuracy and Stability of Numerical Algorithms*. The
+[precision bounds](dembele/pivot/height/pari_long/conditioning.md#changing-coordinates-in-the-same-order)
+use the recurrence in PARI and our [embedding enclosures](dembele/pivot/height/pair-embeddings.md).
+For the cost estimate see `ApplyQ` in `src/basemath/bibli1.c`
+and the [column loop](dembele/pivot/height/pari_long/probe/qr.inc).
+
+`src/basemath/base1.c` gives the columns and signed pairs in
+`polred_aux` and the polynomial comparisons in `try_polmin` and
+`filter`. Our [length test](dembele/pivot/height/pari_long/test_lengths.gp)
+uses those expressions with the $T_2$ objective of
+[`polredabs`](dembele/pivot/height/polredabs-bound.md). The
+[integral basis certificate](dembele/pivot/height/portable.md#the-certificate)
+and [pass-eight change](dembele/pivot/height/followup.md) supply the
+two inputs. The logs and field-specific bounds are our calculations.
+
 ## PARI reduction progress
 
 **25 December 2026.** The [monitored build](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)

@@ -1,6 +1,6 @@
 # A shorter equation for the same field
 
-24 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
+26 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
 [Search results](../dembele/pivot/height/README.md) ·
 [New line sums](../DECISIONS.md#closing-the-aa-ac-and-cc-comparison) ·
 [Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
@@ -76,6 +76,31 @@ QR and reducing the lattice. The saved roots replace about 9 h 37 min
 of preparation. For the discovery map, distinguish a completed QR
 pass from a completed basis reduction. Only a verified change of
 generator would add a new equation to the comparison.
+
+**For the paper and map.** From the verified integral basis, show
+two routes to the same ring. In powers of the pass-eight generator,
+one basis vector has a denominator of 929,273 bits. At the 514
+embeddings it lies so close to the span of the others that
+[PARI's QR rule](../dembele/pivot/height/pari_long/conditioning.md)
+on exact values calls for at least 1,850,357 bits. In the
+[portable coordinates](../dembele/pivot/height/portable.md),
+two test reductions accepted 1,664 working bits and finished the
+integer LLL call in 101 and 103 seconds. These timings concern
+the post-discovery search only.
+
+The same residual check gives a [uniform error bound](../dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings).
+Every possible minimizer has integral coordinates of magnitude
+below $2^{48}$ in either tested portable basis and squared length
+below 3,190.04 on the saved dyadic embeddings. The small margin
+above 3,190 accounts for the embedding errors.
+
+The [length checks](../dembele/pivot/height/pari_long/conditioning.md#what-the-two-reductions-tried)
+bring this branch back to pass eight. In those coordinates the 3,585
+expressions gave 1,534 distinct generator classes up to sign and
+subfield translation. Most were already covered by the earlier
+pair comparison. None improved the record. Leave the global
+minimum open on the map and credit the [PARI routines](../REFERENCES.md#comparing-integral-bases-for-the-same-field)
+for the choice of expressions and working precision.
 
 ## A second use of the ramification proof
 

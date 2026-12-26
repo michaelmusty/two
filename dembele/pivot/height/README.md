@@ -34,6 +34,13 @@ the computation of an integral basis in this generator from the
 time spent on embeddings, reduction and enumeration. The resulting
 basis [forces degree 513 in rational coordinates](power-degree.md#the-last-rational-power-for-pass-eight)
 for any generator shorter than the pass-eight one.
+The [comparison of integral bases](pari_long/conditioning.md) explains
+the high QR precision in this trial. With the portable basis PARI
+completed integer LLL in under two minutes. The resulting columns
+and signed pairs did not improve the record.
+The [inverse check](pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
+shows that every possible minimizer has squared length below
+3,190.04 on the saved dyadic embeddings.
 
 ## Can a polynomial in the current generator do better?
 

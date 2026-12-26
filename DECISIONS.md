@@ -1,5 +1,31 @@
 # Decision log
 
+## Test the same order in the existing portable basis
+
+**26 December 2026 UTC.** The [monitored run](dembele/pivot/results/height/pari8/conditioning/power.log)
+spent over ten hours on a single QR pass and requested nearly
+twice as many bits. In powers of the pass-eight generator the last
+basis element is extremely close to the span of the first 513
+at the embeddings. The [diagonal bound](dembele/pivot/height/pari_long/conditioning.md#why-the-precision-keeps-growing)
+puts PARI's threshold above 1.85 million bits for the exact input.
+More workers would still leave the memory cost of that precision.
+
+Keep the 72-hour run as a measurement of this input. Separately,
+reuse the [certified order](dembele/pivot/height/portable.md)
+and change its basis by integral matrices of determinant ±1.
+The same integer LLL call took under two minutes in each of two
+tests. The [length comparison](dembele/pivot/height/pari_long/conditioning.md#what-the-two-reductions-tried)
+recovered the pass-eight record. In that test 1,072 of 1,534
+classes already lay in the pair spans we had excluded from further
+improvement. The other 462 all had centered $T_2$ above 10.48 million.
+
+Use these coordinates for further candidate checks. The
+[inverse residual](dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
+guarantees that a squared length cutoff of 3,190.04 on the saved
+dyadic values includes every possible canonical generator. The remaining
+problem is to find shorter generators outside the known spans and
+certify the optimum. A faster LLL call by itself settles neither.
+
 ## Share the QR work while preserving PARI's precision decisions
 
 **25 December 2026 UTC.** For the [72-hour trial](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial)
