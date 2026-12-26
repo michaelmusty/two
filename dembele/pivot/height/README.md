@@ -41,6 +41,10 @@ and signed pairs did not improve the record.
 The [inverse check](pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
 shows that every possible minimizer has squared length below
 3,190.04 on the saved dyadic embeddings.
+In the [order chosen for enumeration](pari_long/enumeration.md)
+after the portable pass-eight reduction, at least $2^{635}$
+partial choices have squared cost below 256. These need not
+extend to short generators.
 
 ## Can a polynomial in the current generator do better?
 

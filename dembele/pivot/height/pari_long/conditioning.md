@@ -9,6 +9,8 @@ On Châtelet the integer LLL call then took **under two minutes** in
 each case. Neither test improved the best generator by $T_2$.
 The [error bound](#a-safe-cutoff-for-the-saved-embeddings) lets us
 use the saved approximations to rule out proposed minimizers.
+The [follow-up enumeration test](enumeration.md) measures what
+remains after LLL in the pass-eight basis.
 
 | Input to the monitored PARI 2.17.4 build | Proven spread on exact embeddings | Working bits in the first adaptive QR loop | Integer LLL wall time |
 |---|---:|---:|---:|

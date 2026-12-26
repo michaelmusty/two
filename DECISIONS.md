@@ -1,5 +1,16 @@
 # Decision log
 
+## Test the search that follows portable LLL
+
+**26 December 2026 UTC.** Use the [certified 3,190.04 cutoff](dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
+and save PARI's actual order after the last column changes. Two
+timed tests on the portable pass-eight basis gave the same order.
+[The integer check](dembele/pivot/height/pari_long/enumeration.md#counting-partial-choices)
+exhibits at least $2^{635}$ admissible partial choices even below
+256. Set aside exhaustive enumeration by partial length in that
+order. This decision depends on the bound, independently of the
+timeouts. It does not apply to the monitored `polredbest` run.
+
 **D219 (2026-12-26). Test the lifting condition on the curve.**
 
 Following Lassina Dembélé's suggestion to study the abelian variety,

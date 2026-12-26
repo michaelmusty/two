@@ -11,6 +11,9 @@ explains the repeated increases in QR precision. In the coordinates
 of the portable order both integer LLL calls took under two minutes.
 The [candidate checks](conditioning.md#what-the-two-reductions-tried)
 give the same best $T_2$ as pass eight.
+The [separate enumeration test](enumeration.md) starts with the
+completed portable reduction. Its recorded order leaves at least
+$2^{635}$ partial assignments below the bound for any generator.
 
 | Earlier attempt | Input | Observation |
 |---|---|---|

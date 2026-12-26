@@ -1,5 +1,15 @@
 # Session handoff
 
+**26 December 2026 UTC · Issue 3, PARI enumeration test.**
+Two timed calls on Châtelet in `two_remote_magma/paper_reduce/portable12.3o11dC`
+saved the [same order](dembele/pivot/results/height/pari8/enum514/order.gp.gz).
+The [bound and replay](dembele/pivot/height/pari_long/enumeration.md)
+show why a longer exhaustive search by partial length in that
+order is unpromising. Even at a cutoff of 256 there are at least
+$2^{635}$ partial choices. A fresh replay matched the bound and
+rejected a change to the first column. Keep the independent
+`polredbest` trial on its original schedule. It skips this stage.
+
 **26 December 2026 UTC · Issue 2, first-order rigidity.**
 [D219](dembele/certificates/rigidity-d219.md) gives at most one
 marked curve lift modulo 961 for the fixed endomorphism on the

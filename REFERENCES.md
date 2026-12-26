@@ -1,5 +1,16 @@
 # References and attributions
 
+## Enumeration after the portable pass-eight reduction
+
+**26 December 2026.** The [PARI Group's 2.17.4 source](https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.4.tar.gz)
+supplies `fincke_pohst` and `smallvectors`. The [source table](dembele/pivot/height/pari_long/enumeration.md#what-ran-on-châtelet)
+locates the ordering, callback and partial length tests in
+`base1.c` and `bibli1.c`. Our [callback](dembele/pivot/height/pari_long/enum514.c)
+uses the [quadratic subfield criterion](dembele/pivot/height/polredabs-bound.md#which-elements-generate-the-field)
+and the certified dyadic cutoff. The saved order, two time limits
+and [integer distance check](dembele/pivot/height/pari_long/suffix514.gp)
+are specific to this field.
+
 ## Rigidity of the marked curve in D219
 
 **26 December 2026.** [D219](dembele/certificates/rigidity-d219.md)

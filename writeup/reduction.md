@@ -121,6 +121,15 @@ proved optimal. The
 [proof](../dembele/pivot/results/height/portable/pairs9.log)
 checks both the embedding lengths and possible denominators.
 
+**After LLL.** Give the [enumeration experiment](../dembele/pivot/height/pari_long/enumeration.md)
+its own node after the portable reduction. Fixing the last 128
+coordinates and allowing real choices for all earlier ones gives
+a lower bound on what any integral completion can cost. For at
+least $2^{635}$ such tails in the saved order this lower bound
+is less than 256. A nonzero algebraic integer has $T_2\ge514$.
+Emphasize the difference between partial choices and completed
+vectors. This is a reason to set aside this order for enumeration.
+
 ## A second use of the ramification proof
 
 **Suggested link from [Rule out every odd prime](https://michaelmusty.github.io/two/#map/ramification).**
