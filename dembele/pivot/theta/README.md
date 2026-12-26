@@ -1,6 +1,24 @@
-# Normalized Weil values, the explicit field and its verification (D186–216)
+# Normalized Weil values, the explicit field and its verification (D186–216 and D219)
 
 The [proposal](../../certificates/theta-proposal-d186.md), [degree-17 result](../../certificates/normalized-weil-d186.md) and [genus-64 calculations](../../certificates/weil-y-d186.md) explain the mathematics. Run the following from the repository root with assertions enabled.
+
+## D219
+
+The [rigidity calculation](../../certificates/rigidity-d219.md)
+uses the D213 differentials and the D215 target. Run from the
+repository root with SageMath, NumPy and assertions enabled.
+
+```sh
+cd dembele/pivot/theta
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+sage -python -B rigidity219.py
+sage -python -B -m unittest -v test_219
+```
+
+All three ranks are 189. The records at [31](../results/theta_d219/rank31.json)
+and [97](../results/theta_d219/rank97.json) include the indices
+of the minors and their determinants. The tests check those rows
+at a different point and verify the scalar controls.
 
 ## D213 through D216
 

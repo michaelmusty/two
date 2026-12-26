@@ -1,5 +1,18 @@
 # Decision log
 
+**D219 (2026-12-26). Test the lifting condition on the curve.**
+
+Following Lassina Dembélé's suggestion to study the abelian variety,
+ask how much freedom is left in the curve if we lift the fixed
+endomorphism in [D215](dembele/certificates/lift-d215.md).
+Use the trace-free forms inside the full Jacobian to apply
+infinitesimal Torelli. The [three rank calculations](dembele/certificates/rigidity-d219.md#the-tangent-calculation)
+give 189 independent conditions in 189 dimensions, including for
+the predicted sextic at 31. This separates uniqueness of a marked
+curve lift from existence. Leave the latter open. For issue 3,
+[D212](dembele/certificates/tate-d212.md) already explains why
+applying a nonzero residual scalar cannot shorten the line sum.
+
 ## Resume from the portable order during the PARI trial
 
 **26 December 2026 UTC.** Run one [additional projected pass](dembele/pivot/height/followup.md#the-ninth-projected-pass)

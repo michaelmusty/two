@@ -1,5 +1,17 @@
 # References and attributions
 
+## Rigidity of the marked curve in D219
+
+**26 December 2026.** [D219](dembele/certificates/rigidity-d219.md)
+uses Aaron Landesman, [*The infinitesimal Torelli problem*, Theorem 4.3](https://arxiv.org/pdf/1911.02187#page=5),
+for the differential of the Torelli map, and the
+[Stacks Project, Lemma 15.6.8](https://stacks.math.columbia.edu/tag/0D2G)
+for gluing flat modules over the fibre product of the two rings.
+The [regular forms and Cartier operators](dembele/certificates/cartier-d213.md)
+and the [sextic target](dembele/certificates/lift-d215.md) are previous
+computations here. The three minors and second-point checks are new.
+The question about the quotient came from Lassina Dembélé.
+
 ## Ninth projected pass
 
 **26 December 2026.** The [new sweep](dembele/pivot/height/followup.md#the-ninth-projected-pass)

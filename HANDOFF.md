@@ -1,5 +1,17 @@
 # Session handoff
 
+**26 December 2026 UTC · Issue 2, first-order rigidity.**
+[D219](dembele/certificates/rigidity-d219.md) gives at most one
+marked curve lift modulo 961 for the fixed endomorphism on the
+full Jacobian induced by Frobenius plus Verschiebung on the quotient.
+The [rank checks](dembele/pivot/theta/README.md#d219) and a fresh
+D213 computation passed on Châtelet. Check the proof independently.
+Next compute the obstruction on the given model modulo 961.
+The ranks by themselves only describe how it varies. We still need
+existence and higher lifts for [D215](dembele/certificates/lift-d215.md).
+The [scalar action](dembele/certificates/rigidity-d219.md#what-remains)
+leaves each complete line sum unchanged.
+
 **26 December 2026 UTC · Issue 3, ninth projected pass complete.**
 The [portable search](dembele/pivot/height/followup.md#the-ninth-projected-pass)
 ran on Châtelet in `two_remote_magma/paper_reduce/portable9.VFLm98`.

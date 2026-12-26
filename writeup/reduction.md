@@ -15,6 +15,17 @@ in Section 7. On the map it can branch from
 [Recover the equation](https://michaelmusty.github.io/two/#map/polynomial).
 The exact proof of the field's properties continues to start from D193.
 
+## What the quotient could contribute
+
+On a separate branch from the curve, [D219](../dembele/certificates/rigidity-d219.md)
+uses the Cartier computations to show uniqueness if the marked curve
+lifts modulo 961 with a particular endomorphism on its Jacobian.
+Existence on the given model remains open. Under the identification
+in [D212](../dembele/certificates/tate-d212.md), nonzero coefficient
+scalars just permute the 255 terms on each line. They do not supply
+a new generator. Keep this branch separate from the verification
+of D193 and the search for a shorter equation.
+
 ## Two different questions about size
 
 Section 2 proves that 514 is the smallest degree of a polynomial
