@@ -26,7 +26,7 @@ coefficients by thousands of bits while preserving both fields.
 The [pass-eight generator](../dembele/pivot/height/followup.md#equations-and-maps)
 has $T_2$ between 8,240,444.2666 and 8,240,444.2667. It minimizes
 $T_2$ up to sign among integral generators in the
-[15,354,111 tested pair spans](../dembele/pivot/height/followup.md#the-minimum-over-all-pairs).
+[18,292,176 tested pair spans](../dembele/pivot/height/followup.md#the-ninth-projected-pass).
 The [absolute bound](../dembele/pivot/height/polredabs-bound.md)
 puts the true minimum below 3,190. The smaller coefficient maximum
 of 3,375 bits belongs to a different translate. Neither is canonical.
@@ -101,6 +101,14 @@ subfield translation. Most were already covered by the earlier
 pair comparison. None improved the record. Leave the global
 minimum open on the map and credit the [PARI routines](../REFERENCES.md#comparing-integral-bases-for-the-same-field)
 for the choice of expressions and working precision.
+
+**Continuing the search.** On the map the [ninth projected pass](../dembele/pivot/height/followup.md#the-ninth-projected-pass)
+can branch from the portable checkpoint. It added 507 classes
+and 2,938,065 pair comparisons. Show the same polynomial at
+this node with the larger number of spans on which it has been
+proved optimal. The
+[proof](../dembele/pivot/results/height/portable/pairs9.log)
+checks both the embedding lengths and possible denominators.
 
 ## A second use of the ramification proof
 

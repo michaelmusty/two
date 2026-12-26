@@ -151,6 +151,7 @@ bash replay_projected.sh equations "$work/field"
 bash replay_portable.sh order "$work/order"
 bash replay_portable.sh pairs "$work/order" 6 "$work/six"
 bash replay_portable.sh pairs "$work/order" 8 "$work/eight"
+bash replay_portable.sh pairs "$work/order" 9 "$work/nine"
 bash replay_followup.sh "$work/order" "$work/equations"
 ```
 
@@ -158,9 +159,11 @@ The first command exports the [original relative polynomial](../results/theta_d1
 at the D193 scale, checks the pass-six field map by direct GMP
 substitution and reproduces the pass-six JSON files. The `order`
 command runs the two discriminant checks and the matrix proof.
-The [pass-six](../results/height/portable/pairs6.log) and
-[pass-eight](../results/height/portable/pairs8.log) comparisons
-can then run independently. Each reconstructs its own checkpoint.
+The [pass-six](../results/height/portable/pairs6.log),
+[pass-eight](../results/height/portable/pairs8.log) and
+[pass-nine](../results/height/portable/pairs9.log) comparisons
+can then run independently. Each reconstructs its own checkpoint
+from the cumulative changes and checks all four saved hashes.
 The last command verifies the equations, field maps, root disks
 and affine searches for [passes seven and eight](followup.md).
 None of these commands needs the original private basis archive.
@@ -192,9 +195,10 @@ and `initial.gp` byte for byte.
 ## Continue a reduction
 
 Keep the restored checkpoint intact. Copy its three inputs to a
-fresh directory for the next sweep. The following example repeats
-the block size of pass eight. The last command extracts the centered
-lift of the first column of the new basis, writing `reduced_poly.gp`.
+fresh directory for the next sweep. The following example uses
+the settings of the [ninth projected pass](followup.md#the-ninth-projected-pass).
+The last command extracts the centered lift of the first column
+of the new basis, writing `reduced_poly.gp`.
 Select a different column by replacing `1` with its one-based index.
 
 ```bash

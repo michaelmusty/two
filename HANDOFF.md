@@ -1,5 +1,25 @@
 # Session handoff
 
+**26 December 2026 UTC · Issue 3, ninth projected pass complete.**
+The [portable search](dembele/pivot/height/followup.md#the-ninth-projected-pass)
+ran on Châtelet in `two_remote_magma/paper_reduce/portable9.VFLm98`.
+One six-worker sweep from the verified pass-eight checkpoint took
+[411.9 seconds](dembele/pivot/results/height/projected/pass9/usage.log).
+The [full replay](dembele/pivot/results/height/portable/pairs9.log)
+took [291.7 seconds](dembele/pivot/results/height/projected/pass9/verification-time.log)
+and matched all four checkpoint files. Over the union of 18,292,176
+pair spans on 6,049 classes, only the pass-eight generator and
+its negative attain the minimum.
+The best of 507 new centered columns was column 5, with $T_2$
+between 8,352,088.8295 and 8,352,088.8296.
+
+The portable job and its checks finished at 13:13 UTC. The
+72-hour PARI trial below continues independently. Use the
+[replay](dembele/pivot/height/portable.md#replay-from-a-checkout)
+with `pairs` and pass number 9 to rebuild the latest checkpoint
+in `$work/nine`. For a further sweep, copy its three inputs into
+a fresh directory. The record and the global bound are unchanged.
+
 **26 December 2026 UTC · Issue 3, same ring in different coordinates.**
 The [72-hour trial](dembele/pivot/height/pari_long/probe/README.md#monitoring-the-72-hour-trial) below is still running with
 its original limits. At 11:54 UTC it was on column 116 of the

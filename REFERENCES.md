@@ -1,5 +1,16 @@
 # References and attributions
 
+## Ninth projected pass
+
+**26 December 2026.** The [new sweep](dembele/pivot/height/followup.md#the-ninth-projected-pass)
+resumes the [portable reconstruction](dembele/pivot/height/portable.md#verifying-the-search)
+with the same [fpylll script](dembele/pivot/reduce/h14_bkz_windows.py)
+and parameters as pass eight. The [first six passes](dembele/pivot/height/projected.md#how-we-found-the-generator)
+explain the projection modulo the quadratic subfield. The
+[coordinate test](dembele/pivot/height/pair_integral.gp) and
+[length comparisons](dembele/pivot/height/projected_minimum.gp)
+are unchanged. The new class count and timings come from this run.
+
 ## Comparing integral bases for the same field
 
 **26 December 2026.** In the [PARI Group's 2.17.4 source](#pari-on-the-pass-eight-equation),

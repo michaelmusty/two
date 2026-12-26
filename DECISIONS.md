@@ -1,5 +1,18 @@
 # Decision log
 
+## Resume from the portable order during the PARI trial
+
+**26 December 2026 UTC.** Run one [additional projected pass](dembele/pivot/height/followup.md#the-ninth-projected-pass)
+on Châtelet. Start from a copy of the [pass-eight files](dembele/pivot/results/height/portable/pass8.sha256)
+and keep the same six workers and block size 66. This tests what
+another sweep adds beyond the portable LLL comparisons without
+changing the inputs or deadline of the monitored PARI run.
+
+The ninth pass added 507 classes. Its best new centered column
+was 1.35% above the record. Preserve the integer change and check
+the enlarged list of pair spans, since two individually longer
+generators can have a short difference.
+
 ## Test the same order in the existing portable basis
 
 **26 December 2026 UTC.** The [monitored run](dembele/pivot/results/height/pari8/conditioning/power.log)

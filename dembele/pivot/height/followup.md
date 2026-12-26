@@ -1,4 +1,4 @@
-# Passes seven and eight modulo the quadratic subfield
+# Passes seven through nine modulo the quadratic subfield
 
 The [first six passes](projected.md) gave $T_2=8711235.6854\ldots$.
 Continuing from that checkpoint lowered $T_2$ by another 5.40%.
@@ -98,6 +98,68 @@ uses the [same argument as before](projected.md#the-minimum-over-all-pairs).
 
 The [three-column exclusion](triples.md) still covers the
 original 1,474 classes only.
+
+## The ninth projected pass
+
+On 26 December 2026 we resumed from the [portable checkpoint](portable.md#continue-a-reduction)
+while the [long PARI trial](pari_long/conditioning.md) ran separately
+on Châtelet. We kept the parameters of pass eight. The search on
+512 projected columns used block size 66, windows of 85, 260-bit
+precision and six workers. The [sweep](../results/height/projected/pass9/reduce.log)
+took [411.9 seconds](../results/height/projected/pass9/usage.log).
+The [change of basis](../results/height/projected/pass9/change.gp.gz)
+reproduces the [saved checkpoint](../results/height/portable/pass9.sha256)
+from the portable order.
+
+The [full comparison](../results/height/portable/pairs9.log) took
+[291.7 seconds](../results/height/projected/pass9/verification-time.log) and
+covers all **18,292,176 pairs of 6,049 classes**, including
+2,938,065 additional pairs. Every pair passed the same determinant
+norm test for integrality as above. The two lower bounds on the
+individual diagonals became 3,822,309 and 3,828,743. The minimum
+determinant bound after subtracting $1550000 I$ remained
+4,078,974,596,424. The bound of 9,592,207 for sums and differences
+also held. Every other single class had projected squared length
+at least 8,351,966. Thus the same proof gives the minimum at
+$\pm x_{5032}$ on the enlarged union of spans. The global minimum
+remains open.
+
+The first column was again $x_{5032}$. Of the 512 columns, 507
+were new up to sign and subfield translation. The shortest new
+centered lift was column 5, now $x_{5543}$, with relative trace
+$118-25\rho$ and
+
+$$
+8352088.8295 < T_2(x_{5543}) < 8352088.8296.
+$$
+
+This is 1.35% above the pass-eight record. To check the new columns
+alone after the [pass-nine replay](portable.md#replay-from-a-checkout),
+use the enclosures with absolute component errors below $2^{-52}$
+and absolute components at most 2,048. Both real places have
+weight one. Each real and imaginary component of a complex place
+has weight two.
+
+```bash
+(cd "$work/nine" && "${GP:-gp}" -fq -s 1024M -D recover=0 -D nbthreads=1 -D parisizemax=4G <<'GP'
+[A,bits]=read("certified.bin");
+[act,H,G,P,E,tr]=read("action.bin");
+[U,W]=read("initial.gp"); read("pass9.gp");
+old=5542; n=257;
+if(matsize(A)!=[514,6049] || bits!=320 || matsize(P)!=matsize(A),quit(1));
+t(j)=(2*norml2(A[,j])-A[1,j]^2-A[258,j]^2)/2^(2*bits);
+err=2*514*(4096*2^-52+2^-104);
+v=vector(#A-old,i,t(old+i));
+best=vecmin(v,&i); j=old+i;
+if(vecmin(vector(#v,k,if(k==i,10^20,v[k])))<=best+2*err,quit(1));
+z=U[,1..512]*BKZU[5,]~;
+if(z-P[,j]!=E*round((read("portable.bin")[6]*z)/n),quit(1));
+print("Column 5 gives class ",j," with relative trace ",tr[,j]~);
+print("New minimum T2 times 10000 in [",floor(10000*(best-err)),", ",ceil(10000*(best+err)),"]");
+quit
+GP
+)
+```
 
 ## Coefficient choices
 

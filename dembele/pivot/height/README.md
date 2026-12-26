@@ -15,8 +15,8 @@ a map to the original field. Coefficient lengths are in bits.
 | [Smallest maximum absolute coefficient found](../results/height/projected/pass8/height.json) | 8,478,470 | 3,375 | 960,713 |
 
 The first row minimizes $T_2$ over the integral generators in the
-[spans of all 15,354,111 pairs](followup.md#the-minimum-over-all-pairs)
-of 5,542 classes, allowing coefficients and translations in
+[spans of all 18,292,176 pairs](followup.md#the-ninth-projected-pass)
+of 6,049 classes through pass nine, allowing coefficients and translations in
 $K=\mathbf Q(\sqrt2)$. The other rows optimize coefficient lengths
 within the affine family of this generator. The [absolute minimum](polredabs-bound.md)
 is below 3,190, so the canonical polynomial remains open. The paper

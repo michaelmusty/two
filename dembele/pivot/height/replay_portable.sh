@@ -1,5 +1,5 @@
 #!/bin/bash
-# On Chatelet run "order NEW" and then "pairs NEW N FRESH", N = 6, 7 or 8.
+# On Chatelet run "order NEW" and then "pairs NEW N FRESH", N = 6 through 9.
 # Use "map NEW CHANGE.gp COLUMN FRESH" to get the relative equation and map.
 # No copy of the private inputs is required. See portable.md.
 set -euo pipefail
@@ -34,7 +34,7 @@ order)
     echo "Verified the full ring of integers"
     ;;
 pairs)
-    [[ $# -eq 4 && $3 =~ ^[678]$ ]]
+    [[ $# -eq 4 && $3 =~ ^[6-9]$ ]]
     base=$(cd "$2" && pwd)
     (cd "$base"; sha256sum -c verified.sha256)
     export PROJECTED_PASSES=$3
