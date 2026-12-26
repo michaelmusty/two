@@ -1,5 +1,27 @@
 # References and attributions
 
+## Projected passes ten through twelve
+
+**26 December 2026.** We continued the [windowed reduction](dembele/pivot/reduce/h14_bkz_windows.py)
+from the [pass-nine checkpoint](dembele/pivot/results/height/portable/pass9.sha256).
+See [the original search](dembele/pivot/height/projected.md#how-we-found-the-generator)
+for the use of fpylll and [the trace method](dembele/pivot/height/portable.md#recovering-an-equation-and-its-field-map)
+for equation recovery. The [pass-twelve tables](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+use new data. They apply the existing [denominator test](dembele/pivot/height/pairs.md#why-denominators-cannot-help),
+[affine bounds](dembele/pivot/height/centered.md#coefficient-height-in-each-affine-family)
+and [GMP substitution](dembele/pivot/reduce/h11_verify_gmp.py).
+The [degree calculation](dembele/pivot/height/power-degree.md#the-pass-twelve-power-basis)
+uses the [D193 determinants](dembele/certificates/field-d193.md#2-exact-certificate-for-the-two-determinants)
+with the new relative polynomial.
+
+The [absolute test](dembele/pivot/height/pass12_absolute.py) reuses
+the [D193 division worker](dembele/pivot/theta/subresultants193.c)
+and [FLINT inverse check](dembele/pivot/theta/verify193.c) at degree 514.
+The [even-degree signs](dembele/pivot/height/power-degree.md#checking-the-signs-and-the-size-of-the-determinants)
+and deduction of the final denominator from the two determinants
+are worked out here. The threshold uses
+[PARI's QR rule](dembele/pivot/height/pari_long/conditioning.md#why-the-precision-keeps-growing).
+
 ## Enumeration after the portable pass-eight reduction
 
 **26 December 2026.** The [PARI Group's 2.17.4 source](https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-2.17.4.tar.gz)

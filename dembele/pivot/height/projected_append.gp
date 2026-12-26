@@ -1,7 +1,8 @@
 \\ Source this after pair_inputs.gp. Use the same old order and retain
 \\ the first occurrence of every new class up to sign.
-np=Vecsmall(getenv("PROJECTED_PASSES"))[1]-48;
-check(Str(np)==getenv("PROJECTED_PASSES") && np>=1 && np<=9,"number of passes");
+np=0;
+for(i=1,12,if(Str(i)==getenv("PROJECTED_PASSES"),np=i));
+check(np>0,"number of passes");
 {
  my(seen=Map(),L,X,keep,old=#Z,D,found,leads=List());
  for(j=1,old,mapput(seen,Z[,j],j);mapput(seen,-Z[,j],-j));

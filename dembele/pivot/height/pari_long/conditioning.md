@@ -12,6 +12,12 @@ use the saved approximations to rule out proposed minimizers.
 The [follow-up enumeration test](enumeration.md) measures what
 remains after LLL in the pass-eight basis.
 
+The [pass-twelve polynomial](../power-degree.md#consequence-for-the-pari-trial)
+has smaller coefficients. Its 928,069-bit index still forces a
+threshold of at least 1,848,517 bits on exact embeddings for a
+triangular basis in its powers. This bound uses the new polynomial
+alone and the field discriminant. We kept the long run on pass eight.
+
 | Input to the monitored PARI 2.17.4 build | Proven spread on exact embeddings | Working bits in the first adaptive QR loop | Integer LLL wall time |
 |---|---:|---:|---:|
 | [Triangular in powers](../../results/height/pari8/conditioning/power.log) | at least 924,392 | reached 1,122,560 | still in that loop after 17 hours |

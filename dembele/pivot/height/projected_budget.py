@@ -19,7 +19,8 @@ def main(folder, reference):
     start = t2_interval(zs, (0, 0), 0)
     # The earlier record is between these endpoints in 1/10000 units.
     lower, upper = {"original": (101756601245, 101756601246),
-                    "pass6": (87112356854, 87112356855)}[reference]
+                    "pass6": (87112356854, 87112356855),
+                    "pass8": (82404442666, 82404442667)}[reference]
     limit = (lower-start[1])//10000
     assert 0 <= limit == (upper-start[0])//10000
     assert 4*min(variance(z)[0] for z in zs)*10000 > upper
@@ -52,6 +53,6 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
-    parser.add_argument("--reference", choices=("original", "pass6"), default="original")
+    parser.add_argument("--reference", choices=("original", "pass6", "pass8"), default="original")
     args = parser.parse_args()
     main(args.folder, args.reference)

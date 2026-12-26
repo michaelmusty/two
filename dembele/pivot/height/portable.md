@@ -152,7 +152,9 @@ bash replay_portable.sh order "$work/order"
 bash replay_portable.sh pairs "$work/order" 6 "$work/six"
 bash replay_portable.sh pairs "$work/order" 8 "$work/eight"
 bash replay_portable.sh pairs "$work/order" 9 "$work/nine"
+bash replay_portable.sh pairs "$work/order" 12 "$work/twelve"
 bash replay_followup.sh "$work/order" "$work/equations"
+bash replay_followup.sh "$work/order" "$work/latest" "$work/twelve"
 ```
 
 The first command exports the [original relative polynomial](../results/theta_d191/polynomial257.json)
@@ -160,24 +162,32 @@ at the D193 scale, checks the pass-six field map by direct GMP
 substitution and reproduces the pass-six JSON files. The `order`
 command runs the two discriminant checks and the matrix proof.
 The [pass-six](../results/height/portable/pairs6.log),
-[pass-eight](../results/height/portable/pairs8.log) and
-[pass-nine](../results/height/portable/pairs9.log) comparisons
+[pass-eight](../results/height/portable/pairs8.log),
+[pass-nine](../results/height/portable/pairs9.log) and
+[pass-twelve](../results/height/portable/pairs12.log) comparisons
 can then run independently. Each reconstructs its own checkpoint
 from the cumulative changes and checks all four saved hashes.
-The last command verifies the equations, field maps, root disks
-and affine searches for [passes seven and eight](followup.md).
+The last two commands verify the equations, field maps, root disks
+and affine searches for [passes seven and eight](followup.md)
+and [pass twelve](followup.md#projected-passes-ten-through-twelve).
+To check the latest result alone, use the `order` step, `pairs`
+with 12, and the final command. It checks column 6 against the
+coordinates of class 7,070 from `action.bin`. The older coordinate
+label `TenthPassCoordinates` denotes the basis used by the portable
+order, independently of the projected pass number.
 None of these commands needs the original private basis archive.
 On Châtelet we used
 `GP="$HOME/two_remote_magma/reduce_poly/sw/pari-inst/bin/gp"`
 as an exported environment variable.
 
 To repeat the separate GMP substitution for each new equation,
-reuse the scaled input from the first step.
+reuse the scaled input from the first step. Allow enough CPU time
+for each call. On Châtelet the pass-twelve substitution used
+[415 CPU seconds](../results/height/projected/pass12/h11-time.log).
 
 ```bash
-for pass in pass7 pass8
+for dir in "$work/equations"/pass{7,8} "$work/latest/pass12"
 do
-    dir="$work/equations/$pass"
     cp "$work/field/fAB.gp" "$dir/"
     sage -python -B ../reduce/h11_verify_gmp.py "$dir" > "$dir/h11.log"
     grep -Fx "F(Psi, g') mod g = 0: True" "$dir/h11.log"
@@ -197,6 +207,8 @@ and `initial.gp` byte for byte.
 Keep the restored checkpoint intact. Copy its three inputs to a
 fresh directory for the next sweep. The following example uses
 the settings of the [ninth projected pass](followup.md#the-ninth-projected-pass).
+It starts from pass eight to reproduce that step. Use `"$work/twelve"`
+in the copy command to continue from the latest checkpoint.
 The last command extracts the centered lift of the first column
 of the new basis, writing `reduced_poly.gp`.
 Select a different column by replacing `1` with its one-based index.

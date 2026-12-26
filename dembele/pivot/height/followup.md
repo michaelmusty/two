@@ -1,8 +1,9 @@
-# Passes seven through nine modulo the quadratic subfield
+# Passes seven through twelve modulo the quadratic subfield
 
 The [first six passes](projected.md) gave $T_2=8711235.6854\ldots$.
-Continuing from that checkpoint lowered $T_2$ by another 5.40%.
-The same generator also yields smaller coefficients under translation.
+Pass eight lowered this by 5.40%. [Pass twelve](#projected-passes-ten-through-twelve)
+lowered it another 3.41%, to $T_2=7959068.8839\ldots$. Translating
+the new generator also gives smaller coefficients.
 The [bound for the canonical equation](polredabs-bound.md) puts the
 true minimum below 3,190, so all the equations here are excluded
 as answers to `polredabs`.
@@ -161,7 +162,117 @@ GP
 )
 ```
 
+## Projected passes ten through twelve
+
+**26 December 2026.** Column 6 of pass twelve gives the new
+[centered equation](../results/height/projected/pass12/centered.json).
+Write $\beta=x_{7070}$ for its generator. Its relative trace is
+$107+118\rho$, and
+
+$$
+7959068.8839<T_2(\beta)<7959068.8840 .
+$$
+
+The [three sweeps](../results/height/projected/pass12/batch.log)
+ran sequentially from the pass-nine checkpoint on Châtelet. Each
+used the same settings as pass nine. Each change below is cumulative
+from the initial projected basis. The new class counts exclude
+duplicates from all preceding lists up to sign and subfield translation.
+
+| Pass | Wall time in seconds | New classes | Class of first column | Change | Checkpoint |
+|---|---:|---:|---:|---|---|
+| [10](../results/height/projected/pass10/reduce.log) | [423.0](../results/height/projected/pass10/usage.log) | 509 | 5,032 | [GP](../results/height/projected/pass10/change.gp.gz) | [Hashes](../results/height/portable/pass10.sha256) |
+| [11](../results/height/projected/pass11/reduce.log) | [403.2](../results/height/projected/pass11/usage.log) | 508 | 5,032 | [GP](../results/height/projected/pass11/change.gp.gz) | [Hashes](../results/height/portable/pass11.sha256) |
+| [12](../results/height/projected/pass12/reduce.log) | [379.9](../results/height/projected/pass12/usage.log) | 510 | 7,067 | [GP](../results/height/projected/pass12/change.gp.gz) | [Hashes](../results/height/portable/pass12.sha256) |
+
+We checked all 512 columns of each change. Selecting just the
+first column would have missed the winner. The
+[replay](../results/height/projected/pass12/replay.log) checks the
+centered coordinates of column 6 against $x_{7070}$. The
+[trace calculation](../results/height/projected/pass12/map.log)
+recovered the [equation and map](../results/height/projected/pass12/reduced_poly.gp)
+in [8.0 seconds](../results/height/projected/pass12/map-time.log).
+The [root disks](../results/height/projected/pass12/affine.log)
+give 514 distinct roots. Independently,
+[GMP substitution](../results/height/projected/pass12/h11.log)
+checks $g'^{257}f(\Psi/g')=0\bmod g$ against the scaled D193
+input. Thus the [same field argument](projected.md#equations-for-the-same-field)
+applies to $\beta$ and its invertible affine changes.
+
+### Pair comparison through pass twelve
+
+The [full comparison](../results/height/portable/pairs12.log) covers
+**28,694,100 pairs of 7,576 classes**, an increase of 10,401,924
+pairs. Exactly $\pm\beta$ attain the minimum among integral
+generators in the union of these $K+Kx_i+Kx_j$. The
+[replay](portable.md#replay-from-a-checkout) reconstructs the last
+checkpoint along with this proof. The [time](../results/height/projected/pass12/verification-time.log)
+includes all twelve changes of basis.
+
+* The determinant norms are coprime for every pair, so the two
+  coefficients and the translation belong to $R$ by
+  [the coordinate test](pairs.md#why-denominators-cannot-help).
+* Subtracting $1550000 I$ at each place leaves positive diagonals
+  and determinants at least 3,280,791,894,425. Two nonzero
+  coefficients with at least one outside $\{\pm1\}$ give
+  $T_2\ge9300000$. The direct bound on sums and differences is
+  8,671,750. Both weakest pair bounds occur at $(7069,7074)$.
+* Individual projected diagonal entries are at least 3,311,281
+  and 3,818,298 at the two places. A single coefficient outside
+  $\{0,\pm1\}$ gives $T_2\ge4\cdot3311281$. Each single class
+  other than $x_{7070}$ has projected squared length at least
+  7,985,902. The two trace coordinates of $\beta$ determine zero
+  as the unique nearest translation.
+
+These statements concern those spans. The earlier comparison of
+triples covers only the original 1,474 classes.
+
+### Coefficient choices for the new generator
+
+Each JSON file uses the [same constant-first convention](#equations-and-maps)
+and includes its own field map. The signs below agree with the files.
+
+| Generator | $T_2$ rounded | Max bits | Total bits |
+|---|---:|---:|---:|
+| [$\beta$](../results/height/projected/pass12/centered.json) | 7,959,068.88 | 3,377 | 935,256 |
+| [$\beta+4\rho$](../results/height/projected/pass12/total.json) | 7,979,292.88 | 3,384 | 935,143 |
+| [$7+14\rho-\beta$](../results/height/projected/pass12/budget.json) | 8,169,530.88 | 3,360 | 940,790 |
+| [$6+15\rho-\beta$](../results/height/projected/pass12/height.json) | 8,192,144.88 | 3,360 | 940,261 |
+
+Up to the previous $T_2$ record, only slopes $\pm1$ are possible
+in this affine family by the individual diagonal bounds. For the
+shift $\beta-a-b\rho$ the change in $T_2$ is
+
+$$
+514(a^2+2b^2)-4(107a+236b).
+$$
+
+The increase is an integer, so the two records give the cutoff
+281,375. Of the [1,210 shifts](../results/height/projected/pass12/budget.log)
+satisfying it, four minimize the maximum bit length. The third row
+has the least $T_2$ among those four. The second row uniquely
+minimizes total bits up to sign under this cutoff.
+
+For the smallest **absolute coefficient maximum** without a $T_2$
+cutoff, the [product test](centered.md#coefficient-height-in-each-affine-family)
+excludes nonunit slopes and bounds the unit exponent in absolute
+value by 5. The [affine comparison](../results/height/projected/pass12/affine.log)
+bounds the shift coordinates by 66. Of 1,012 shifts passing the
+product bound only four pass the constant-term test. Of the 44
+remaining choices, the last row and its multiple by $1+\rho$ tie
+up to sign. We give the one with fewer total bits.
+
+The [power basis calculation](power-degree.md#the-pass-twelve-power-basis)
+also rules out improving $\beta$ by an integral element of
+relative degree at most 255 in $\beta$. A separate
+[absolute test](power-degree.md#the-last-rational-power-for-pass-twelve)
+forces degree 513 over $\mathbf Q$.
+
 ## Coefficient choices
+
+The following computation concerns the pass-eight generator.
+See [the pass-twelve table](#coefficient-choices-for-the-new-generator)
+for the current choices.
 
 For $\alpha+h+k\rho$, with $h,k$ integers, the increase in $T_2$ is
 

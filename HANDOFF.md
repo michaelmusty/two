@@ -1,5 +1,47 @@
 # Session handoff
 
+**26 December 2026 UTC · Issue 3, new pass-twelve record.**
+The [three sweeps](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+ran on Châtelet in `two_remote_magma/paper_reduce/portable12.3o11dC`.
+Column 6 of pass twelve, $x_{7070}$, lowered $T_2$ by 3.41%
+from pass eight to between 7,959,068.8839 and 7,959,068.8840.
+Use [centered.json](dembele/pivot/results/height/projected/pass12/centered.json)
+for the shortest generator found. For a 3,360-bit maximum with
+the smallest $T_2$ in this affine family use
+[budget.json](dembele/pivot/results/height/projected/pass12/budget.json).
+The [reduction table](dembele/pivot/height/README.md) lists the
+other objectives. The global minimum is below 3,190.
+
+The [pair replay](dembele/pivot/results/height/portable/pairs12.log)
+took 441.3 seconds, covered 28,694,100 pairs on 7,576 classes and
+reconstructed all four checkpoint files. The other two checkpoints
+also matched their hashes in separate reconstructions. The
+[equation replay](dembele/pivot/results/height/projected/pass12/replay.log)
+matched the class, map, root checks and all four JSON files.
+The first GMP substitution hit the remote command's 300-second
+CPU limit. The retry used the same hashed inputs and script with
+a 2,100-second CPU limit and 1,500-second wall limit. It
+[returned zero](dembele/pivot/results/height/projected/pass12/h11.log)
+after [417.2 seconds](dembele/pivot/results/height/projected/pass12/h11-time.log)
+and finished at 15:52:55 UTC.
+
+**Resume.** Follow the [checkout instructions](dembele/pivot/height/portable.md#replay-from-a-checkout)
+with pass number 12 and a fresh directory. The verified remote
+checkpoint is `check`. Local copies of each cumulative change
+and the logs are in the repository. For the next sweep use the
+same projected inputs from pass twelve, inspect every column,
+and compare to $x_{7070}$. The [absolute calculation](dembele/pivot/height/power-degree.md#consequence-for-the-pari-trial)
+still puts the PARI threshold above 1.84 million bits in triangular
+power coordinates.
+
+The monitored `polredbest` trial on pass eight remains independent.
+It reached QR column 169 at 1,122,560 bits by 15:49 UTC. Its
+deadline is 16:36 UTC on 28 December. If a candidate appears,
+verify its map and compare to pass twelve. The
+[enumeration test](dembele/pivot/height/pari_long/enumeration.md)
+and [curve rigidity draft](dembele/certificates/rigidity-d219.md)
+below address separate questions.
+
 **26 December 2026 UTC · Issue 3, PARI enumeration test.**
 Two timed calls on Châtelet in `two_remote_magma/paper_reduce/portable12.3o11dC`
 saved the [same order](dembele/pivot/results/height/pari8/enum514/order.gp.gz).

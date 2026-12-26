@@ -1,5 +1,6 @@
 """Certify the minimum through relative degree 255. Run with sage -python."""
 
+import argparse
 import json
 import struct
 import subprocess
@@ -35,7 +36,7 @@ CASES = (
 )
 
 
-def build_verifier(exe):
+def build_verifier(exe, source=PIVOT / "theta/verify193.c"):
     prefix = Path(SAGE_LOCAL)
     subprocess.run(
         [
@@ -47,7 +48,7 @@ def build_verifier(exe):
             f"-I{prefix}/include",
             f"-L{prefix}/lib",
             f"-Wl,-rpath,{prefix}/lib",
-            str(PIVOT / "theta/verify193.c"),
+            str(source),
             "-lflint",
             "-lgmp",
             "-o",
@@ -193,7 +194,7 @@ def check(name, exe):
     for label, cutoff in (("Below centered T2", cap), ("Below 3190", 3190)):
         power = (top // cutoff).bit_length() - 1
         assert power >= 0 and top >= (1 << power) * cutoff
-        # For the seven reduced equations every odd prime in the index
+        # For the reduced equations every odd prime in the index
         # splits and only one of its two factors can occur.
         integer = power if name != "D193" else power // 2
         print(
@@ -211,11 +212,16 @@ def check(name, exe):
 
 
 if __name__ == "__main__":
-    if not __debug__ or len(sys.argv) != 1:
+    if not __debug__:
         sys.exit("Run with sage -python and assertions enabled")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=(*CASES, "projected/pass12"),
+                        help="check a single equation instead of the original eight")
+    args = parser.parse_args()
     with TemporaryDirectory() as work:
         verifier = Path(work) / "verify"
         build_verifier(verifier)
-        for case in CASES:
+        for case in ([args.case] if args.case else CASES):
             check(case, verifier)
-    print("All eight degree checks passed")
+    if not args.case:
+        print("All eight degree checks passed")

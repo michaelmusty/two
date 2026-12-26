@@ -3,20 +3,22 @@
 ## The search for the canonical polynomial
 
 The [first six passes modulo the quadratic subfield](projected.md)
-and [two further passes](followup.md) lowered the best known $T_2$
-by 19.02% in all. Each file contains the absolute polynomial and
-a map to the original field. Coefficient lengths are in bits.
+and [six further passes](followup.md) lowered the best known $T_2$
+by 21.78% in all. The [latest improvement](followup.md#projected-passes-ten-through-twelve)
+came from column 6 of pass twelve. Each file contains the absolute
+polynomial and a map to the original field. Coefficient lengths
+are in bits.
 
 | Choice | $T_2$ rounded | Largest coefficient | Total |
 |---|---:|---:|---:|
-| [Lowest $T_2$ found](../results/height/projected/pass8/centered.json) | 8,240,444 | 3,399 | 941,469 |
-| [Smallest total found](../results/height/projected/pass8/total.json) | 8,274,218 | 3,392 | 937,217 |
-| [Lowest $T_2$ in this family at 3,375 bits](../results/height/projected/pass8/budget.json) | 8,405,024 | 3,375 | 953,488 |
-| [Smallest maximum absolute coefficient found](../results/height/projected/pass8/height.json) | 8,478,470 | 3,375 | 960,713 |
+| [Lowest $T_2$ found](../results/height/projected/pass12/centered.json) | 7,959,069 | 3,377 | 935,256 |
+| [Smallest total below the pass-eight record](../results/height/projected/pass12/total.json) | 7,979,293 | 3,384 | 935,143 |
+| [Lowest $T_2$ in this family at 3,360 bits](../results/height/projected/pass12/budget.json) | 8,169,531 | 3,360 | 940,790 |
+| [Smallest maximum absolute coefficient in this family](../results/height/projected/pass12/height.json) | 8,192,145 | 3,360 | 940,261 |
 
 The first row minimizes $T_2$ over the integral generators in the
-[spans of all 18,292,176 pairs](followup.md#the-ninth-projected-pass)
-of 6,049 classes through pass nine, allowing coefficients and translations in
+[spans of all 28,694,100 pairs](followup.md#pair-comparison-through-pass-twelve)
+of 7,576 classes through pass twelve, allowing coefficients and translations in
 $K=\mathbf Q(\sqrt2)$. The other rows optimize coefficient lengths
 within the affine family of this generator. The [absolute minimum](polredabs-bound.md)
 is below 3,190, so the canonical polynomial remains open. The paper
@@ -48,14 +50,18 @@ extend to short generators.
 
 ## Can a polynomial in the current generator do better?
 
-For the [pass-eight generator](followup.md#equations-and-maps)
-$\alpha$, the shortest integral generator in the $K$-span of
-$1,\alpha,\ldots,\alpha^{255}$ is $\alpha$ up to sign. Every
-shorter one must use $\alpha^{256}$. For $T_2<3190$ the odd part
+For the [pass-twelve generator](followup.md#projected-passes-ten-through-twelve)
+$\beta$, the shortest integral generator in the $K$-span of
+$1,\beta,\ldots,\beta^{255}$ is $\beta$ up to sign. Every
+shorter one must use $\beta^{256}$. For $T_2<3190$ the odd part
 of the integer denominator of that last coefficient exceeds
-$2^{3350}$. The [proof for eight power bases](power-degree.md)
+$2^{3339}$. The [proof for nine power bases](power-degree.md)
 also rules out improving any one of them by searching the order
 it generates over $\mathbf Z[\sqrt2]$, after centering.
+The [absolute calculation for pass twelve](power-degree.md#the-last-rational-power-for-pass-twelve)
+forces degree 513 over $\mathbf Q$ for any improvement. In these
+power coordinates the PARI precision threshold on exact embeddings
+is still at least 1,848,517 bits.
 
 ## What can cancel in the torsion functions?
 

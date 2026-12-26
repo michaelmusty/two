@@ -1,5 +1,30 @@
 # Decision log
 
+## Check every column when resuming from pass nine
+
+**26 December 2026 UTC.** Try [three further sweeps](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+with the same six workers on Châtelet. Keep each cumulative
+change and run a single pair comparison at the end. Passes ten
+and eleven kept the pass-eight winner. The first column of pass
+twelve changed, but its sixth column gave the best $T_2$. That
+column is $x_{7070}$ in the list of 7,576 centered classes.
+[Replaying the search](dembele/pivot/results/height/portable/pairs12.log)
+also rules out shorter integral combinations in every pair span.
+
+Recover this column by exact traces and check the map against D193
+by independent GMP substitution. Use the pass-eight length as the
+cutoff for [comparing coefficient lengths](dembele/pivot/height/followup.md#coefficient-choices-for-the-new-generator).
+Keep the several objectives separate. The 3,360-bit translate
+with least $T_2$ differs from the one minimizing the largest
+absolute coefficient. The paper continues to use D193.
+
+Before considering a new long PARI run, test what degree 514
+itself tells us. The [two absolute determinants](dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-twelve)
+force the entire odd part of the index into the final triangular
+denominator. The precision threshold on exact embeddings is
+at least 1,848,517 bits. Continue to use the portable basis for
+new searches and leave the monitored pass-eight trial in place.
+
 ## Test the search that follows portable LLL
 
 **26 December 2026 UTC.** Use the [certified 3,190.04 cutoff](dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)

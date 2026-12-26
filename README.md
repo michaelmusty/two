@@ -65,7 +65,9 @@ equation from the torsion points to the integer polynomial.
 The two main lifting runs took about 27 and 103 hours on Châtelet,
 using about 2,008 CPU-hours in parallel.
 
-For smaller defining equations, see the [degree-514 reduction table](dembele/pivot/height/README.md).
+The [shortest generator found so far](dembele/pivot/results/height/projected/pass12/centered.json)
+has $T_2$ about 7,959,069. For other coefficient choices, see
+the [degree-514 reduction table](dembele/pivot/height/README.md).
 Each equation includes a map back to the original field. Finding
 the canonical `polredabs` equation remains [open](https://github.com/michaelmusty/two/issues/3).
 The [reduction notes](writeup/reduction.md) connect this search to

@@ -34,13 +34,14 @@ and asks for its shortest integral generator, using PARI's
 `polredabs` convention. Changing a generator can change the
 coefficients by thousands of bits while preserving both fields.
 
-The [pass-eight generator](../dembele/pivot/height/followup.md#equations-and-maps)
-has $T_2$ between 8,240,444.2666 and 8,240,444.2667. It minimizes
+The [pass-twelve generator](../dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+has $T_2$ between 7,959,068.8839 and 7,959,068.8840. It minimizes
 $T_2$ up to sign among integral generators in the
-[18,292,176 tested pair spans](../dembele/pivot/height/followup.md#the-ninth-projected-pass).
+[28,694,100 tested pair spans](../dembele/pivot/height/followup.md#pair-comparison-through-pass-twelve).
 The [absolute bound](../dembele/pivot/height/polredabs-bound.md)
-puts the true minimum below 3,190. The smaller coefficient maximum
-of 3,375 bits belongs to a different translate. Neither is canonical.
+puts the true minimum below 3,190. The smallest coefficient maximum
+in this affine family comes from a [different translate](../dembele/pivot/height/followup.md#coefficient-choices-for-the-new-generator)
+and uses 3,360 bits. Neither is canonical.
 
 ## Why a smaller equation can still be difficult to reduce
 
@@ -120,6 +121,18 @@ this node with the larger number of spans on which it has been
 proved optimal. The
 [proof](../dembele/pivot/results/height/portable/pairs9.log)
 checks both the embedding lengths and possible denominators.
+
+The [next three passes](../dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+give a reason to show more than the leading column of a basis.
+The first two sweeps kept the record. In the last one the sixth
+column won. The [verified map](../dembele/pivot/results/height/projected/pass12/h11.log)
+connects this polynomial back to D193. An independent
+[power basis check](../dembele/pivot/height/power-degree.md#the-pass-twelve-power-basis)
+excludes improvements through relative degree 255 in this generator.
+For pass twelve we [deduce the rational degree-513 requirement](../dembele/pivot/height/power-degree.md#the-last-rational-power-for-pass-twelve)
+directly from two absolute determinants. The QR threshold on exact
+embeddings stays above 1.84 million bits despite the smaller equation.
+This provides a second example without waiting for another basis run.
 
 **After LLL.** Give the [enumeration experiment](../dembele/pivot/height/pari_long/enumeration.md)
 its own node after the portable reduction. Fixing the last 128
