@@ -1,5 +1,41 @@
 # Decision log
 
+## Focus the canonical search on a proof of minimality
+
+**D220 (2026-12-30).** Keep issue 3 as the main goal. A smaller
+equation alone is a poor measure of the remaining work. The
+[pass-twelve record](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+is over 2,725 times our new upper bound for $T_2$. Revisiting
+[the Galois action](dembele/pivot/height/canonical220.md#distinguishing-lengths-by-the-group-action)
+settles the tie question. Distinct centered generators up to
+sign have distinct lengths. Use [Cohn and Zhao's bound](dembele/pivot/height/canonical220.md#a-smaller-bound-for-the-minimum)
+to lower the target from 3,190 to 2,920, and the coefficient limit
+from 777 to 752 bits. Keep the original cutoffs in historical runs.
+
+Set aside further power-basis PARI runs and routine projected
+sweeps for now. On both passes eight and twelve even the
+[orders before PARI](dembele/pivot/height/pari_long/enumeration.md#the-columns-before-pari)
+admit over $2^{548}$ partial choices below 256. Searching by
+[the first two relative power sums](dembele/pivot/height/canonical220.md#how-much-do-two-relative-traces-tell-us)
+with the computed congruences still leaves every centered first
+trace and 355,950,899 pairs up to sign. Use these as necessary
+tests on proposed generators.
+
+**Next experiment.** Test whether local constraints on further
+power sums, together with bounds from the embeddings, can support
+a complete comparison on the [degree-17 Harbater field](dembele/pivot/height/ratios.md#what-the-degree-17-example-shows).
+Use its integral arithmetic as input and reserve the known answer
+for validation. Require a reproducible account of every exclusion,
+the winning equation, its field map and all ties in that field.
+Compare with Elkies and PARI at the end. The sign theorem here
+uses the group of the degree-514 field.
+
+Only pursue this route at degree 514 if the small example works
+and a separate count on the actual field shows how to bound the
+remaining work. Stop before a large run if the arithmetic tests
+leave the search essentially unchanged. The portable checkpoint
+remains available for a new candidate from any source.
+
 ## Close the 72-hour pass-eight trial
 
 **30 December 2026.** The [trial](dembele/pivot/height/pari_long/probe/README.md#outcome-of-the-72-hour-trial)

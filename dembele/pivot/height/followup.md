@@ -4,8 +4,8 @@ The [first six passes](projected.md) gave $T_2=8711235.6854\ldots$.
 Pass eight lowered this by 5.40%. [Pass twelve](#projected-passes-ten-through-twelve)
 lowered it another 3.41%, to $T_2=7959068.8839\ldots$. Translating
 the new generator also gives smaller coefficients.
-The [bound for the canonical equation](polredabs-bound.md) puts the
-true minimum below 3,190, so all the equations here are excluded
+The [bound for the canonical equation](canonical220.md) puts the
+true minimum below 2,920, so all the equations here are excluded
 as answers to `polredabs`.
 
 ## Equations and maps

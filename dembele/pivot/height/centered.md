@@ -2,8 +2,8 @@
 
 Let $K=\mathbf Q(\rho)$ with $\rho=\sqrt{2}$, and put $R=\mathbf Z[\rho]$.
 Write $M$ for the [D193 root field](../../certificates/field-d193.md).
-The [bound on the canonical polynomial](polredabs-bound.md) gives
-$T_2<3190$ and at most 777 bits per coefficient. Here
+The [bound on the canonical polynomial](canonical220.md) gives
+$T_2<2920$ and at most 752 bits per coefficient. Here
 $T_2(\alpha)=\sum_\sigma|\sigma(\alpha)|^2$ counts every embedding,
 including both members of each complex pair.
 

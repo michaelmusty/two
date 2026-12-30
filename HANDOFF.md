@@ -1,5 +1,33 @@
 # Session handoff
 
+**30 December 2026 UTC · Issue 3, canonical polynomial still open.**
+[D220](dembele/pivot/height/canonical220.md) proves uniqueness up
+to sign, $514\le\min T_2<2920$, and at most 752 bits per coefficient.
+Use 2,920.04 on the two [certified dyadic matrices](dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
+to screen for possible minimizers. A new record could exceed it.
+The [pass-twelve equation](dembele/pivot/results/height/projected/pass12/centered.json)
+remains best at $T_2=7959068.8839\ldots$. The four checkpoint hashes
+matched again on Châtelet. No new long job is running.
+
+**Next.** Follow the [degree-17 experiment](DECISIONS.md#focus-the-canonical-search-on-a-proof-of-minimality).
+The current [control](dembele/pivot/height/control17.py) supplies
+the Elkies polynomial to PARI and verifies the length of its root.
+For an independent test keep that polynomial and the D186 witness
+out of candidate selection and the minimum proof. Compare the
+recovered result to $34.1517807<T_2<34.1517808$ and check the map.
+Measure the effect of each trace restriction before deciding
+whether the same idea deserves time on the actual field. Keep
+degree-514 computations on Châtelet.
+
+**Reproduction.** The [bound and trace checks](dembele/pivot/height/canonical220.md#replay-on-châtelet)
+and [two order checks](dembele/pivot/height/pari_long/enumeration.md#the-columns-before-pari)
+ran under `two_remote_magma/paper_reduce/canonical220.hdnOAZ`.
+[Logs](dembele/pivot/results/height/canonical220) are in the
+repository. The default replay also matched the archived PARI
+order result. Keep `portable12.3o11dC/check` intact for future
+candidate checks, or [rebuild it from the repository](dembele/pivot/height/portable.md#replay-from-a-checkout).
+The entries below describe earlier states.
+
 **30 December 2026 UTC · Issue 3, 72-hour trial closed.**
 The [pass-eight `polredbest` job](dembele/pivot/height/pari_long/probe/README.md#outcome-of-the-72-hour-trial)
 timed out at 16:36 UTC on 28 December. No new polynomial or map

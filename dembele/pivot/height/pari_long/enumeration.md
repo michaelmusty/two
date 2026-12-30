@@ -100,6 +100,49 @@ about the numerical path of floating-point PARI, another order,
 or other ways of proving minimality. The separate monitored
 `polredbest` trial does not require this exhaustive stage.
 
+## The columns before PARI
+
+On 30 December we tested two more orders. Begin with the original
+[portable basis](conditioning.md#a-safe-cutoff-for-the-saved-embeddings).
+Keep $1,\rho$ first, apply the saved cumulative change on the other
+512 columns, then center each column using its relative trace.
+Use this order directly, before PARI's reduction and reordering.
+The same proof, now with $|x_i+c_i|\le10$, gives the following
+bounds in the dyadic metric.
+
+| Ordered columns | Upper bound for the sum of the last 128 squared distances | Partial choices of cost below 256 |
+|---|---:|---:|
+| [Pass eight](../../results/height/canonical220/raw8.log) | 2.117410 | at least $20^{127}$ |
+| [Pass twelve](../../results/height/canonical220/raw12.log) | 2.188099 | at least $20^{127}$ |
+
+Indeed $100\cdot2.188099<256$ and $20^{127}>2^{548}$.
+These are lower bounds on counts of partial assignments. Their
+sizes do not rank the actual running times of the three orders.
+The [new upper bound](../canonical220.md) on the minimum leaves
+the obstruction unchanged since 256 is below even the lower
+bound for a nonzero integral element.
+
+To replay these two checks use `out` from the stock basis replay
+below and `work` from the [portable replay](../portable.md#replay-from-a-checkout)
+including `pairs` with pass 12. Run from `dembele/pivot/height`.
+
+```bash
+src=$PWD/pari_long
+data=$PWD/../results/height/canonical220
+mkdir "$out/centered"
+(
+  set -e
+  cd "$out/centered"
+  ln -s "$out/replay/original/field-input.bin" .
+  ln -s "$work/twelve"/{initial.gp,pass8.gp,pass12.gp} .
+  for n in 8 12; do
+    SUFFIX_PROJECTED_PASS=$n "${GP:-gp}" -fq -s 512M -D parisizemax=4G \
+        -D recover=0 -D nbthreads=1 "$src/suffix514.gp" </dev/null >"raw$n.log" 2>&1
+    diff -u "$data/raw$n.log" "raw$n.log"
+  done
+)
+```
+
 ## Replay on Châtelet
 
 First follow [the stock basis replay](conditioning.md#replay-on-châtelet)

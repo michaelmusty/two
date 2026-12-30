@@ -1,5 +1,29 @@
 # References and attributions
 
+## The minimum and the sign of the canonical polynomial
+
+**D220, 30 December 2026.** In [the uniqueness proof](dembele/pivot/height/canonical220.md#distinguishing-lengths-by-the-group-action)
+we use the [independent projective actions](writeup/explicit-field/group.md#45-the-group-over-the-rationals)
+and [complex conjugation](writeup/explicit-field/local.md#51-the-real-places)
+from the D193 field calculation. The involution count, polarization
+and application to centered lengths are arguments for this field.
+The final sign follows from [PARI's definition of `polredabs`](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs).
+
+For [the existence bound](dembele/pivot/height/canonical220.md#a-smaller-bound-for-the-minimum)
+use Henry Cohn and Yufei Zhao, [*Sphere packing bounds via spherical codes*](https://arxiv.org/pdf/1212.5966#page=7),
+Proposition 2.1, Theorem 3.1 and Corollary 3.2. They give the
+spherical code bound of Delsarte, Goethals and Seidel and of
+Kabatiansky and Levenshtein, Schoenberg's criterion and the
+same-dimension inequality used here. The normalization uses
+[NIST DLMF Table 18.9.1](https://dlmf.nist.gov/18.9#T1) and
+[Table 18.6.1](https://dlmf.nist.gov/18.6#T1).
+The metric on the quadratic subfield, parameter choices, [rational
+verification](dembele/pivot/height/canonical220.py) and resulting
+numerical limits are our application. The [trace calculation](dembele/pivot/height/trace220.gp)
+uses the [verified integral pairing](dembele/pivot/height/portable.md#the-certificate).
+The [new order measurements](dembele/pivot/height/pari_long/enumeration.md#the-columns-before-pari)
+reuse the earlier integer distance check.
+
 ## Outcome of the 72-hour PARI trial
 
 **30 December 2026.** The [controller receipt](dembele/pivot/results/height/pari8/probe/profile-end.json)

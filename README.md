@@ -68,8 +68,11 @@ using about 2,008 CPU-hours in parallel.
 The [shortest generator found so far](dembele/pivot/results/height/projected/pass12/centered.json)
 has $T_2$ about 7,959,069. For other coefficient choices, see
 the [degree-514 reduction table](dembele/pivot/height/README.md).
-Each equation includes a map back to the original field. Finding
-the canonical `polredabs` equation remains [open](https://github.com/michaelmusty/two/issues/3).
+Each equation includes a map back to the original field. The
+[shortest possible generator](dembele/pivot/height/canonical220.md)
+is unique up to sign and has $T_2<2920$. Its polynomial has at
+most 752 bits per coefficient. Finding the canonical `polredabs`
+equation remains [open](https://github.com/michaelmusty/two/issues/3).
 The [reduction notes](writeup/reduction.md) connect this search to
 the authors, methods and decisions in the paper and discovery map.
 

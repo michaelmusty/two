@@ -6,8 +6,10 @@ $K=\mathbf Q(\rho)$, where $\rho=\sqrt2$. Write $R=\mathbf Z[\rho]$.
 Our target is [PARI's absolute reduced polynomial](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs).
 First minimize $T_2(y)=\sum_\sigma|\sigma(y)|^2$ over integral
 generators. Discriminant and coefficient comparisons break ties.
-The [best generator we have](centered.md) has $T_2$ about 10,175,660.
-The [absolute minimum](polredabs-bound.md) is below 3,190.
+These tests used the [then best generator](centered.md) with $T_2$
+about 10,175,660 and the [earlier bound](polredabs-bound.md) of 3,190.
+See [the current results](README.md) and [D220](canonical220.md) for
+the new record and the stronger bound.
 
 ## Where the literature points
 
@@ -43,7 +45,7 @@ In particular $M$ has no subfield of index two. They obtain
 $H(M)\ll_{514}|\mathrm{disc}(M)|^{513/1027}$ for the minimum
 coefficient height of a defining integer polynomial. The proof allows
 a nonmonic equation from the inverse different. The conclusion gives
-neither the $T_2$ minimum nor a numerical improvement to our 777-bit
+neither the $T_2$ minimum nor a numerical improvement to the original 777-bit
 bound. Our earlier [dual search](README.md#pari-and-the-wider-search)
 already used the relative inverse different scaled into the integers.
 

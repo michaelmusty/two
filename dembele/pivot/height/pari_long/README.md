@@ -192,11 +192,12 @@ and hashes of the outputs.
   $g$ of degree 514 and an exact identity $H(a)=0$ for the returned
   element $a$ modulo $g$. Irreducibility of $H$ and equality of
   degrees then give an isomorphism. The `polredabs` stage also checks
-  the [777-bit bound](../polredabs-bound.md).
+  the [original 777-bit bound](../polredabs-bound.md). Apply the
+  [new 752-bit limit](../canonical220.md) to any future result.
 * `verified` in a reduction receipt covers these checks. Compare
   any new candidate with the [certified pass-eight length](../followup.md#equations-and-maps).
   `polredbest` can return the input. For a canonical result we still
-  require a reproducible global minimum and PARI's tie comparisons.
+  require a reproducible global minimum and the [sign choice](../canonical220.md#what-remains-of-the-tie-breaking).
   Neither a timeout nor a memory error proves an exclusion.
 
 ## Replay and recovery

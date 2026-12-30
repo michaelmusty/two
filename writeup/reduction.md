@@ -1,6 +1,6 @@
 # A shorter equation for the same field
 
-26 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
+30 December 2026 · [Issue 3](https://github.com/michaelmusty/two/issues/3) ·
 [Search results](../dembele/pivot/height/README.md) ·
 [New line sums](../DECISIONS.md#closing-the-aa-ac-and-cc-comparison) ·
 [Products on a line](../DECISIONS.md#quadratic-products-on-a-single-line) ·
@@ -38,10 +38,21 @@ The [pass-twelve generator](../dembele/pivot/height/followup.md#projected-passes
 has $T_2$ between 7,959,068.8839 and 7,959,068.8840. It minimizes
 $T_2$ up to sign among integral generators in the
 [28,694,100 tested pair spans](../dembele/pivot/height/followup.md#pair-comparison-through-pass-twelve).
-The [absolute bound](../dembele/pivot/height/polredabs-bound.md)
-puts the true minimum below 3,190. The smallest coefficient maximum
+The [absolute bound](../dembele/pivot/height/canonical220.md)
+puts the true minimum below 2,920. The smallest coefficient maximum
 in this affine family comes from a [different translate](../dembele/pivot/height/followup.md#coefficient-choices-for-the-new-generator)
 and uses 3,360 bits. Neither is canonical.
+
+**For the paper and map.** Connect the [group computation](explicit-field/group.md#45-the-group-over-the-rationals)
+and the [real places](explicit-field/local.md#51-the-real-places)
+to [uniqueness up to sign](../dembele/pivot/height/canonical220.md#distinguishing-lengths-by-the-group-action).
+Conjugating complex conjugation on just one block explains why
+two distinct centered classes up to sign cannot tie. This leaves
+a strict comparison with shorter generators and a choice of sign.
+Give the existence bound a separate branch. The [Cohn–Zhao inequality](https://arxiv.org/pdf/1212.5966#page=7)
+and the metric on the quadratic subfield give the 752-bit limit.
+The example in the paper still uses D193. Keep the open search
+visually distinct from this limit and from the original discovery.
 
 ## Why a smaller equation can still be difficult to reduce
 
@@ -106,8 +117,9 @@ the post-discovery search only.
 The same residual check gives a [uniform error bound](../dembele/pivot/height/pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings).
 Every possible minimizer has integral coordinates of magnitude
 below $2^{48}$ in either tested portable basis and squared length
-below 3,190.04 on the saved dyadic embeddings. The small margin
-above 3,190 accounts for the embedding errors.
+below 2,920.04 on the saved dyadic embeddings. The small margin
+above 2,920 accounts for the embedding errors. The earlier
+timed test used the then known cutoff of 3,190.04.
 
 The [length checks](../dembele/pivot/height/pari_long/conditioning.md#what-the-two-reductions-tried)
 bring this branch back to pass eight. In those coordinates the 3,585
@@ -238,5 +250,5 @@ elements. The geometric interpretation remains conditional.
 The [run records](../REFERENCES.md#evidence-for-the-completed-line-sums)
 give 13 h 32 min elapsed and 211.66 CPU-hours including the pilot.
 Keep these separate from the [cost of discovering D193](timings.md).
-The canonical generator, its tie comparisons and identification
-with Dembélé's extension remain open.
+Finding and certifying the canonical generator and identifying
+the extension with Dembélé's remain separate open questions.

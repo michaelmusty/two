@@ -20,9 +20,16 @@ The first row minimizes $T_2$ over the integral generators in the
 [spans of all 28,694,100 pairs](followup.md#pair-comparison-through-pass-twelve)
 of 7,576 classes through pass twelve, allowing coefficients and translations in
 $K=\mathbf Q(\sqrt2)$. The other rows optimize coefficient lengths
-within the affine family of this generator. The [absolute minimum](polredabs-bound.md)
-is below 3,190, so the canonical polynomial remains open. The paper
-continues to use D193.
+within the affine family of this generator. The paper continues to use D193.
+
+[D220](canonical220.md) proves that the minimum is below **2,920**
+and every coefficient of the canonical polynomial has at most **752 bits**.
+The minimizer is unique up to sign. We still need to find it, verify
+its field map and prove there is no strictly shorter generator.
+The record above is more than 2,725 times this upper bound.
+The [first two relative traces](canonical220.md#how-much-do-two-relative-traces-tell-us)
+satisfy useful congruences, though more than 355 million trace pairs
+up to sign still pass those tests and the length bound.
 
 The [replay instructions](portable.md#replay-from-a-checkout)
 verify the full ring of integers, the pair comparisons and the
@@ -42,11 +49,13 @@ completed integer LLL in under two minutes. The resulting columns
 and signed pairs did not improve the record.
 The [inverse check](pari_long/conditioning.md#a-safe-cutoff-for-the-saved-embeddings)
 shows that every possible minimizer has squared length below
-3,190.04 on the saved dyadic embeddings.
+2,920.04 on the saved dyadic embeddings.
 In the [order chosen for enumeration](pari_long/enumeration.md)
 after the portable pass-eight reduction, at least $2^{635}$
 partial choices have squared cost below 256. These need not
-extend to short generators.
+extend to short generators. The [centered orders before PARI](pari_long/enumeration.md#the-columns-before-pari)
+for passes eight and twelve each leave more than $2^{548}$ choices
+at the same cutoff.
 
 ## Can a polynomial in the current generator do better?
 
@@ -100,7 +109,7 @@ with arbitrary coefficients and translations in $K$.
 
 Even allowing the first 152 columns of pass ten in addition to
 [any three listed columns](triples.md), every integral generator
-in those spans has $T_2\ge3314$. The absolute minimum is below 3,190.
+in those spans has $T_2\ge3314$. The absolute minimum is below 2,920.
 A minimizer therefore requires at least four independent columns
 beyond this fixed span. See the [basis proof](relative-order.md),
 [embedding check](pair-embeddings.md), [pair replay](pairs.md#replaying-the-checks)
@@ -238,8 +247,8 @@ computes the new norm and reverses the substitution. See the
 The direct [relative trial](relative.gp) with PARI 2.17.4 on the
 degree-257 equation [hit the 4 GB stack ceiling](../results/height/relative01.log).
 No canonical equation for our field has been obtained here.
-The [bound for the absolute reduced polynomial](polredabs-bound.md)
-gives $T_2<3190$ for every minimizer and at most 777 bits per coefficient.
+The [bound for the absolute reduced polynomial](canonical220.md)
+gives $T_2<2920$ for every minimizer and at most 752 bits per coefficient.
 [PARI's polredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
 minimizes $T_2$ among primitive integral generators and applies tie
 breaks. [rnfpolredabs](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#rnfpolredabs)

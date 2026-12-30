@@ -154,12 +154,12 @@ tests measured $S=18$ and accepted a request of 1,609 bits.
 ## A safe cutoff for the saved embeddings
 
 The residual also tells us how to use these coordinates in the
-search for the [canonical generator](../polredabs-bound.md).
+search for the [canonical generator](../canonical220.md).
 **Every minimizer has all 514 integral coordinates below $2^{48}$
 in absolute value in either basis. Its squared length computed
-from the saved dyadic matrix is below 3,190.04.**
+from the saved dyadic matrix is below 2,920.04.**
 
-Indeed, for $x=Aa$ with $T_2=\|x\|_2^2<3190$ we have
+Indeed, for $x=Aa$ with $T_2=\|x\|_2^2<2920$ we have
 $\|a\|_\infty\le K_0\|x\|_2<57K_0<2^{48}$ by the inverse bound.
 Both the [first basis](../../results/height/pari8/conditioning/original/basis-cost.log)
 and [pass eight](../../results/height/pari8/conditioning/eight/basis-cost.log)
@@ -176,11 +176,12 @@ for $x\ne0$. Consequently
 
 $$
 \|Ya/q\|_2^2
-<3190\left(1+\frac{23}{2^{22}-1}\right)^2 < 3190.04.
+<2920\left(1+\frac{23}{2^{22}-1}\right)^2 < 2920.04.
 $$
 
 This gives an exact rejection test using integers. A proposed
-column $a$ with $100\|Ya\|_2^2\ge319004 q^2$ cannot be canonical.
+column $a$ with $100\|Ya\|_2^2\ge292004 q^2$ cannot be canonical.
+The earlier PARI trial used the larger cutoff 3,190.04.
 The cutoff only applies to the search for the absolute minimum.
 Keep larger candidates when looking for an intermediate record.
 Finding the candidates below the cutoff and comparing their true
@@ -224,12 +225,12 @@ test has $T_2\ge8711235$.
 
 This comparison uses the primary objective of `polredabs`.
 `polredbest` uses polynomial discriminants in its selection, and
-neither diagnostic performs that selection. The [absolute minimum](../polredabs-bound.md)
-is strictly below 3,190. The next useful test is whether a proposed
+neither diagnostic performs that selection. The [absolute minimum](../canonical220.md)
+is strictly below 2,920. The next useful test is whether a proposed
 generator outside the known pair spans improves the length. The
 [trace method](../portable.md#recovering-an-equation-and-its-field-map)
 can recover an equation and a field map for a promising column.
-A proof of minimality and PARI's tie breaking would still be required.
+After proving minimality we can apply the [sign rule](../canonical220.md#what-remains-of-the-tie-breaking).
 
 ## Replay on Châtelet
 

@@ -1,8 +1,11 @@
 # A bound for the absolute reduced polynomial
 
 For the degree-514 root field $M$ of [Theorem B](../../../writeup/explicit-field/opening.md),
-**every coefficient of the absolute `polredabs` polynomial has at most
-777 bits** in absolute value. The argument proves existence. Finding
+[D220](canonical220.md) gives **at most 752 bits** in absolute value
+for every coefficient of the absolute `polredabs` polynomial.
+It uses the projection and coefficient argument here, replacing
+the elementary bound of 3,190 below by 2,920. We retain the
+777-bit calculation to document the earlier experiments. Finding
 the polynomial and certifying that it is canonical remain open.
 
 [PARI's definition](https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#polredabs)
@@ -15,7 +18,8 @@ $$
 over algebraic integers generating $M$ over $\mathbf Q$. Both members
 of a complex pair count. Ties are settled by the absolute polynomial
 discriminant and then PARI's coefficient ordering. The bound below
-holds for every minimizer before breaking ties.
+holds for every minimizer before breaking ties. In this field
+[only sign remains](canonical220.md#what-remains-of-the-tie-breaking).
 
 ## Which elements generate the field?
 
