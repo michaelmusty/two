@@ -20,7 +20,7 @@ alone and the field discriminant. We kept the long run on pass eight.
 
 | Input to the monitored PARI 2.17.4 build | Proven spread on exact embeddings | Working bits in the first adaptive QR loop | Integer LLL wall time |
 |---|---:|---:|---:|
-| [Triangular in powers](../../results/height/pari8/conditioning/power.log) | at least 924,392 | reached 1,122,560 | still in that loop after 17 hours |
+| [Triangular in powers](../../results/height/pari8/probe/profile-events.log#L960-L964) | at least 924,392 | reached 1,860,160 | incomplete when the 72-hour trial ended |
 | [First portable basis](../../results/height/pari8/conditioning/original/basis-cost.log) | at most 57 | accepted 1,664 | [101.315 s](../../results/height/pari8/conditioning/original/reduction.log) |
 | [Centered pass-eight basis](../../results/height/pari8/conditioning/eight/basis-cost.log) | at most 58 | accepted 1,664 | [103.237 s](../../results/height/pari8/conditioning/eight/reduction.log) |
 
@@ -28,7 +28,8 @@ The timings cover `ZM_lll(Y, 0.99, LLL_KEEP_FIRST)` only. The two
 finished tests use rounded embeddings, two QR workers and a 7 GiB
 main stack limit. They exclude preparation, recovery of polynomials
 and comparison of discriminants. The [72-hour trial](probe/README.md#monitoring-the-72-hour-trial)
-keeps its original input and limits.
+included preparation from saved roots. Its [timeout](probe/README.md#outcome-of-the-72-hour-trial)
+occurred during the first adaptive QR loop.
 
 ## Why the precision keeps growing
 
@@ -69,8 +70,9 @@ the first 513 columns from the last can leave just the embeddings
 of $\alpha^{513}/D$. The distance to their span is therefore at
 most $\sqrt{514}\,730^{513}/D$. This proves $S\ge924392$ and a
 threshold of at least **1,850,357 bits on exact embeddings**.
-The live process uses roots at 935,040 bits, rounded evaluations
-and a scaled integer matrix. Its next precision decision can differ.
+The run used roots at 935,040 bits, rounded evaluations and a scaled
+integer matrix. On 28 December PARI [requested 1,860,115 bits](../../results/height/pari8/probe/profile-events.log#L962-L964)
+on this input and rounded up to 1,860,160.
 
 ### Time and memory in the monitored trial
 

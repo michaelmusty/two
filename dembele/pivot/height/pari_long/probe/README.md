@@ -259,6 +259,32 @@ limit includes the workers. The main stack ceiling remains 76 GiB.
 The controller retains the 12 GiB available RAM and 20 GiB free
 disk guards.
 
+### Outcome of the 72-hour trial
+
+The [controller receipt](../../../results/height/pari8/probe/profile-end.json)
+records a timeout at 16:36 UTC on 28 December. **No polynomial
+or field map was returned.** The first FLATTER iteration was
+still choosing the precision for QR.
+
+| UTC | Event |
+|---|---|
+| 26 December 08:14:04 | QR began at 1,122,560 working bits. |
+| 28 December 12:59:53 | [All 514 columns finished](../../../results/height/pari8/probe/profile-events.log#L960-L964) after 52 h 45 min 49 s. PARI requested 1,860,115 bits and started a new pass at 1,860,160 working bits. |
+| 28 December 16:31:35 | [Last recorded column](../../../results/height/pari8/probe/profile-events.log#L1028) was 87 of the new pass. |
+| 28 December 16:36:22 | The controller finished after enforcing the 259,200-second wall limit. |
+
+Each of the two final passes used a single QR worker. Peak RSS was
+65.29 GiB and the samples recorded no swap use. The column counts
+in the log are progress markers. A restart can reuse the basis and
+roots, but would repeat the QR work.
+
+The [event file](../../../results/height/pari8/probe/profile-events.log)
+contains all 1,028 `P8` lines of the original GP log. The receipt
+omits machine paths, process ID and command. It includes the hashes
+of the original log and usage samples, the hash of the event file
+and the largest swap sample. The local copies of both original files
+matched the remote hashes.
+
 ### Checks before launch
 
 The [comparison script](check_qr.sh) checks the success flag,

@@ -1,5 +1,13 @@
 # References and attributions
 
+## Outcome of the 72-hour PARI trial
+
+**30 December 2026.** The [controller receipt](dembele/pivot/results/height/pari8/probe/profile-end.json)
+provides the time limit, stop reason and resource use. The
+[PARI events](dembele/pivot/results/height/pari8/probe/profile-events.log)
+give the observed precision changes. Read [the event definitions](dembele/pivot/height/pari_long/probe/README.md#reading-progress)
+for the distinction between requested bits and working bits.
+
 ## Projected passes ten through twelve
 
 **26 December 2026.** We continued the [windowed reduction](dembele/pivot/reduce/h14_bkz_windows.py)

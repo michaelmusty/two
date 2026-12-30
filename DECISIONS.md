@@ -1,5 +1,14 @@
 # Decision log
 
+## Close the 72-hour pass-eight trial
+
+**30 December 2026.** The [trial](dembele/pivot/height/pari_long/probe/README.md#outcome-of-the-72-hour-trial)
+finished its longest QR after nearly 53 hours and requested still
+higher precision. The 72-hour limit expired in the next QR.
+Reusing the saved roots would repeat these passes. Favor the
+[portable checkpoint from pass twelve](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
+for further sweeps. No new trial was launched.
+
 ## Check every column when resuming from pass nine
 
 **26 December 2026 UTC.** Try [three further sweeps](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)

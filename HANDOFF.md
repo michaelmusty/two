@@ -1,5 +1,18 @@
 # Session handoff
 
+**30 December 2026 UTC · Issue 3, 72-hour trial closed.**
+The [pass-eight `polredbest` job](dembele/pivot/height/pari_long/probe/README.md#outcome-of-the-72-hour-trial)
+timed out at 16:36 UTC on 28 December. No new polynomial or map
+was returned. The 1,122,560-bit QR finished and PARI restarted
+at 1,860,160 bits. The last recorded column was 87. This is a
+progress marker only. The local receipt, run log and usage log
+matched Châtelet by SHA-256. The controller and watcher have exited.
+
+The [pass-twelve record](dembele/pivot/results/height/projected/pass12/centered.json)
+still stands. No further sweep has started. Continue from the
+[portable checkpoint](dembele/pivot/height/portable.md#continue-a-reduction)
+using `$work/twelve`. The entries below describe earlier states.
+
 **26 December 2026 UTC · Issue 3, new pass-twelve record.**
 The [three sweeps](dembele/pivot/height/followup.md#projected-passes-ten-through-twelve)
 ran on Châtelet in `two_remote_magma/paper_reduce/portable12.3o11dC`.

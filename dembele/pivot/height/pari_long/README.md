@@ -6,6 +6,11 @@ use the same [centered equation](../../results/height/projected/pass8/centered.j
 $H$ of degree 514. This lets us see whether PARI reaches LLL and how
 much further it gets with a larger memory budget.
 
+**28 December.** The [72-hour `polredbest` trial](probe/README.md#outcome-of-the-72-hour-trial)
+timed out at 1,860,160 working bits in QR. It returned no equation.
+The [pass-twelve record](../followup.md#projected-passes-ten-through-twelve)
+comes from a separate search in the portable basis.
+
 **26 December.** The [comparison in two other bases](conditioning.md)
 explains the repeated increases in QR precision. In the coordinates
 of the portable order both integer LLL calls took under two minutes.

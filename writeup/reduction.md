@@ -87,7 +87,10 @@ separates the cost of evaluating the basis, choosing a precision for
 QR and reducing the lattice. The saved roots replace about 9 h 37 min
 of preparation. For the discovery map, distinguish a completed QR
 pass from a completed basis reduction. Only a verified change of
-generator would add a new equation to the comparison.
+generator would add a new equation to the comparison. In the
+[completed trial](../dembele/pivot/height/pari_long/probe/README.md#outcome-of-the-72-hour-trial)
+the 1,122,560-bit QR took 52 h 45 min 49 s. PARI then requested
+1,860,115 bits and the time limit expired during the new pass.
 
 **For the paper and map.** From the verified integral basis, show
 two routes to the same ring. In powers of the pass-eight generator,
